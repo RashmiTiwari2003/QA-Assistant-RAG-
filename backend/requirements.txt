@@ -1,0 +1,16 @@
+# Core API
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+
+# LLM and embeddings (local, via Ollama)
+ollama==0.6.3
+
+# Retrieval
+rank-bm25==0.2.2
+numpy==2.5.5
+
+# Testing
+pytest==9.2.0
+httpx==0.28.1

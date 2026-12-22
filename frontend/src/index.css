@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  font-family: "Sora", sans-serif;
+  background-color: #F7F7F8;
+  color: #1A191C;
+}
+
+.markdown-answer p {
+  margin: 0 0 0.4rem 0;
+}
+
+.markdown-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-answer ul {
+  list-style: disc;
+  padding-left: 1.2rem;
+  margin: 0.25rem 0;
+}
