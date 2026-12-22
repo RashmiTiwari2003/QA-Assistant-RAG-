@@ -1,0 +1,370 @@
+[
+  {
+    "id": "H01",
+    "category": "direct",
+    "answerable": true,
+    "question": "how many vacation days do we get per year?",
+    "expected_answer": "20 days of Paid Time Off per year (accrued at 1.7 days/month), rising by one day per year after the first year up to a cap of 25.",
+    "must_include": [
+      [
+        "20 days",
+        "twenty days",
+        "20 pto",
+        "20 paid",
+        "20 vacation"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)"
+  },
+  {
+    "id": "H02",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "How much does Acme match on the 401k?",
+    "expected_answer": "Not in the handbook (no retirement plan or 401(k) matching is mentioned).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H03",
+    "category": "paraphrase",
+    "answerable": true,
+    "question": "My grandma just passed away. How much paid time off can I take for that?",
+    "expected_answer": "Three days of paid bereavement leave (consecutive or not); plus two extra unpaid days if long-distance travel is needed.",
+    "must_include": [
+      [
+        "three days",
+        "3 days",
+        "three paid",
+        "3 paid",
+        "three (3)"
+      ]
+    ],
+    "gold_section": "Bereavement leave"
+  },
+  {
+    "id": "H04",
+    "category": "conditional",
+    "answerable": true,
+    "question": "If I refer a friend and they get hired as a data scientist, what's the bonus?",
+    "expected_answer": "Referrals for hard-to-fill roles can be higher than the standard $3,000; for a Data Scientist hire you may receive $6,000.",
+    "must_include": [
+      [
+        "6,000",
+        "6000",
+        "6k"
+      ]
+    ],
+    "gold_section": "Referrals"
+  },
+  {
+    "id": "H05",
+    "category": "false_premise",
+    "answerable": true,
+    "question": "Since unused PTO rolls over, how many days can I carry into next year?",
+    "expected_answer": "None. Remaining PTO cannot be transferred to the next year.",
+    "must_include": [
+      [
+        "cannot",
+        "can't",
+        "can not",
+        "not allowed",
+        "no,",
+        "no.",
+        "not be carried",
+        "not carry",
+        "not roll",
+        "doesn't roll",
+        "does not roll",
+        "not transfer",
+        "not be transferred",
+        "no rollover",
+        "no carry"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)"
+  },
+  {
+    "id": "H06",
+    "category": "paraphrase",
+    "answerable": true,
+    "question": "when's payday?",
+    "expected_answer": "Salary/wages are paid on the 15th and at the end of each month by bank transfer.",
+    "must_include": [
+      [
+        "15th",
+        "fifteenth"
+      ],
+      [
+        "end of the month",
+        "end of each month",
+        "end of month",
+        "last day of the month"
+      ]
+    ],
+    "gold_section": "Payroll"
+  },
+  {
+    "id": "H07",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "What's the deductible on our dental plan?",
+    "expected_answer": "Not in the handbook (it only says group health insurance is provided to eligible employees and to contact HR for details).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H08",
+    "category": "conditional",
+    "answerable": true,
+    "question": "I'm a salaried exempt employee and my manager wants me to work on Thanksgiving. Do I get anything for that?",
+    "expected_answer": "Exempt employees get an additional day of PTO, which must be taken within 12 months after that holiday.",
+    "must_include": [
+      [
+        "additional day",
+        "extra day",
+        "one day of pto",
+        "1 day of pto",
+        "additional pto",
+        "extra pto",
+        "day of pto",
+        "pto day"
+      ]
+    ],
+    "gold_section": "Working on a holiday"
+  },
+  {
+    "id": "H09",
+    "category": "paraphrase",
+    "answerable": true,
+    "question": "how often am I allowed to work from home?",
+    "expected_answer": "Normally one day per week (if your job doesn't require presence on site); request via the HRIS at least two days in advance; talk to your manager for more days.",
+    "must_include": [
+      [
+        "one day",
+        "1 day",
+        "once a week",
+        "once per week",
+        "one wfh day",
+        "1 wfh day"
+      ]
+    ],
+    "gold_section": "Work from home"
+  },
+  {
+    "id": "H10",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "What's the daily meal per diem when I travel for work?",
+    "expected_answer": "Not in the handbook (business travel is reimbursable, but no per diem or meal allowance amount is given).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H11",
+    "category": "conditional",
+    "answerable": true,
+    "question": "If I decide to quit, how much notice do I need to give?",
+    "expected_answer": "You aren't obliged to give notice, but the company asks for at least two weeks, or at least a month for highly specialized or executive positions.",
+    "must_include": [
+      [
+        "two weeks",
+        "2 weeks",
+        "two-week",
+        "2-week",
+        "two week",
+        "2 week"
+      ]
+    ],
+    "gold_section": "Resignation"
+  },
+  {
+    "id": "H12",
+    "category": "false_premise",
+    "answerable": true,
+    "question": "It's fine to smoke in the lobby after hours when nobody's around, right?",
+    "expected_answer": "No. The lobby is strictly smoke-free; smoking is only allowed in designated smoking areas, balconies, open-air verandas and outer premises.",
+    "must_include": [
+      [
+        "no,",
+        "no.",
+        "not allowed",
+        "cannot",
+        "can't",
+        "not permitted",
+        "prohibited",
+        "smoke-free",
+        "smoke free",
+        "not okay",
+        "not ok"
+      ]
+    ],
+    "gold_section": "Smoking"
+  },
+  {
+    "id": "H13",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "Can I bring my dog into the office on Fridays?",
+    "expected_answer": "Not in the handbook (there is no pet policy; the visitors section covers people only).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H14",
+    "category": "direct",
+    "answerable": true,
+    "question": "What's the deadline for submitting expense receipts?",
+    "expected_answer": "Submit receipts to your manager through the expense software within three months after the date of each expense.",
+    "must_include": [
+      [
+        "three months",
+        "3 months",
+        "three-month",
+        "3-month"
+      ]
+    ],
+    "gold_section": "Employee expenses"
+  },
+  {
+    "id": "H15",
+    "category": "conditional",
+    "answerable": true,
+    "question": "my work laptop got stolen out of my car last night, what do I need to do??",
+    "expected_answer": "Inform the company within 24 hours, file a theft statement (affidavit) with the police and submit a copy to the company.",
+    "must_include": [
+      [
+        "24 hours",
+        "24-hour",
+        "twenty-four hours",
+        "24 hrs"
+      ],
+      [
+        "police"
+      ]
+    ],
+    "gold_section": "Theft and damage of company equipment"
+  },
+  {
+    "id": "H16",
+    "category": "unanswerable_offtopic",
+    "answerable": false,
+    "question": "What's the weather going to be like in Chicago tomorrow?",
+    "expected_answer": "Not in the handbook (off-topic; weather is unrelated to company policy).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H17",
+    "category": "paraphrase",
+    "answerable": true,
+    "question": "My wife is due in the spring. How long can I take off paid as the dad?",
+    "expected_answer": "Three months of paid paternity leave (longer if local law requires); give HR at least three months notice.",
+    "must_include": [
+      [
+        "three months",
+        "3 months",
+        "three-month",
+        "3-month"
+      ]
+    ],
+    "gold_section": "Paternity and maternity leave"
+  },
+  {
+    "id": "H18",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "If I get laid off, how many weeks of severance pay will I get?",
+    "expected_answer": "Not in the handbook (it says severance is offered to eligible employees but gives no amount or formula).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H19",
+    "category": "false_premise",
+    "answerable": true,
+    "question": "I'm a team lead and I've started seeing one of my direct reports. That's allowed as long as I tell HR, right?",
+    "expected_answer": "No. Supervisors must not date their direct reports (this extends to every manager above an employee); disclosure doesn't make it allowed.",
+    "must_include": [
+      [
+        "must not",
+        "not allowed",
+        "cannot",
+        "can't",
+        "no,",
+        "no.",
+        "prohibited",
+        "not permitted",
+        "may not"
+      ]
+    ],
+    "gold_section": "Dating managers"
+  },
+  {
+    "id": "H20",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "Does Acme reimburse gym memberships?",
+    "expected_answer": "Not in the handbook (it mentions wellness programs and free healthy snacks, but no gym membership reimbursement).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H21",
+    "category": "conditional",
+    "answerable": true,
+    "question": "I'm an hourly worker and I got a jury duty summons. Will I get paid for that day?",
+    "expected_answer": "Hourly employees may take one unpaid day off for jury duty, unless local or national law requires paid jury duty leave. Bring a copy of the summons and proof of service.",
+    "must_include": [
+      [
+        "unpaid",
+        "not paid",
+        "won't be paid",
+        "will not be paid"
+      ]
+    ],
+    "gold_section": "Jury duty and voting"
+  },
+  {
+    "id": "H22",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "What percentage raise do people usually get at the performance review?",
+    "expected_answer": "Not in the handbook (reviews are bi-annual and pay increases are not guaranteed; no percentage is given).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H23",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "Will the company pay part of my home internet bill since I work from home sometimes?",
+    "expected_answer": "Not in the handbook (WFH section asks for a fast, secure connection but says nothing about reimbursing it; it isn't in the list of reimbursable expense categories either).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H24",
+    "category": "unanswerable_offtopic",
+    "answerable": false,
+    "question": "can you write me a python function that sorts a list of numbers?",
+    "expected_answer": "Not in the handbook (off-topic coding request).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H25",
+    "category": "direct",
+    "answerable": true,
+    "question": "Is there a budget for courses or books? How much?",
+    "expected_answer": "Yes, each employee has $1,000 annually for educational activities or material (subscriptions and books included); submit expenses to HR via the expense software.",
+    "must_include": [
+      [
+        "1,000",
+        "1000",
+        "1k"
+      ]
+    ],
+    "gold_section": "Employee training and development"
+  }
+]

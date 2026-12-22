@@ -30,8 +30,8 @@ METRICS = [
 ]
 
 
-def load_rows(run_name: str) -> List[Dict[str, Any]]:
-    path = RESULTS_DIR / f"results_{run_name}.csv"
+def load_rows(run_name: str, prefix: str = "") -> List[Dict[str, Any]]:
+    path = RESULTS_DIR / f"results_{prefix}{run_name}.csv"
     if not path.exists():
         return []
     with open(path) as f:
@@ -49,6 +49,56 @@ def short(text: str, limit: int = 140) -> str:
     return text if len(text) <= limit else text[:limit - 1] + "…"
 
 
+def metrics_table(summary: Dict[str, Any], runs: List[str]) -> List[str]:
+    lines = [
+        "| Metric | " + " | ".join(RUN_LABELS[r] for r in runs) + " |",
+        "|---|" + "---|" * len(runs),
+    ]
+    for key, label in METRICS:
+        values = []
+        for r in runs:
+            value = summary["runs"][r].get(key)
+            values.append(f"{value}" if key == "median_latency_s" else fmt(value))
+        lines.append(f"| {label} | " + " | ".join(values) + " |")
+    return lines
+
+
+def question_table(rows: List[Dict[str, Any]]) -> List[str]:
+    lines = [
+        "| ID | Category | Question | Result | Status | Answer |",
+        "|---|---|---|---|---|---|",
+    ]
+    for row in rows:
+        mark = "✅" if row["is_correct"] == "True" else "❌"
+        lines.append(
+            f"| {row['id']} | {row['category']} | {short(row['question'], 80)} | {mark} {row['outcome']} | "
+            f"{row['status']} | {short(row['answer'])} |"
+        )
+    return lines
+
+
+def heldout_section() -> List[str]:
+    """Held-out set: questions that never influenced any design decision."""
+    path = RESULTS_DIR / "summary_heldout.json"
+    if not path.exists():
+        return []
+    summary = json.loads(path.read_text())
+    runs = [r for r in RUN_LABELS if r in summary["runs"]]
+
+    lines = [
+        "## Held-out set: summary",
+        "",
+        f"Run once on {summary['generated_at']}; the system was not changed after seeing these results.",
+        "",
+        *metrics_table(summary, runs),
+        "",
+    ]
+    rows = load_rows("full", prefix="heldout_")
+    if rows:
+        lines += ["### Held-out set, per-question results: full system", "", *question_table(rows), ""]
+    return lines
+
+
 def main():
     summary = json.loads((RESULTS_DIR / "summary.json").read_text())
     runs = [r for r in RUN_LABELS if r in summary["runs"]]
@@ -59,22 +109,34 @@ def main():
         f"Generated {summary['generated_at']} · model `{summary['llm_model']}` · top-k {summary['top_k']} · "
         f"similarity threshold {summary['similarity_threshold']}",
         "",
-        "32 questions: 22 answerable (10 direct, 5 paraphrased, 4 conditional, 3 false-premise) and "
-        "10 **not answerable from the handbook** (7 related-but-missing topics, 3 off-topic). "
         "Grading is deterministic: an answer is correct only if it contains every required fact; "
-        "an unanswerable question is correct only if the system refuses. See `eval/questions.json`.",
+        "an unanswerable question is correct only if the system refuses.",
         "",
-        "## Summary",
+        "## Two question sets, and why",
         "",
-        "| Metric | " + " | ".join(RUN_LABELS[r] for r in runs) + " |",
-        "|---|" + "---|" * len(runs),
+        "No model is trained in this project, but the system was still **tuned by hand**: the synonym list, "
+        "the similarity threshold, prompt rule 6 and the evidence-checker fix were each added after seeing "
+        "how the system handled the development questions. A score on those same questions is therefore "
+        "partly circular, because the system was adjusted until it passed them. \"Held out\" here means "
+        "questions kept out of that development loop: they never influenced a design decision.",
+        "",
+        "| Set | Questions | Written by | Used for tuning? | What its score means |",
+        "|---|---|---|---|---|",
+        "| **Development** (`questions.json`) | 32 (22 answerable, 10 not) | Developer, during development "
+        "| Yes | Does the system work on the cases it was built around? (optimistic) |",
+        "| **Held-out** (`questions_heldout.json`) | 25 (15 answerable, 10 not) | A separate AI agent given "
+        "**only the handbook** (no code, prompt, synonym list or other questions), after tuning was frozen "
+        "| No | Does it generalize to questions and wording the developer didn't choose? |",
+        "",
+        "The held-out set was run once, and the system was not changed afterwards. Failures on it are "
+        "reported, not fixed: fixing them would turn them into development questions. Remaining bias: the "
+        "question writer is also an AI model, and it independently chose some of the same topics as the "
+        "development set (401(k), dental, home internet, PTO rollover), with different wording.",
+        "",
+        "## Development set: summary",
+        "",
+        *metrics_table(summary, runs),
     ]
-    for key, label in METRICS:
-        values = []
-        for r in runs:
-            value = summary["runs"][r].get(key)
-            values.append(f"{value}" if key == "median_latency_s" else fmt(value))
-        lines.append(f"| {label} | " + " | ".join(values) + " |")
 
     lines += [
         "",
@@ -107,27 +169,22 @@ def main():
         "",
     ]
 
-    # Per-question table for the full system
+    lines += heldout_section()
+
+    # Per-question tables for the main set
     for run_name in runs:
         rows = load_rows(run_name)
         if not rows:
             continue
         counts = summary["runs"][run_name]["status_counts"]
         lines += [
-            f"## Per-question results: {RUN_LABELS[run_name]}",
+            f"## Development set, per-question results: {RUN_LABELS[run_name]}",
             "",
             "Statuses: " + ", ".join(f"`{k}` {v}" for k, v in counts.items()),
             "",
-            "| ID | Category | Question | Result | Status | Answer |",
-            "|---|---|---|---|---|---|",
+            *question_table(rows),
+            "",
         ]
-        for row in rows:
-            mark = "✅" if row["is_correct"] == "True" else "❌"
-            lines.append(
-                f"| {row['id']} | {row['category']} | {short(row['question'], 80)} | {mark} {row['outcome']} | "
-                f"{row['status']} | {short(row['answer'])} |"
-            )
-        lines.append("")
 
     (RESULTS_DIR / "summary.md").write_text("\n".join(lines))
     print(f"Wrote {RESULTS_DIR / 'summary.md'}")

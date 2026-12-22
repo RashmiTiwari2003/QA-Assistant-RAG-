@@ -1,7 +1,13 @@
 """
 Evaluation Runner
-Runs every question in questions.json through the Q&A system and grades the results
-Run from the project root: backend/venv/bin/python eval/run_eval.py [--runs full no_gate no_context]
+Runs every question in a question set through the Q&A system and grades the results
+Run from the project root: backend/venv/bin/python eval/run_eval.py [--runs full no_gate no_context] [--set heldout]
+
+Question sets:
+  main      questions.json (32), the development set: written and used while the system was tuned
+  heldout   questions_heldout.json (25), written after tuning was frozen by a separate AI agent
+            that was given only the handbook (no code, no prompt, no synonym list, no other
+            questions); run once, with no changes to the system afterwards
 
 Runs:
   full        the complete system (relevance gate + grounded prompt + evidence check)
@@ -33,6 +39,12 @@ from app.runtime.qna import answer_question  # noqa: E402
 from app.services.rag_pipeline import rag_pipeline  # noqa: E402
 
 RESULTS_DIR = EVAL_DIR / "results"
+
+# question file, results-file prefix, summary file
+QUESTION_SETS = {
+    "main": ("questions.json", "", "summary.json"),
+    "heldout": ("questions_heldout.json", "heldout_", "summary_heldout.json"),
+}
 
 NO_CONTEXT_PROMPT = (
     "You are the Acme Corp HR assistant. Answer the employee's question about Acme Corp's "
@@ -173,10 +185,10 @@ def summarize(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 
-def regrade(run_name: str, questions: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Re-grade saved answers with the current questions.json (no model calls)."""
+def regrade(run_name: str, questions: List[Dict[str, Any]], prefix: str = "") -> List[Dict[str, Any]]:
+    """Re-grade saved answers with the current questions file (no model calls)."""
     by_id = {item["id"]: item for item in questions}
-    with open(RESULTS_DIR / f"results_{run_name}.csv") as f:
+    with open(RESULTS_DIR / f"results_{prefix}{run_name}.csv") as f:
         rows = list(csv.DictReader(f))
 
     for row in rows:
@@ -198,35 +210,39 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--runs", nargs="+", default=["full", "no_gate", "no_context"],
                         choices=["full", "no_gate", "no_context"])
+    parser.add_argument("--set", dest="question_set", default="main", choices=list(QUESTION_SETS),
+                        help="Question set: main (questions.json) or heldout (questions_heldout.json)")
     parser.add_argument("--limit", type=int, default=None, help="Only run the first N questions")
     parser.add_argument("--regrade", action="store_true",
-                        help="Re-grade saved results with the current questions.json, without calling the model")
+                        help="Re-grade saved results with the current questions file, without calling the model")
     args = parser.parse_args()
 
-    questions = json.loads((EVAL_DIR / "questions.json").read_text())[:args.limit]
+    questions_file, prefix, summary_file = QUESTION_SETS[args.question_set]
+    questions = json.loads((EVAL_DIR / questions_file).read_text())[:args.limit]
     RESULTS_DIR.mkdir(exist_ok=True)
     if not args.regrade:
         rag_pipeline.load_knowledge_base()
 
     summaries = {}
     for run_name in args.runs:
-        rows = regrade(run_name, questions) if args.regrade else run(run_name, questions)
+        rows = regrade(run_name, questions, prefix) if args.regrade else run(run_name, questions)
         summaries[run_name] = summarize(rows)
 
-        with open(RESULTS_DIR / f"results_{run_name}.csv", "w", newline="") as f:
+        with open(RESULTS_DIR / f"results_{prefix}{run_name}.csv", "w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
             writer.writeheader()
             writer.writerows(rows)
         print(json.dumps(summaries[run_name], indent=2))
 
     summary = {
+        'question_set': args.question_set,
         'generated_at': datetime.now().isoformat(timespec="seconds"),
         'llm_model': SYSTEM_DEFAULT_LLM["model"],
         'top_k': RETRIEVAL_SETTINGS["top_k"],
         'similarity_threshold': RETRIEVAL_SETTINGS["similarity_threshold"],
         'runs': summaries,
     }
-    summary_path = RESULTS_DIR / "summary.json"
+    summary_path = RESULTS_DIR / summary_file
     previous = json.loads(summary_path.read_text()) if summary_path.exists() else {'runs': {}}
     previous['runs'].update(summaries)
     summary['runs'] = previous['runs']

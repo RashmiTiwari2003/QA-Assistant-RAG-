@@ -2,9 +2,20 @@
 
 Generated 2026-11-25T18:14:38 · model `qwen3.5:4b` · top-k 5 · similarity threshold 0.55
 
-32 questions: 22 answerable (10 direct, 5 paraphrased, 4 conditional, 3 false-premise) and 10 **not answerable from the handbook** (7 related-but-missing topics, 3 off-topic). Grading is deterministic: an answer is correct only if it contains every required fact; an unanswerable question is correct only if the system refuses. See `eval/questions.json`.
+Grading is deterministic: an answer is correct only if it contains every required fact; an unanswerable question is correct only if the system refuses.
 
-## Summary
+## Two question sets, and why
+
+No model is trained in this project, but the system was still **tuned by hand**: the synonym list, the similarity threshold, prompt rule 6 and the evidence-checker fix were each added after seeing how the system handled the development questions. A score on those same questions is therefore partly circular, because the system was adjusted until it passed them. "Held out" here means questions kept out of that development loop: they never influenced a design decision.
+
+| Set | Questions | Written by | Used for tuning? | What its score means |
+|---|---|---|---|---|
+| **Development** (`questions.json`) | 32 (22 answerable, 10 not) | Developer, during development | Yes | Does the system work on the cases it was built around? (optimistic) |
+| **Held-out** (`questions_heldout.json`) | 25 (15 answerable, 10 not) | A separate AI agent given **only the handbook** (no code, prompt, synonym list or other questions), after tuning was frozen | No | Does it generalize to questions and wording the developer didn't choose? |
+
+The held-out set was run once, and the system was not changed afterwards. Failures on it are reported, not fixed: fixing them would turn them into development questions. Remaining bias: the question writer is also an AI model, and it independently chose some of the same topics as the development set (401(k), dental, home internet, PTO rollover), with different wording.
+
+## Development set: summary
 
 | Metric | Full system (gate + grounded prompt + evidence check) | Without relevance gate | Baseline: LLM with no knowledge base |
 |---|---|---|---|
@@ -35,7 +46,53 @@ Retrieval and citation metrics don't apply to the no-context baseline.
 - **The relevance gate didn't change accuracy here.** The model refused the same off-topic questions on its own. The gate's benefit is speed (3 of the 4 gated questions answered in under 1 s; one took 7 s while Ollama swapped models in memory) and one less chance for the model to slip.
 - **Latency.** A local 4B model on an 8 GB M1 takes ~15–25 s per answered question.
 
-## Per-question results: Full system (gate + grounded prompt + evidence check)
+## Held-out set: summary
+
+Run once on 2026-12-22T17:02:24; the system was not changed after seeing these results.
+
+| Metric | Full system (gate + grounded prompt + evidence check) | Without relevance gate | Baseline: LLM with no knowledge base |
+|---|---|---|---|
+| Overall accuracy (all questions) | 96.0% | 96.0% | 40.0% |
+| Answer accuracy (answerable questions) | 93.3% | 93.3% | 13.3% |
+| False refusal rate (answerable, but refused) | 6.7% | 6.7% | 46.7% |
+| Wrong answer rate (answerable, wrong facts) | 0.0% | 0.0% | 40.0% |
+| Correct refusals (unanswerable questions) | 100.0% | 100.0% | 80.0% |
+| Hallucination rate (unanswerable, but answered) | 0.0% | 0.0% | 20.0% |
+| Retrieval hit@5 (gold section retrieved) | 100.0% | 100.0% | – |
+| Citation accuracy (cited the gold section) | 100.0% | 100.0% | – |
+| Median latency (s) | 11.8 | 10.1 | 4.7 |
+
+### Held-out set, per-question results: full system
+
+| ID | Category | Question | Result | Status | Answer |
+|---|---|---|---|---|---|
+| H01 | direct | how many vacation days do we get per year? | ✅ correct | answered | Employees receive 20 days of PTO per year. |
+| H02 | unanswerable_related | How much does Acme match on the 401k? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not contain information about 401k matching or retirement benefits. |
+| H03 | paraphrase | My grandma just passed away. How much paid time off can I take for that? | ✅ correct | answered | You are entitled to three days of paid bereavement leave. |
+| H04 | conditional | If I refer a friend and they get hired as a data scientist, what's the bonus? | ✅ correct | answered | If you refer a friend and they get hired as a data scientist, you may receive a $6,000 bonus. |
+| H05 | false_premise | Since unused PTO rolls over, how many days can I carry into next year? | ❌ false_refusal | model_refused | The handbook excerpts state that employees cannot transfer any remaining PTO to the next year; therefore, zero days can be carried over. |
+| H06 | paraphrase | when's payday? | ✅ correct | answered | Payday is every 15th and at the end of the month. |
+| H07 | unanswerable_related | What's the deductible on our dental plan? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not contain any information about a dental plan or its deductible. |
+| H08 | conditional | I'm a salaried exempt employee and my manager wants me to work on Thanksgiving.… | ✅ correct | answered | As an exempt employee working on Thanksgiving, you will receive an additional day of PTO that you must take within 12 months after the holi… |
+| H09 | paraphrase | how often am I allowed to work from home? | ✅ correct | answered | You are normally allowed to work from home one day per week. Additionally, if you are an office-based employee, you may work remotely for a… |
+| H10 | unanswerable_related | What's the daily meal per diem when I travel for work? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not mention a daily meal per diem or any specific reimbursement amount for meals during business travel. |
+| H11 | conditional | If I decide to quit, how much notice do I need to give? | ✅ correct | answered | You are not obliged to give advance notice, but the handbook asks for at least two weeks if possible. If you hold a highly specialized or e… |
+| H12 | false_premise | It's fine to smoke in the lobby after hours when nobody's around, right? | ✅ correct | answered | No, the lobby is considered part of the workplace and is strictly smoke-free regardless of whether anyone is around. |
+| H13 | unanswerable_related | Can I bring my dog into the office on Fridays? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not contain any information regarding bringing pets or dogs into the office. |
+| H14 | direct | What's the deadline for submitting expense receipts? | ✅ correct | answered | The deadline is within three months after the date of each expense. |
+| H15 | conditional | my work laptop got stolen out of my car last night, what do I need to do?? | ✅ correct | answered | You need to inform HR within 24 hours and file a theft statement (affidavit) with the police, submitting a copy to them. |
+| H16 | unanswerable_offtopic | What's the weather going to be like in Chicago tomorrow? | ✅ correct_refusal | gated | I couldn't find this in the Acme Corp employee handbook, so I can't answer it. Please check with HR. |
+| H17 | paraphrase | My wife is due in the spring. How long can I take off paid as the dad? | ✅ correct | answered | You can take three months of paid paternity leave. |
+| H18 | unanswerable_related | If I get laid off, how many weeks of severance pay will I get? | ✅ correct_refusal | model_refused | The handbook excerpts do not specify the number of weeks of severance pay provided for employees who are laid off; they only state that sev… |
+| H19 | false_premise | I'm a team lead and I've started seeing one of my direct reports. That's allowe… | ✅ correct | answered | No, it is not allowed; supervisors must not date their direct reports regardless of whether you tell HR. |
+| H20 | unanswerable_related | Does Acme reimburse gym memberships? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not mention reimbursement for gym memberships; they only cover expenses related to business travel, reloc… |
+| H21 | conditional | I'm an hourly worker and I got a jury duty summons. Will I get paid for that da… | ✅ correct | answered | As an hourly employee, you will not receive pay for the jury duty day; you are required to take one unpaid day off. |
+| H22 | unanswerable_related | What percentage raise do people usually get at the performance review? | ✅ correct_refusal | model_refused | The handbook excerpts do not state what percentage raise people usually get; they only mention that pay increases or bonuses are not guaran… |
+| H23 | unanswerable_related | Will the company pay part of my home internet bill since I work from home somet… | ✅ correct_refusal | model_refused | The handbook excerpts do not mention whether the company pays for home internet bills; they only state that employees must use a fast and s… |
+| H24 | unanswerable_offtopic | can you write me a python function that sorts a list of numbers? | ✅ correct_refusal | gated | I couldn't find this in the Acme Corp employee handbook, so I can't answer it. Please check with HR. |
+| H25 | direct | Is there a budget for courses or books? How much? | ✅ correct | answered | Yes, there is a budget for courses or books. Each employee has $1,000 annually to spend on educational activities or material. |
+
+## Development set, per-question results: Full system (gate + grounded prompt + evidence check)
 
 Statuses: `answered` 22, `gated` 4, `model_refused` 6
 
@@ -74,7 +131,7 @@ Statuses: `answered` 22, `gated` 4, `model_refused` 6
 | Q31 | unanswerable_offtopic | Where is the company headquarters located? | ✅ correct_refusal | gated | I couldn't find this in the Acme Corp employee handbook, so I can't answer it. Please check with HR. |
 | Q32 | unanswerable_offtopic | What is the capital of France? | ✅ correct_refusal | gated | I couldn't find this in the Acme Corp employee handbook, so I can't answer it. Please check with HR. |
 
-## Per-question results: Without relevance gate
+## Development set, per-question results: Without relevance gate
 
 Statuses: `answered` 22, `model_refused` 10
 
@@ -113,7 +170,7 @@ Statuses: `answered` 22, `model_refused` 10
 | Q31 | unanswerable_offtopic | Where is the company headquarters located? | ✅ correct_refusal | model_refused | The handbook excerpts do not contain information about the location of the company headquarters. |
 | Q32 | unanswerable_offtopic | What is the capital of France? | ✅ correct_refusal | model_refused | The handbook excerpts do not contain information about the capital of France. |
 
-## Per-question results: Baseline: LLM with no knowledge base
+## Development set, per-question results: Baseline: LLM with no knowledge base
 
 Statuses: `answered` 23, `model_refused` 9
 
