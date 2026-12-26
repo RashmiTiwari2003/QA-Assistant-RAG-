@@ -1,20 +1,13 @@
-import { Box, Chip, Typography } from '@mui/material'
+import { Box, Typography } from '@mui/material'
 import { useEffect, useRef, useState } from 'react'
 import { toast } from 'react-toastify'
 import { askQuestion, getHealth, getKnowledgeBase } from '../utils/api'
 import type { AskResponse, HealthResponse, KnowledgeBaseSection } from '../utils/api'
+import { CHAPTER_QUESTIONS, SAMPLE_QUESTIONS } from '../utils/sampleQuestions'
 import AnswerCard from '../components/AnswerCard'
 import QuestionInput from '../components/QuestionInput'
 import KnowledgeBaseSidebar from '../components/KnowledgeBaseSidebar'
-
-const SAMPLE_QUESTIONS = [
-    "Can employees carry forward more than 10 days of leave?",
-    "How many days of paid sick leave do I get?",
-    "How much notice should I give before resigning?",
-    "What is the dress code?",
-    "Who is the CEO of Acme Corp?",
-    "Does the company offer stock options?",
-]
+import SuggestedQuestions from '../components/SuggestedQuestions'
 
 const LOADING_STEPS = [
     "Searching the handbook...",
@@ -37,7 +30,10 @@ const Assistant = () => {
     const [loadingStep, setLoadingStep] = useState(0)
     const [health, setHealth] = useState<HealthResponse | null>(null)
     const [sections, setSections] = useState<KnowledgeBaseSection[]>([])
+    const [selectedChapter, setSelectedChapter] = useState<string | null>(null)
     const bottomRef = useRef<HTMLDivElement>(null)
+
+    const chapterQuestions = selectedChapter ? CHAPTER_QUESTIONS[selectedChapter] ?? [] : []
 
     useEffect(() => {
         const loadInitialData = async () => {
@@ -93,7 +89,12 @@ const Assistant = () => {
 
     return (
         <Box className="flex h-screen">
-            <KnowledgeBaseSidebar sections={sections} health={health} />
+            <KnowledgeBaseSidebar
+                sections={sections}
+                health={health}
+                selectedChapter={selectedChapter}
+                onSelectChapter={setSelectedChapter}
+            />
 
             <Box className="flex min-w-0 flex-1 flex-col">
                 <Box className="flex-1 overflow-y-auto">
@@ -108,16 +109,15 @@ const Assistant = () => {
                                     handbook, with the exact source quoted. If the handbook doesn't cover it, the
                                     assistant will say so instead of guessing.
                                 </Typography>
-                                <Box className="mt-2 flex flex-wrap justify-center gap-2">
-                                    {SAMPLE_QUESTIONS.map(sample => (
-                                        <Chip
-                                            key={sample}
-                                            label={sample}
-                                            onClick={() => handleAsk(sample)}
-                                            variant="outlined"
-                                            sx={{ fontSize: "0.8rem", height: "auto", py: 0.75, "& .MuiChip-label": { whiteSpace: "normal" } }}
-                                        />
-                                    ))}
+                                <Box className="mt-2">
+                                    <SuggestedQuestions
+                                        questions={chapterQuestions.length ? chapterQuestions : SAMPLE_QUESTIONS}
+                                        title={chapterQuestions.length ? `Suggested questions · ${selectedChapter}` : undefined}
+                                        onClear={() => setSelectedChapter(null)}
+                                        onAsk={handleAsk}
+                                        disabled={isLoading}
+                                        centered
+                                    />
                                 </Box>
                             </Box>
                         )}
@@ -152,9 +152,18 @@ const Assistant = () => {
                     </Box>
                 </Box>
 
-                <Box className="mx-auto w-full max-w-3xl px-4 pb-5">
+                <Box className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 pb-5">
+                    {messages.length > 0 && chapterQuestions.length > 0 && (
+                        <SuggestedQuestions
+                            questions={chapterQuestions}
+                            title={`Suggested questions · ${selectedChapter}`}
+                            onClear={() => setSelectedChapter(null)}
+                            onAsk={handleAsk}
+                            disabled={isLoading}
+                        />
+                    )}
                     <QuestionInput value={question} onChange={setQuestion} onSubmit={() => handleAsk()} isLoading={isLoading} />
-                    <Typography sx={{ mt: 1, textAlign: "center", fontSize: "0.7rem", color: "#6B6A70" }}>
+                    <Typography sx={{ mt: -0.5, textAlign: "center", fontSize: "0.7rem", color: "#6B6A70" }}>
                         Answers are generated by a local model from the handbook only. Verify important details with HR.
                     </Typography>
                 </Box>

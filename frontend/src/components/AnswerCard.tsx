@@ -9,19 +9,29 @@ import SourceList from './SourceList'
 
 const STATUS_LABELS: Record<AskResponse["status"], string> = {
     answered: "Answered from handbook",
+    partial: "Partly answered",
     gated: "Not in knowledge base",
     model_refused: "Not in knowledge base",
     unverified: "Not in knowledge base (answer could not be verified)",
 }
 
+// Green: fully answered · yellow: partly answered · orange: not in the handbook
+const STATUS_COLORS = {
+    answered: { background: "#E8F5EC", text: "#1E7B3A", border: "#0000001A" },
+    partial: { background: "#FFF6DD", text: "#8A6100", border: "#F2C94C" },
+    not_found: { background: "#FDEDE3", text: "#A4470E", border: "#F2A36B" },
+}
+
 const AnswerCard = ({ response }: { response: AskResponse }) => {
     const [showDetails, setShowDetails] = useState(false)
     const isAnswered = response.answerable
+    const colors = response.status === "answered" ? STATUS_COLORS.answered
+        : response.status === "partial" ? STATUS_COLORS.partial : STATUS_COLORS.not_found
 
     return (
         <Box
             className="rounded-2xl bg-white p-4"
-            sx={{ border: isAnswered ? "1px solid #0000001A" : "1px solid #F2C94C", maxWidth: "100%" }}
+            sx={{ border: `1px solid ${colors.border}`, maxWidth: "100%" }}
         >
             <Chip
                 size="small"
@@ -31,15 +41,23 @@ const AnswerCard = ({ response }: { response: AskResponse }) => {
                     mb: 1.5,
                     fontWeight: 500,
                     fontSize: "0.75rem",
-                    backgroundColor: isAnswered ? "#E8F5EC" : "#FFF6DD",
-                    color: isAnswered ? "#1E7B3A" : "#8A6100",
-                    "& .MuiChip-icon": { color: isAnswered ? "#1E7B3A" : "#8A6100" },
+                    backgroundColor: colors.background,
+                    color: colors.text,
+                    "& .MuiChip-icon": { color: colors.text },
                 }}
             />
 
             <Box className="markdown-answer" sx={{ fontSize: "0.95rem", lineHeight: 1.6 }}>
                 <ReactMarkdown>{response.answer}</ReactMarkdown>
             </Box>
+
+            {response.status === "partial" && response.not_covered && (
+                <Box mt={1.5} className="rounded-lg px-3 py-2" sx={{ backgroundColor: STATUS_COLORS.partial.background }}>
+                    <Typography sx={{ fontSize: "0.82rem", color: STATUS_COLORS.partial.text }}>
+                        <strong>Not covered by the handbook:</strong> {response.not_covered} Please check with HR.
+                    </Typography>
+                </Box>
+            )}
 
             {response.sources.length > 0 && (
                 <Box mt={2}>

@@ -1,5 +1,5 @@
 """
-Reranker Experiment (retrieval only, not part of the system)
+Reranker Experiment (retrieval only; the reranker was tested and NOT adopted)
 Does a cross-encoder reranker over the top-20 hybrid candidates put the gold section in the top 5 more often?
 No LLM calls; measures retrieval only, not end-to-end answers.
 
@@ -7,8 +7,8 @@ Setup:  backend/venv/bin/pip install fastembed==0.10.0   (not in requirements.tx
 Run from the project root: backend/venv/bin/python eval/experiments/reranker_experiment.py
 
 Groups:
-  dev        answerable questions from questions.json
-  heldout    answerable questions from questions_heldout.json
+  dev        answerable questions from question_sets/questions_dev.json
+  heldout    answerable questions from question_sets/questions_heldout.json
   casual     two casual-wording questions that retrieval missed (from an earlier draft held-out set);
              they were used to choose the reranker, so they are not an unbiased test
 """
@@ -43,8 +43,8 @@ def gold_in_top_k(results: List[Dict[str, Any]], gold_section: str) -> bool:
 def main():
     rag_pipeline.load_knowledge_base()
     groups = {
-        "dev": json.loads((EVAL_DIR / "questions.json").read_text()),
-        "heldout": json.loads((EVAL_DIR / "questions_heldout.json").read_text()),
+        "dev": json.loads((EVAL_DIR / "experiments" / "question_sets" / "questions_dev.json").read_text()),
+        "heldout": json.loads((EVAL_DIR / "experiments" / "question_sets" / "questions_heldout.json").read_text()),
         "casual": CASUAL_QUESTIONS,
     }
     groups = {name: [q for q in questions if q["answerable"]] for name, questions in groups.items()}

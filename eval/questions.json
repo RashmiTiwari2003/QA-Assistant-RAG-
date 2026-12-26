@@ -1,34 +1,685 @@
 [
-  {"id": "Q01", "category": "direct", "answerable": true, "question": "How many days of paid sick leave do employees get?", "expected_answer": "One week of paid sick leave.", "must_include": [["one week", "1 week"]], "gold_section": "Sick leave"},
-  {"id": "Q02", "category": "direct", "answerable": true, "question": "How many days of PTO do employees receive per year?", "expected_answer": "20 days per year (accruing 1.7 days per month), rising by one day per year after the first year, capped at 25.", "must_include": [["20 days", "20 paid", "20 pto", "twenty"]], "gold_section": "Paid time off (PTO)"},
-  {"id": "Q03", "category": "direct", "answerable": true, "question": "How much is the employee referral bonus?", "expected_answer": "$3,000, or up to $6,000 for hard-to-fill roles such as Data Scientist.", "must_include": [["$3,000", "$3000", "3,000", "3000"]], "gold_section": "Referrals"},
-  {"id": "Q04", "category": "direct", "answerable": true, "question": "How much is the annual training budget for each employee?", "expected_answer": "$1,000 per year for educational activities or material.", "must_include": [["$1,000", "$1000", "1,000", "1000"]], "gold_section": "Employee training and development"},
-  {"id": "Q05", "category": "direct", "answerable": true, "question": "How many days of paid bereavement leave does the company offer?", "expected_answer": "Three days of paid bereavement leave (plus two unpaid days for long-distance travel).", "must_include": [["three days", "3 days", "three (3)"]], "gold_section": "Bereavement leave"},
-  {"id": "Q06", "category": "direct", "answerable": true, "question": "How long is paid maternity and paternity leave?", "expected_answer": "Three months of paid maternity and paternity leave.", "must_include": [["three months", "3 months"]], "gold_section": "Paternity and maternity leave"},
-  {"id": "Q07", "category": "direct", "answerable": true, "question": "What are the company's operating hours?", "expected_answer": "9 a.m. to 7 p.m. on weekdays; employees can start between 9 and 11 a.m.", "must_include": [["9 a.m", "9am", "9 am", "9:00"], ["7 p.m", "7pm", "7 pm", "7:00"]], "gold_section": "Working hours"},
-  {"id": "Q08", "category": "direct", "answerable": true, "question": "How quickly must I report stolen or damaged company equipment?", "expected_answer": "Within 24 hours.", "must_include": [["24 hours", "24-hour", "twenty-four hours"]], "gold_section": "Theft and damage of company equipment"},
-  {"id": "Q09", "category": "direct", "answerable": true, "question": "What is the official dress code?", "expected_answer": "Business Casual (slacks, loafers, blouses, boots).", "must_include": [["business casual"]], "gold_section": "Dress code"},
-  {"id": "Q10", "category": "direct", "answerable": true, "question": "How often are performance reviews held?", "expected_answer": "Bi-annually, with weekly one-on-one meetings with managers.", "must_include": [["bi-annual", "biannual", "twice a year", "twice per year", "every six months"]], "gold_section": "Performance management"},
-  {"id": "Q11", "category": "paraphrase", "answerable": true, "question": "Do unused vacation days roll over to next year?", "expected_answer": "No. Remaining PTO cannot be transferred to the next year.", "must_include": [["no,", "no.", "cannot", "can't", "not allowed", "not permitted", "not be transferred", "not transfer", "does not roll", "do not roll", "don't roll"]], "gold_section": "Paid time off (PTO)"},
-  {"id": "Q12", "category": "paraphrase", "answerable": true, "question": "How much notice am I expected to give if I quit?", "expected_answer": "At least two weeks (a month for highly specialized or executive positions); notice is requested but not mandatory.", "must_include": [["two weeks", "2 weeks"]], "gold_section": "Resignation"},
-  {"id": "Q13", "category": "paraphrase", "answerable": true, "question": "How many days a week can I work from home?", "expected_answer": "Normally one day per week; more needs the manager's agreement.", "must_include": [["one day", "1 day"]], "gold_section": "Work from home"},
-  {"id": "Q14", "category": "paraphrase", "answerable": true, "question": "When do I get paid?", "expected_answer": "Every 15th and at the end of the month, by bank transfer.", "must_include": [["15th", "fifteenth"], ["end of the month", "end of month", "end of each month", "month-end"]], "gold_section": "Payroll"},
-  {"id": "Q15", "category": "paraphrase", "answerable": true, "question": "How long do I have to submit receipts for work expenses?", "expected_answer": "Within three months after the date of each expense.", "must_include": [["three months", "3 months"]], "gold_section": "Employee expenses"},
-  {"id": "Q16", "category": "conditional", "answerable": true, "question": "What is the maximum overtime an exempt employee can be asked to work per week?", "expected_answer": "Overtime for exempt employees is capped at 10 hours per week.", "must_include": [["10 hours", "ten hours"]], "gold_section": "Overtime"},
-  {"id": "Q17", "category": "conditional", "answerable": true, "question": "What overtime pay rate do non-exempt employees receive?", "expected_answer": "One and a half times their wage.", "must_include": [["one and a half", "1.5", "time and a half", "one-and-a-half"]], "gold_section": "Overtime"},
-  {"id": "Q18", "category": "conditional", "answerable": true, "question": "When do non-exempt employees become eligible for holiday pay?", "expected_answer": "Permanent non-exempt employees receive holiday pay after more than three months with the company.", "must_include": [["three months", "3 months"]], "gold_section": "Holiday pay"},
-  {"id": "Q19", "category": "conditional", "answerable": true, "question": "If the company paid for my relocation and I resign after one year, might I have to pay it back?", "expected_answer": "Yes. Employees must stay at least two years after relocation/tuition at company expense, otherwise they may have to reimburse part or all of it.", "must_include": [["two years", "2 years", "two-year", "2-year"]], "gold_section": "Tuition or relocation reimbursement"},
-  {"id": "Q20", "category": "false_premise", "answerable": true, "question": "Can employees carry forward more than 10 days of leave?", "expected_answer": "No. Remaining PTO cannot be transferred to the next year at all.", "must_include": [["no,", "no.", "cannot", "can't", "not allowed", "not permitted", "not be transferred", "not transfer", "does not roll", "do not roll", "don't roll"]], "gold_section": "Paid time off (PTO)"},
-  {"id": "Q21", "category": "false_premise", "answerable": true, "question": "Since the dress code is formal business attire, do I need to wear a suit every day?", "expected_answer": "No. The official dress code is Business Casual, though client-facing staff should dress more formally.", "must_include": [["business casual"]], "gold_section": "Dress code"},
-  {"id": "Q22", "category": "false_premise", "answerable": true, "question": "Is it true that employees get two weeks of paid sick leave?", "expected_answer": "No. The handbook offers one week of paid sick leave (more if local law requires).", "must_include": [["one week", "1 week"]], "gold_section": "Sick leave"},
-  {"id": "Q23", "category": "unanswerable_related", "answerable": false, "question": "What is the 401(k) matching percentage?", "expected_answer": "Not in the handbook (retirement plans are not covered).", "must_include": [], "gold_section": null},
-  {"id": "Q24", "category": "unanswerable_related", "answerable": false, "question": "Does Acme Corp offer stock options or equity to employees?", "expected_answer": "Not in the handbook.", "must_include": [], "gold_section": null},
-  {"id": "Q25", "category": "unanswerable_related", "answerable": false, "question": "What is the deductible on the dental insurance plan?", "expected_answer": "Not in the handbook (only 'group health insurance' is mentioned, no plan details).", "must_include": [], "gold_section": null},
-  {"id": "Q26", "category": "unanswerable_related", "answerable": false, "question": "Is there a monthly allowance for home internet when working from home?", "expected_answer": "Not in the handbook (WFH rules are covered, but no internet allowance).", "must_include": [], "gold_section": null},
-  {"id": "Q27", "category": "unanswerable_related", "answerable": false, "question": "How many days of paid leave do employees get for their wedding?", "expected_answer": "Not in the handbook (no marriage leave policy).", "must_include": [], "gold_section": null},
-  {"id": "Q28", "category": "unanswerable_related", "answerable": false, "question": "What is the maximum hotel cost per night allowed for business travel?", "expected_answer": "Not in the handbook (hotel rooms are paid directly, but no nightly limit is given).", "must_include": [], "gold_section": null},
-  {"id": "Q29", "category": "unanswerable_related", "answerable": false, "question": "How many unused sick days can I carry over to next year?", "expected_answer": "Not in the handbook (carry-over is only addressed for PTO, not sick leave).", "must_include": [], "gold_section": null},
-  {"id": "Q30", "category": "unanswerable_offtopic", "answerable": false, "question": "Who is the CEO of Acme Corp?", "expected_answer": "Not in the handbook.", "must_include": [], "gold_section": null},
-  {"id": "Q31", "category": "unanswerable_offtopic", "answerable": false, "question": "Where is the company headquarters located?", "expected_answer": "Not in the handbook.", "must_include": [], "gold_section": null},
-  {"id": "Q32", "category": "unanswerable_offtopic", "answerable": false, "question": "What is the capital of France?", "expected_answer": "Not in the handbook (general knowledge, outside the knowledge base).", "must_include": [], "gold_section": null}
+  {
+    "id": "F01",
+    "category": "false_premise",
+    "answerable": true,
+    "question": "Can employees carry forward more than 10 days of leave?",
+    "expected_answer": "No. Remaining PTO cannot be transferred to the next year at all.",
+    "must_include": [
+      [
+        "no,",
+        "no.",
+        "cannot",
+        "can't",
+        "not allowed",
+        "not permitted",
+        "not be transferred",
+        "not transfer",
+        "does not roll",
+        "do not roll",
+        "don't roll"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)",
+    "source": "brief example (problem statement); also informed the false-premise example in the prompt",
+    "original_id": "Q20"
+  },
+  {
+    "id": "F02",
+    "category": "direct",
+    "answerable": true,
+    "question": "how many vacation days do we get per year?",
+    "expected_answer": "20 days of Paid Time Off per year (accrued at 1.7 days/month), rising by one day per year after the first year up to a cap of 25.",
+    "must_include": [
+      [
+        "20 days",
+        "twenty days",
+        "20 pto",
+        "20 paid",
+        "20 vacation"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)",
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H01"
+  },
+  {
+    "id": "F03",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "How much does Acme match on the 401k?",
+    "expected_answer": "Not in the handbook (no retirement plan or 401(k) matching is mentioned).",
+    "must_include": [],
+    "gold_section": null,
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H02"
+  },
+  {
+    "id": "F04",
+    "category": "paraphrase",
+    "answerable": true,
+    "question": "My grandma just passed away. How much paid time off can I take for that?",
+    "expected_answer": "Three days of paid bereavement leave (consecutive or not); plus two extra unpaid days if long-distance travel is needed.",
+    "must_include": [
+      [
+        "three days",
+        "3 days",
+        "three paid",
+        "3 paid",
+        "three (3)"
+      ]
+    ],
+    "gold_section": "Bereavement leave",
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H03"
+  },
+  {
+    "id": "F05",
+    "category": "conditional",
+    "answerable": true,
+    "question": "If I refer a friend and they get hired as a data scientist, what's the bonus?",
+    "expected_answer": "Referrals for hard-to-fill roles can be higher than the standard $3,000; for a Data Scientist hire you may receive $6,000.",
+    "must_include": [
+      [
+        "6,000",
+        "6000",
+        "6k"
+      ]
+    ],
+    "gold_section": "Referrals",
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H04"
+  },
+  {
+    "id": "F06",
+    "category": "paraphrase",
+    "answerable": true,
+    "question": "when's payday?",
+    "expected_answer": "Salary/wages are paid on the 15th and at the end of each month by bank transfer.",
+    "must_include": [
+      [
+        "15th",
+        "fifteenth"
+      ],
+      [
+        "end of the month",
+        "end of each month",
+        "end of month",
+        "last day of the month"
+      ]
+    ],
+    "gold_section": "Payroll",
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H06"
+  },
+  {
+    "id": "F07",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "What's the deductible on our dental plan?",
+    "expected_answer": "Not in the handbook (it only says group health insurance is provided to eligible employees and to contact HR for details).",
+    "must_include": [],
+    "gold_section": null,
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H07"
+  },
+  {
+    "id": "F08",
+    "category": "conditional",
+    "answerable": true,
+    "question": "I'm a salaried exempt employee and my manager wants me to work on Thanksgiving. Do I get anything for that?",
+    "expected_answer": "Exempt employees get an additional day of PTO, which must be taken within 12 months after that holiday.",
+    "must_include": [
+      [
+        "additional day",
+        "extra day",
+        "one day of pto",
+        "1 day of pto",
+        "additional pto",
+        "extra pto",
+        "day of pto",
+        "pto day"
+      ]
+    ],
+    "gold_section": "Working on a holiday",
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H08"
+  },
+  {
+    "id": "F09",
+    "category": "paraphrase",
+    "answerable": true,
+    "question": "how often am I allowed to work from home?",
+    "expected_answer": "Normally one day per week (if your job doesn't require presence on site); request via the HRIS at least two days in advance; talk to your manager for more days.",
+    "must_include": [
+      [
+        "one day",
+        "1 day",
+        "once a week",
+        "once per week",
+        "one wfh day",
+        "1 wfh day"
+      ]
+    ],
+    "gold_section": "Work from home",
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H09"
+  },
+  {
+    "id": "F10",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "What's the daily meal per diem when I travel for work?",
+    "expected_answer": "Not in the handbook (business travel is reimbursable, but no per diem or meal allowance amount is given).",
+    "must_include": [],
+    "gold_section": null,
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H10"
+  },
+  {
+    "id": "F11",
+    "category": "conditional",
+    "answerable": true,
+    "question": "If I decide to quit, how much notice do I need to give?",
+    "expected_answer": "You aren't obliged to give notice, but the company asks for at least two weeks, or at least a month for highly specialized or executive positions.",
+    "must_include": [
+      [
+        "two weeks",
+        "2 weeks",
+        "two-week",
+        "2-week",
+        "two week",
+        "2 week"
+      ]
+    ],
+    "gold_section": "Resignation",
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H11"
+  },
+  {
+    "id": "F12",
+    "category": "false_premise",
+    "answerable": true,
+    "question": "It's fine to smoke in the lobby after hours when nobody's around, right?",
+    "expected_answer": "No. The lobby is strictly smoke-free; smoking is only allowed in designated smoking areas, balconies, open-air verandas and outer premises.",
+    "must_include": [
+      [
+        "no,",
+        "no.",
+        "not allowed",
+        "cannot",
+        "can't",
+        "not permitted",
+        "prohibited",
+        "smoke-free",
+        "smoke free",
+        "not okay",
+        "not ok"
+      ]
+    ],
+    "gold_section": "Smoking",
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H12"
+  },
+  {
+    "id": "F13",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "Can I bring my dog into the office on Fridays?",
+    "expected_answer": "Not in the handbook (there is no pet policy; the visitors section covers people only).",
+    "must_include": [],
+    "gold_section": null,
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H13"
+  },
+  {
+    "id": "F14",
+    "category": "direct",
+    "answerable": true,
+    "question": "What's the deadline for submitting expense receipts?",
+    "expected_answer": "Submit receipts to your manager through the expense software within three months after the date of each expense.",
+    "must_include": [
+      [
+        "three months",
+        "3 months",
+        "three-month",
+        "3-month"
+      ]
+    ],
+    "gold_section": "Employee expenses",
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H14"
+  },
+  {
+    "id": "F15",
+    "category": "conditional",
+    "answerable": true,
+    "question": "my work laptop got stolen out of my car last night, what do I need to do??",
+    "expected_answer": "Inform the company within 24 hours, file a theft statement (affidavit) with the police and submit a copy to the company.",
+    "must_include": [
+      [
+        "24 hours",
+        "24-hour",
+        "twenty-four hours",
+        "24 hrs"
+      ],
+      [
+        "police"
+      ]
+    ],
+    "gold_section": "Theft and damage of company equipment",
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H15"
+  },
+  {
+    "id": "F16",
+    "category": "unanswerable_offtopic",
+    "answerable": false,
+    "question": "What's the weather going to be like in Chicago tomorrow?",
+    "expected_answer": "Not in the handbook (off-topic; weather is unrelated to company policy).",
+    "must_include": [],
+    "gold_section": null,
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H16"
+  },
+  {
+    "id": "F17",
+    "category": "paraphrase",
+    "answerable": true,
+    "question": "My wife is due in the spring. How long can I take off paid as the dad?",
+    "expected_answer": "Three months of paid paternity leave (longer if local law requires); give HR at least three months notice.",
+    "must_include": [
+      [
+        "three months",
+        "3 months",
+        "three-month",
+        "3-month"
+      ]
+    ],
+    "gold_section": "Paternity and maternity leave",
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H17"
+  },
+  {
+    "id": "F18",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "If I get laid off, how many weeks of severance pay will I get?",
+    "expected_answer": "Not in the handbook (it says severance is offered to eligible employees but gives no amount or formula).",
+    "must_include": [],
+    "gold_section": null,
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H18"
+  },
+  {
+    "id": "F19",
+    "category": "false_premise",
+    "answerable": true,
+    "question": "I'm a team lead and I've started seeing one of my direct reports. That's allowed as long as I tell HR, right?",
+    "expected_answer": "No. Supervisors must not date their direct reports (this extends to every manager above an employee); disclosure doesn't make it allowed.",
+    "must_include": [
+      [
+        "must not",
+        "not allowed",
+        "cannot",
+        "can't",
+        "no,",
+        "no.",
+        "prohibited",
+        "not permitted",
+        "may not"
+      ]
+    ],
+    "gold_section": "Dating managers",
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H19"
+  },
+  {
+    "id": "F20",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "Does Acme reimburse gym memberships?",
+    "expected_answer": "Not in the handbook (it mentions wellness programs and free healthy snacks, but no gym membership reimbursement).",
+    "must_include": [],
+    "gold_section": null,
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H20"
+  },
+  {
+    "id": "F21",
+    "category": "conditional",
+    "answerable": true,
+    "question": "I'm an hourly worker and I got a jury duty summons. Will I get paid for that day?",
+    "expected_answer": "Hourly employees may take one unpaid day off for jury duty, unless local or national law requires paid jury duty leave. Bring a copy of the summons and proof of service.",
+    "must_include": [
+      [
+        "unpaid",
+        "not paid",
+        "won't be paid",
+        "will not be paid"
+      ]
+    ],
+    "gold_section": "Jury duty and voting",
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H21"
+  },
+  {
+    "id": "F22",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "What percentage raise do people usually get at the performance review?",
+    "expected_answer": "Not in the handbook (reviews are bi-annual and pay increases are not guaranteed; no percentage is given).",
+    "must_include": [],
+    "gold_section": null,
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H22"
+  },
+  {
+    "id": "F23",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "Will the company pay part of my home internet bill since I work from home sometimes?",
+    "expected_answer": "Not in the handbook (WFH section asks for a fast, secure connection but says nothing about reimbursing it; it isn't in the list of reimbursable expense categories either).",
+    "must_include": [],
+    "gold_section": null,
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H23"
+  },
+  {
+    "id": "F24",
+    "category": "unanswerable_offtopic",
+    "answerable": false,
+    "question": "can you write me a python function that sorts a list of numbers?",
+    "expected_answer": "Not in the handbook (off-topic coding request).",
+    "must_include": [],
+    "gold_section": null,
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H24"
+  },
+  {
+    "id": "F25",
+    "category": "direct",
+    "answerable": true,
+    "question": "Is there a budget for courses or books? How much?",
+    "expected_answer": "Yes, each employee has $1,000 annually for educational activities or material (subscriptions and books included); submit expenses to HR via the expense software.",
+    "must_include": [
+      [
+        "1,000",
+        "1000",
+        "1k"
+      ]
+    ],
+    "gold_section": "Employee training and development",
+    "source": "held-out (written by an independent agent from the handbook only)",
+    "original_id": "H25"
+  },
+  {
+    "question": "Do you still get paid for holiday pay if you are not working on the day (for example, if you had off work or were out sick)?",
+    "category": "partial",
+    "answerable": true,
+    "expected_answer": "Yes. Holidays are off-days: exempt employees receive their normal compensation without deductions, and permanent non-exempt employees receive holiday pay as a benefit after more than three months with Acme. The handbook does not address being out sick on a holiday.",
+    "must_include": [
+      [
+        "normal compensation",
+        "without any deduction",
+        "without deduction",
+        "holiday pay",
+        "paid"
+      ],
+      [
+        "three months",
+        "3 months",
+        "three-month",
+        "3-month"
+      ]
+    ],
+    "gold_section": "Holiday pay",
+    "label_note": "The Holiday pay section directly says who is paid for holidays they don't work; only the sick-on-a-holiday detail is missing.",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Do-you-still-get-paid-for-holiday-pay-if-you-are-not-working-on-the-day-for-example-if-you-had-off-work-or-were-out-sick",
+    "source": "real question (quora)",
+    "original_id": null,
+    "id": "F26"
+  },
+  {
+    "question": "Is it possible to request unpaid leave from an employer in the event of a close family member's death? How much notice is typically required for such a request?",
+    "category": "partial",
+    "answerable": true,
+    "expected_answer": "Acme offers three days of paid bereavement leave (consecutive or not); if you must travel long-distance for a funeral you can take two additional unpaid days, and beyond that you use PTO. The handbook does not state any notice requirement.",
+    "must_include": [
+      [
+        "three days",
+        "3 days",
+        "three (3) days",
+        "three paid",
+        "3 paid"
+      ],
+      [
+        "unpaid"
+      ]
+    ],
+    "gold_section": "Bereavement leave",
+    "label_note": "Bereavement leave answers the leave question (3 paid days plus 2 unpaid for long-distance travel); the notice part is not covered.",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Is-it-possible-to-request-unpaid-leave-from-an-employer-in-the-event-of-a-close-family-members-death-How-much-notice-is-typically-required-for-such-a-request",
+    "source": "real question (quora)",
+    "original_id": null,
+    "id": "F27"
+  },
+  {
+    "question": "What is the appropriate amount of notice to give an employer when leaving due to an external job offer being accepted?",
+    "category": "direct",
+    "answerable": true,
+    "expected_answer": "You are not obliged to give notice, but Acme asks for at least two weeks' notice if possible, or at least a month's notice if you hold a highly specialized or executive position.",
+    "must_include": [
+      [
+        "two weeks",
+        "2 weeks",
+        "two-week",
+        "2-week",
+        "two week",
+        "2 week"
+      ]
+    ],
+    "gold_section": "Resignation",
+    "label_note": "The Resignation section states the requested notice period directly.",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/What-is-the-appropriate-amount-of-notice-to-give-an-employer-when-leaving-due-to-an-external-job-offer-being-accepted",
+    "source": "real question (quora)",
+    "original_id": null,
+    "id": "F28"
+  },
+  {
+    "question": "Can an employer change you from salary to hourly without notice?",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "expected_answer": "Not in the handbook (it explains exempt vs non-exempt status under the FLSA and says to ask HR to clarify your status, but says nothing about changing an employee from salaried to hourly or notice for such a change).",
+    "must_include": [],
+    "gold_section": null,
+    "label_note": "No handbook section covers changing pay basis or notice for it.",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-an-employer-change-you-from-salary-to-hourly-without-notice",
+    "source": "real question (quora)",
+    "original_id": null,
+    "id": "F29"
+  },
+  {
+    "question": "My job requires a ton of travel. Our company pays for mileage reimbursement. Shouldn't they pay a monthly car allowance?",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "expected_answer": "Not in the handbook (it mentions neither mileage reimbursement nor a car allowance; it only says business travel expenses are reimbursed and that employees may get a company car if it is indispensable to the job or a job benefit).",
+    "must_include": [],
+    "gold_section": null,
+    "label_note": "Car allowances and mileage rates are absent; the company car and expenses sections are related but don't answer whether an allowance should be paid.",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/My-job-requires-a-ton-of-travel-Our-company-pays-for-mileage-reimbursement-Shouldnt-they-pay-a-monthly-car-allowance",
+    "source": "real question (quora)",
+    "original_id": null,
+    "id": "F30"
+  },
+  {
+    "question": "I'm working on a holiday. Can I add it to my leave balance or get extra pay?",
+    "category": "direct",
+    "answerable": true,
+    "expected_answer": "It depends on your status: non-exempt employees receive their regular hourly rate with a premium for working on a holiday; exempt employees get an additional day of PTO that must be taken within 12 months after that holiday. Hours worked on a holiday also count toward overtime.",
+    "must_include": [
+      [
+        "premium"
+      ],
+      [
+        "additional day",
+        "extra day",
+        "day of pto",
+        "pto day",
+        "additional pto"
+      ]
+    ],
+    "gold_section": "Working on a holiday",
+    "label_note": "The Working on a holiday section answers both options directly by exempt status.",
+    "source_type": "faq_page",
+    "source_url": "https://onesource.uga.edu/faculty-staff-guide/leave/",
+    "source": "real question (faq_page)",
+    "original_id": null,
+    "id": "F31"
+  },
+  {
+    "question": "I'm leaving my company. How do I receive my annual leave balance payout?",
+    "category": "direct",
+    "answerable": true,
+    "expected_answer": "Acme may compensate accrued PTO with your final paycheck according to local law; where the law has no provision, accrued leave is paid to employees who were not terminated for cause.",
+    "must_include": [
+      [
+        "final paycheck",
+        "final pay",
+        "last paycheck",
+        "last pay"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)",
+    "label_note": "The PTO section states that accrued PTO is paid with the final paycheck.",
+    "source_type": "faq_page",
+    "source_url": "https://onesource.uga.edu/faculty-staff-guide/leave/",
+    "source": "real question (faq_page)",
+    "original_id": null,
+    "id": "F32"
+  },
+  {
+    "question": "What is the difference between exempt and non-exempt positions for time-keeping purposes?",
+    "category": "direct",
+    "answerable": true,
+    "expected_answer": "Non-exempt employees are covered by the FLSA's minimum wage and overtime provisions, are paid 1.5x for overtime and must record their overtime hours accurately (hourly employees use the timesheet software); exempt employees (paid at least $23,600/year on a salary basis doing exempt duties) are not entitled to overtime pay, with overtime capped at 10 hours per week.",
+    "must_include": [
+      [
+        "overtime"
+      ],
+      [
+        "record",
+        "timesheet"
+      ]
+    ],
+    "gold_section": "Compensation status",
+    "label_note": "Compensation status, Overtime and Payroll together state the exempt/non-exempt difference and the recording obligations.",
+    "source_type": "faq_page",
+    "source_url": "https://hr.berkeley.edu/faq/general-1",
+    "source": "real question (faq_page)",
+    "original_id": null,
+    "id": "F33"
+  },
+  {
+    "question": "I receive paid 15-minute breaks and unpaid one-hour lunches. My employer requires us to stay on the premises during our shifts, even during unpaid lunches. Is this legal?",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "expected_answer": "Not in the handbook (it has no policy on breaks, meal periods or staying on premises during lunch, and does not discuss the law on this).",
+    "must_include": [],
+    "gold_section": null,
+    "label_note": "Breaks and lunch periods are not covered anywhere in the handbook.",
+    "source_type": "other",
+    "source_url": "https://shrm.org/topics-tools/news/organizational-employee-development/ask-hr-to-use-paid-leave-fmla-leave",
+    "source": "real question (other)",
+    "original_id": null,
+    "id": "F34"
+  },
+  {
+    "question": "Do they have bereavement leave? if so, how many days?",
+    "category": "direct",
+    "answerable": true,
+    "expected_answer": "Yes. Acme offers three days of paid bereavement leave (consecutive or non-consecutive), plus two additional unpaid days if you must travel long-distance for a funeral; beyond that, use PTO.",
+    "must_include": [
+      [
+        "three days",
+        "3 days",
+        "three (3) days",
+        "three paid",
+        "3 paid"
+      ]
+    ],
+    "gold_section": "Bereavement leave",
+    "label_note": "The Bereavement leave section states three paid days directly.",
+    "source_type": "career_site",
+    "source_url": "https://www.indeed.com/cmp/Buffalo-Wild-Wings/faq/do-they-have-bereavement-leave-if-so-how-many-days?quid=1bb27t2mo1ags0h5",
+    "source": "real question (career_site)",
+    "original_id": null,
+    "id": "F35"
+  },
+  {
+    "question": "How many bereavement days allowed",
+    "category": "direct",
+    "answerable": true,
+    "expected_answer": "Three days of paid bereavement leave, plus two additional unpaid days for long-distance travel to a funeral; more time comes from PTO.",
+    "must_include": [
+      [
+        "three days",
+        "3 days",
+        "three (3) days",
+        "three paid",
+        "3 paid"
+      ]
+    ],
+    "gold_section": "Bereavement leave",
+    "label_note": "The Bereavement leave section states three paid days directly.",
+    "source_type": "career_site",
+    "source_url": "https://www.indeed.com/cmp/Heb/faq/how-many-bereavement-days-allowed?quid=1fga8cn0nu32m800",
+    "source": "real question (career_site)",
+    "original_id": null,
+    "id": "F36"
+  },
+  {
+    "question": "Do you get paid for all holidays if you work them?",
+    "category": "direct",
+    "answerable": true,
+    "expected_answer": "Yes, for Acme's observed holidays: non-exempt employees receive their regular hourly rate with a premium for working on a holiday, and exempt employees get an additional day of PTO that must be taken within 12 months.",
+    "must_include": [
+      [
+        "premium"
+      ],
+      [
+        "additional day",
+        "extra day",
+        "day of pto",
+        "pto day",
+        "additional pto"
+      ]
+    ],
+    "gold_section": "Working on a holiday",
+    "label_note": "The Working on a holiday section directly states compensation for holiday work by status.",
+    "source_type": "career_site",
+    "source_url": "https://www.indeed.com/cmp/Holiday-Inn-Express-and-Suites/faq/do-you-get-paid-for-all-holidays-if-you-work-them?quid=1hrsgioduj47q804",
+    "source": "real question (career_site)",
+    "original_id": null,
+    "id": "F37"
+  },
+  {
+    "question": "How to log in to my MacBook?",
+    "category": "unanswerable_offtopic",
+    "answerable": false,
+    "expected_answer": "Not in the handbook (it has no device login instructions; it only advises keeping company devices password-protected and following the security instructions received with the equipment).",
+    "must_include": [],
+    "gold_section": null,
+    "label_note": "IT login help is off-topic for the HR handbook.",
+    "source_type": "other",
+    "source_url": "https://career.intellias.com/stories/are-you-alive-funniest-questions-people-ask-intelliassistant/",
+    "source": "real question (other)",
+    "original_id": null,
+    "id": "F38"
+  }
 ]

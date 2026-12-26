@@ -20,3 +20,17 @@ body {
   padding-left: 1.2rem;
   margin: 0.25rem 0;
 }
+
+.markdown-answer ol {
+  list-style: decimal;
+  padding-left: 1.2rem;
+  margin: 0.25rem 0;
+}
+
+.markdown-answer li {
+  margin: 0.15rem 0;
+}
+
+.markdown-answer strong {
+  font-weight: 600;
+}

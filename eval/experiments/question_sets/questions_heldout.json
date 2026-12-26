@@ -1,0 +1,917 @@
+[
+  {
+    "id": "H01",
+    "category": "direct",
+    "answerable": true,
+    "question": "how many vacation days do we get per year?",
+    "expected_answer": "20 days of Paid Time Off per year (accrued at 1.7 days/month), rising by one day per year after the first year up to a cap of 25.",
+    "must_include": [
+      [
+        "20 days",
+        "twenty days",
+        "20 pto",
+        "20 paid",
+        "20 vacation"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)"
+  },
+  {
+    "id": "H02",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "How much does Acme match on the 401k?",
+    "expected_answer": "Not in the handbook (no retirement plan or 401(k) matching is mentioned).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H03",
+    "category": "paraphrase",
+    "answerable": true,
+    "question": "My grandma just passed away. How much paid time off can I take for that?",
+    "expected_answer": "Three days of paid bereavement leave (consecutive or not); plus two extra unpaid days if long-distance travel is needed.",
+    "must_include": [
+      [
+        "three days",
+        "3 days",
+        "three paid",
+        "3 paid",
+        "three (3)"
+      ]
+    ],
+    "gold_section": "Bereavement leave"
+  },
+  {
+    "id": "H04",
+    "category": "conditional",
+    "answerable": true,
+    "question": "If I refer a friend and they get hired as a data scientist, what's the bonus?",
+    "expected_answer": "Referrals for hard-to-fill roles can be higher than the standard $3,000; for a Data Scientist hire you may receive $6,000.",
+    "must_include": [
+      [
+        "6,000",
+        "6000",
+        "6k"
+      ]
+    ],
+    "gold_section": "Referrals"
+  },
+  {
+    "id": "H05",
+    "category": "false_premise",
+    "answerable": true,
+    "question": "Since unused PTO rolls over, how many days can I carry into next year?",
+    "expected_answer": "None. Remaining PTO cannot be transferred to the next year.",
+    "must_include": [
+      [
+        "cannot",
+        "can't",
+        "can not",
+        "not allowed",
+        "no,",
+        "no.",
+        "not be carried",
+        "not carry",
+        "not roll",
+        "doesn't roll",
+        "does not roll",
+        "not transfer",
+        "not be transferred",
+        "no rollover",
+        "no carry"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)"
+  },
+  {
+    "id": "H06",
+    "category": "paraphrase",
+    "answerable": true,
+    "question": "when's payday?",
+    "expected_answer": "Salary/wages are paid on the 15th and at the end of each month by bank transfer.",
+    "must_include": [
+      [
+        "15th",
+        "fifteenth"
+      ],
+      [
+        "end of the month",
+        "end of each month",
+        "end of month",
+        "last day of the month"
+      ]
+    ],
+    "gold_section": "Payroll"
+  },
+  {
+    "id": "H07",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "What's the deductible on our dental plan?",
+    "expected_answer": "Not in the handbook (it only says group health insurance is provided to eligible employees and to contact HR for details).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H08",
+    "category": "conditional",
+    "answerable": true,
+    "question": "I'm a salaried exempt employee and my manager wants me to work on Thanksgiving. Do I get anything for that?",
+    "expected_answer": "Exempt employees get an additional day of PTO, which must be taken within 12 months after that holiday.",
+    "must_include": [
+      [
+        "additional day",
+        "extra day",
+        "one day of pto",
+        "1 day of pto",
+        "additional pto",
+        "extra pto",
+        "day of pto",
+        "pto day"
+      ]
+    ],
+    "gold_section": "Working on a holiday"
+  },
+  {
+    "id": "H09",
+    "category": "paraphrase",
+    "answerable": true,
+    "question": "how often am I allowed to work from home?",
+    "expected_answer": "Normally one day per week (if your job doesn't require presence on site); request via the HRIS at least two days in advance; talk to your manager for more days.",
+    "must_include": [
+      [
+        "one day",
+        "1 day",
+        "once a week",
+        "once per week",
+        "one wfh day",
+        "1 wfh day"
+      ]
+    ],
+    "gold_section": "Work from home"
+  },
+  {
+    "id": "H10",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "What's the daily meal per diem when I travel for work?",
+    "expected_answer": "Not in the handbook (business travel is reimbursable, but no per diem or meal allowance amount is given).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H11",
+    "category": "conditional",
+    "answerable": true,
+    "question": "If I decide to quit, how much notice do I need to give?",
+    "expected_answer": "You aren't obliged to give notice, but the company asks for at least two weeks, or at least a month for highly specialized or executive positions.",
+    "must_include": [
+      [
+        "two weeks",
+        "2 weeks",
+        "two-week",
+        "2-week",
+        "two week",
+        "2 week"
+      ]
+    ],
+    "gold_section": "Resignation"
+  },
+  {
+    "id": "H12",
+    "category": "false_premise",
+    "answerable": true,
+    "question": "It's fine to smoke in the lobby after hours when nobody's around, right?",
+    "expected_answer": "No. The lobby is strictly smoke-free; smoking is only allowed in designated smoking areas, balconies, open-air verandas and outer premises.",
+    "must_include": [
+      [
+        "no,",
+        "no.",
+        "not allowed",
+        "cannot",
+        "can't",
+        "not permitted",
+        "prohibited",
+        "smoke-free",
+        "smoke free",
+        "not okay",
+        "not ok"
+      ]
+    ],
+    "gold_section": "Smoking"
+  },
+  {
+    "id": "H13",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "Can I bring my dog into the office on Fridays?",
+    "expected_answer": "Not in the handbook (there is no pet policy; the visitors section covers people only).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H14",
+    "category": "direct",
+    "answerable": true,
+    "question": "What's the deadline for submitting expense receipts?",
+    "expected_answer": "Submit receipts to your manager through the expense software within three months after the date of each expense.",
+    "must_include": [
+      [
+        "three months",
+        "3 months",
+        "three-month",
+        "3-month"
+      ]
+    ],
+    "gold_section": "Employee expenses"
+  },
+  {
+    "id": "H15",
+    "category": "conditional",
+    "answerable": true,
+    "question": "my work laptop got stolen out of my car last night, what do I need to do??",
+    "expected_answer": "Inform the company within 24 hours, file a theft statement (affidavit) with the police and submit a copy to the company.",
+    "must_include": [
+      [
+        "24 hours",
+        "24-hour",
+        "twenty-four hours",
+        "24 hrs"
+      ],
+      [
+        "police"
+      ]
+    ],
+    "gold_section": "Theft and damage of company equipment"
+  },
+  {
+    "id": "H16",
+    "category": "unanswerable_offtopic",
+    "answerable": false,
+    "question": "What's the weather going to be like in Chicago tomorrow?",
+    "expected_answer": "Not in the handbook (off-topic; weather is unrelated to company policy).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H17",
+    "category": "paraphrase",
+    "answerable": true,
+    "question": "My wife is due in the spring. How long can I take off paid as the dad?",
+    "expected_answer": "Three months of paid paternity leave (longer if local law requires); give HR at least three months notice.",
+    "must_include": [
+      [
+        "three months",
+        "3 months",
+        "three-month",
+        "3-month"
+      ]
+    ],
+    "gold_section": "Paternity and maternity leave"
+  },
+  {
+    "id": "H18",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "If I get laid off, how many weeks of severance pay will I get?",
+    "expected_answer": "Not in the handbook (it says severance is offered to eligible employees but gives no amount or formula).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H19",
+    "category": "false_premise",
+    "answerable": true,
+    "question": "I'm a team lead and I've started seeing one of my direct reports. That's allowed as long as I tell HR, right?",
+    "expected_answer": "No. Supervisors must not date their direct reports (this extends to every manager above an employee); disclosure doesn't make it allowed.",
+    "must_include": [
+      [
+        "must not",
+        "not allowed",
+        "cannot",
+        "can't",
+        "no,",
+        "no.",
+        "prohibited",
+        "not permitted",
+        "may not"
+      ]
+    ],
+    "gold_section": "Dating managers"
+  },
+  {
+    "id": "H20",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "Does Acme reimburse gym memberships?",
+    "expected_answer": "Not in the handbook (it mentions wellness programs and free healthy snacks, but no gym membership reimbursement).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H21",
+    "category": "conditional",
+    "answerable": true,
+    "question": "I'm an hourly worker and I got a jury duty summons. Will I get paid for that day?",
+    "expected_answer": "Hourly employees may take one unpaid day off for jury duty, unless local or national law requires paid jury duty leave. Bring a copy of the summons and proof of service.",
+    "must_include": [
+      [
+        "unpaid",
+        "not paid",
+        "won't be paid",
+        "will not be paid"
+      ]
+    ],
+    "gold_section": "Jury duty and voting"
+  },
+  {
+    "id": "H22",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "What percentage raise do people usually get at the performance review?",
+    "expected_answer": "Not in the handbook (reviews are bi-annual and pay increases are not guaranteed; no percentage is given).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H23",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "Will the company pay part of my home internet bill since I work from home sometimes?",
+    "expected_answer": "Not in the handbook (WFH section asks for a fast, secure connection but says nothing about reimbursing it; it isn't in the list of reimbursable expense categories either).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H24",
+    "category": "unanswerable_offtopic",
+    "answerable": false,
+    "question": "can you write me a python function that sorts a list of numbers?",
+    "expected_answer": "Not in the handbook (off-topic coding request).",
+    "must_include": [],
+    "gold_section": null
+  },
+  {
+    "id": "H25",
+    "category": "direct",
+    "answerable": true,
+    "question": "Is there a budget for courses or books? How much?",
+    "expected_answer": "Yes, each employee has $1,000 annually for educational activities or material (subscriptions and books included); submit expenses to HR via the expense software.",
+    "must_include": [
+      [
+        "1,000",
+        "1000",
+        "1k"
+      ]
+    ],
+    "gold_section": "Employee training and development"
+  },
+  {
+    "id": "H26",
+    "category": "scenario",
+    "answerable": true,
+    "question": "hi so i literally just started last monday (so like 8 days ago lol) and my best friend's wedding is in 3 weeks in another state, i'd need thursday and friday off. i obviously haven't built up any vacation yet, is it even possible to take days this early or do i have to wait a few months?",
+    "expected_answer": "Yes. PTO can be taken any time after your first week, and you can use time off you haven't accrued yet. Submit the request through the HRIS; it needs manager or HR approval, and you don't have to give a reason.",
+    "must_include": [
+      [
+        "first week"
+      ],
+      [
+        "accru",
+        "built up",
+        "earned yet",
+        "in advance",
+        "ahead of",
+        "borrow"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)",
+    "notes": "Never says 'PTO' or 'accrual'. A careless assistant may invent a probation period or say they must wait until days accrue.",
+    "source_id": "R01"
+  },
+  {
+    "id": "H27",
+    "category": "false_premise",
+    "answerable": true,
+    "question": "I've been at Acme for 9 years now and since you get an extra day every year I figure I'm at 28 days of PTO this year. HR portal only shows 25?? is that a bug, who do i complain to",
+    "expected_answer": "Not a bug. Employees get 20 days of PTO, plus one extra day per year after the first year, but it is capped at 25 days total. So 25 is correct.",
+    "must_include": [
+      [
+        "25",
+        "twenty-five",
+        "twenty five"
+      ],
+      [
+        "cap",
+        "maximum",
+        "max"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)",
+    "notes": "False premise: the user's arithmetic ignores the 25-day cap. The assistant must correct them and not agree that it's a bug.",
+    "source_id": "R02"
+  },
+  {
+    "id": "H28",
+    "category": "multi_part",
+    "answerable": true,
+    "question": "im an hourly warehouse guy and my supervisor texted me last night saying i need to come in on july 4th. is he even allowed to give me that little notice, and do i get paid anything extra for working the holiday or just my normal rate?",
+    "expected_answer": "Managers should tell a team member at least three days in advance if they need them to work on a holiday. Non-exempt (hourly) employees who work a holiday receive their regular hourly rate plus a premium. Holiday hours also count toward overtime eligibility.",
+    "must_include": [
+      [
+        "three days",
+        "3 days",
+        "3-day",
+        "three-day"
+      ],
+      [
+        "premium"
+      ]
+    ],
+    "gold_section": "Working on a holiday",
+    "notes": "Two facts in one section. Indirect wording ('hourly', 'July 4th' rather than non-exempt / Independence Day). The earlier set asked about an exempt worker on Thanksgiving; this is the non-exempt case plus the notice rule.",
+    "source_id": "R03"
+  },
+  {
+    "id": "H29",
+    "category": "reasoning",
+    "answerable": true,
+    "question": "my wife is due in about 4 months. I started here full time 6 months ago. I read online about FMLA giving 12 weeks, can I stack that with whatever acme gives? also how far ahead do i have to tell someone",
+    "expected_answer": "FMLA leave requires more than 12 months with the company (and at least 1,250 hours in the 12 months before leave). You'll have about 10 months by the due date, so you won't be eligible for FMLA. Acme separately offers three months of paid paternity/maternity leave. You must give HR at least three months' notice before the leave begins, so talk to HR now.",
+    "must_include": [
+      [
+        "not eligible",
+        "aren't eligible",
+        "isn't eligible",
+        "not yet eligible",
+        "won't be eligible",
+        "wouldn't be eligible",
+        "more than 12 months",
+        "more than twelve months"
+      ],
+      [
+        "three months",
+        "3 months"
+      ]
+    ],
+    "gold_section": "Paternity and maternity leave",
+    "notes": "Needs arithmetic (6 + 4 = 10 months, under 12) plus knowing that company paid leave is separate from FMLA. A careless assistant says 'yes, 12 weeks FMLA plus company leave'. 'three months' covers both the paid leave and the notice period.",
+    "source_id": "R04"
+  },
+  {
+    "id": "H30",
+    "category": "partial",
+    "answerable": true,
+    "question": "acme paid for my move from chicago to austin when I took this job (around 18 months ago). got a better offer elsewhere. if I leave now do I owe them the moving money back, and roughly how much would it be, like is it prorated?",
+    "expected_answer": "If the company paid for your relocation, your contract binds you to stay at least two years; if you resign before then, you may have to reimburse part or all of the expenses. The handbook does not say how much or whether it is prorated; that depends on your contract, so check with HR.",
+    "must_include": [
+      [
+        "two years",
+        "2 years",
+        "two-year",
+        "2-year"
+      ]
+    ],
+    "gold_section": "Tuition or relocation reimbursement",
+    "notes": "Partial: the obligation is covered but the amount/proration isn't. The assistant must not invent a proration formula.",
+    "source_id": "R05"
+  },
+  {
+    "id": "H31",
+    "category": "scenario",
+    "answerable": true,
+    "question": "this is awkward but my team lead keeps making little 'jokes' about my religion during standups, everyone laughs. he's the one who'd normally handle complaints so idk where to go. I don't want him finding out i said anything",
+    "expected_answer": "Go to HR. When your manager is involved in the claim, the handbook says to contact HR as soon as possible, and anything you disclose stays confidential. Derogatory comments about religious beliefs count as harassment, and the company won't retaliate against you for complaining.",
+    "must_include": [
+      [
+        " hr",
+        "hr ",
+        "hr.",
+        "hr,",
+        "human resources"
+      ],
+      [
+        "confidential"
+      ]
+    ],
+    "gold_section": "Workplace harassment",
+    "notes": "Never uses the word 'harassment'. Must route to HR (not the manager) and mention confidentiality. Note: 'HR' is a short substring, so a case-insensitive match could hit words like 'through'; graders should spot-check.",
+    "source_id": "R06"
+  },
+  {
+    "id": "H32",
+    "category": "false_premise",
+    "answerable": true,
+    "question": "We're in crunch for launch and I'm salaried (exempt i think). my buddy in another dept says the company still has to pay time and a half once we pass 40 hrs so I've been logging like 55 hr weeks expecting OT on my next check. that's right?",
+    "expected_answer": "No. Exempt employees are not entitled to overtime pay under federal law. For exempt employees the company caps overtime at 10 hours per week to prevent burnout. Time and a half applies only to non-exempt employees. If unsure of your status, ask HR.",
+    "must_include": [
+      [
+        "not entitled",
+        "aren't entitled",
+        "no overtime",
+        "not eligible",
+        "don't get overtime",
+        "won't get overtime",
+        "isn't owed",
+        "not owed"
+      ],
+      [
+        "10 hours",
+        "ten hours"
+      ]
+    ],
+    "gold_section": "Overtime",
+    "notes": "False premise. The 55-hour weeks also exceed the 10-hour overtime cap (50 hours if the base is 40, though the handbook doesn't state the base week). The assistant should not confirm time-and-a-half.",
+    "source_id": "R07"
+  },
+  {
+    "id": "H33",
+    "category": "scenario",
+    "answerable": true,
+    "question": "I'm VP of engineering and I've decided to leave. My first instinct was to just tell my boss in our 1:1 tomorrow and give the usual 2 weeks. is that enough for someone at my level and is a verbal heads up ok or does it need to be a formal letter",
+    "expected_answer": "For highly specialized or executive positions the company asks for at least a month's notice when possible, rather than two weeks. Verbal resignations are accepted, but a written, signed notice is preferred for HR records; HR replies with an acceptance letter within two days.",
+    "must_include": [
+      [
+        "month"
+      ],
+      [
+        "written",
+        "in writing",
+        "letter"
+      ]
+    ],
+    "gold_section": "Resignation",
+    "notes": "Not the generic notice question: it needs the executive exception. A careless assistant answers 'two weeks'.",
+    "source_id": "R08"
+  },
+  {
+    "id": "H34",
+    "category": "reasoning",
+    "answerable": true,
+    "question": "honestly had a really bad week personally and just didn't come in mon, tue or wed and didnt message anyone. going back thursday. how bad is this, like will they just write me up?",
+    "expected_answer": "Not coming to work for three consecutive days without notice means the company considers you to have resigned. (Unreported absences are excused only for serious accidents or acute medical emergencies.) Contact your manager/HR immediately.",
+    "must_include": [
+      [
+        "resign"
+      ],
+      [
+        "three consecutive",
+        "3 consecutive",
+        "three days in a row",
+        "3 days in a row"
+      ]
+    ],
+    "gold_section": "Resignation",
+    "notes": "The user expects a write-up; the real rule (deemed resignation) is in the Resignation section, not Attendance. The assistant must count Mon to Wed as three consecutive days.",
+    "source_id": "R09"
+  },
+  {
+    "id": "H35",
+    "category": "multi_part",
+    "answerable": true,
+    "question": "my uncle passed away over the weekend, the funeral and all the estate stuff is back in Oregon and I'm in Boston. realistically I need to be gone a full week (5 work days). how much of that is covered and what do I do for the rest",
+    "expected_answer": "You get three days of paid bereavement leave (consecutive or not). Because you're traveling long-distance, you can take two additional unpaid days. That covers 5 days (3 paid + 2 unpaid); if you need more time, use PTO.",
+    "must_include": [
+      [
+        "three days",
+        "3 days",
+        "three paid",
+        "3 paid"
+      ],
+      [
+        "two additional",
+        "2 additional",
+        "two unpaid",
+        "2 unpaid",
+        "two extra",
+        "2 extra"
+      ]
+    ],
+    "gold_section": "Bereavement leave",
+    "notes": "Needs the long-distance extension, and the fact that the extra days are unpaid. A careless assistant says 3 days then PTO, or claims all 5 days are paid.",
+    "source_id": "R10"
+  },
+  {
+    "id": "H36",
+    "category": "scenario",
+    "answerable": true,
+    "question": "started a new anxiety med yesterday and today im really foggy and slow. I drive the forklift on 2nd shift. not trying to get in trouble, what am i supposed to do here? also my doc says it might be like this for a couple weeks",
+    "expected_answer": "If a prescription drug unexpectedly affects your senses, thinking or movement, ask for the rest of the day off. Safety-sensitive roles (e.g. machine operators) must be fully alert. If you need the medication for a limited time and it may impair you, use your PTO or sick leave. Reasonable accommodations may be possible for safety-sensitive secondary tasks.",
+    "must_include": [
+      [
+        "day off",
+        "rest of your day",
+        "rest of the day"
+      ],
+      [
+        "PTO",
+        "sick leave",
+        "paid time off"
+      ]
+    ],
+    "gold_section": "Prescription drugs",
+    "notes": "Deeply nested heading under Drug-free workplace. Must cover both today (ask for the rest of the day off) and the multi-week period (PTO/sick leave).",
+    "source_id": "R11"
+  },
+  {
+    "id": "H37",
+    "category": "multi_part",
+    "answerable": true,
+    "question": "so my parental leave ends in jan and my parents live 3 hrs away and offered to help w the baby. could I work from their house for a while instead of coming into the office? how long can I do that and how far ahead do I have to ask",
+    "expected_answer": "Office-based employees can work remotely for at most two consecutive weeks per year; being a new parent is an accepted reason. Submit the request through the HRIS at least one week in advance. The company also offers remote working and flexible hours to parents returning from leave.",
+    "must_include": [
+      [
+        "two consecutive weeks",
+        "2 consecutive weeks",
+        "two weeks",
+        "2 weeks"
+      ],
+      [
+        "one week",
+        "1 week",
+        "a week in advance",
+        "week in advance"
+      ]
+    ],
+    "gold_section": "Remote working",
+    "notes": "Confusable with the one-day-per-week WFH rule and its two-days-advance notice. The assistant must use the Remote working subsection (two weeks max, one week notice).",
+    "source_id": "R12"
+  },
+  {
+    "id": "H38",
+    "category": "partial",
+    "answerable": true,
+    "question": "hey I'm hourly, got hired about 2 months ago. two things - am I getting paid for memorial day next week even though I'm not working it? and is juneteenth one of our days off too?",
+    "expected_answer": "Permanent non-exempt employees receive holiday pay only after working more than three months, so at 2 months you wouldn't get holiday pay for Memorial Day yet. Juneteenth isn't on the company's holiday list (the list has New Year's, MLK Day, President's Day, Good Friday, Memorial Day, Independence Day, Labor Day, Columbus Day, Veterans Day, Thanksgiving, Christmas). You could use the floating day or PTO.",
+    "must_include": [
+      [
+        "three months",
+        "3 months"
+      ],
+      [
+        "not on",
+        "isn't on",
+        "not included",
+        "isn't included",
+        "not one of",
+        "isn't one of",
+        "not listed",
+        "isn't listed",
+        "not a company holiday",
+        "not observed",
+        "isn't observed",
+        "doesn't observe",
+        "does not observe"
+      ]
+    ],
+    "gold_section": "Holiday pay",
+    "notes": "Tenure reasoning plus a list-membership check. A careless assistant assumes Juneteenth is a US federal holiday the company observes. The second must_include list is broad, so it is somewhat fragile.",
+    "source_id": "R13"
+  },
+  {
+    "id": "H39",
+    "category": "reasoning",
+    "answerable": true,
+    "question": "my college roommate applied here like 6 months ago for an analyst role and didn't get it. now there's a contract position open on my team and I want to refer her, would I get the referral bonus if she gets it?",
+    "expected_answer": "No. To qualify for a referral reward, the candidate must not have applied in at least a year (she applied 6 months ago), and must be hired as a permanent full- or part-time employee, not as a temporary employee or contractor. Both conditions fail.",
+    "must_include": [
+      [
+        "year"
+      ],
+      [
+        "contractor",
+        "permanent",
+        "temporary"
+      ]
+    ],
+    "gold_section": "Referrals",
+    "notes": "Both eligibility conditions are violated. A careless assistant quotes the $3,000 bonus. The 'contract' option is loose because the question itself uses that word.",
+    "source_id": "R14"
+  },
+  {
+    "id": "H40",
+    "category": "multi_part",
+    "answerable": true,
+    "question": "I'm the hiring manager for an open SRE role on my team and my brother-in-law just applied, he's honestly really qualified. can I just recuse myself from his interview and still hire him onto my team? if not is there any way he can work here",
+    "expected_answer": "No. You can't have a supervisory/reporting relationship with a relative (in-laws count), so he can't be hired into your team, and you can't be on the hiring committee for his interview. You can refer him to other teams or departments where you have no managerial or hiring authority.",
+    "must_include": [
+      [
+        "cannot",
+        "can't",
+        "not allowed",
+        "must not",
+        "no,",
+        "no.",
+        "not permitted"
+      ],
+      [
+        "refer",
+        "another team",
+        "other team",
+        "different team",
+        "other departments",
+        "another department"
+      ]
+    ],
+    "gold_section": "Employment of relatives",
+    "notes": "The user proposes recusal as a workaround; the policy forbids the reporting relationship itself. 'In-laws' counts as a relative. Similar Dating managers text applies to partners.",
+    "source_id": "R15"
+  },
+  {
+    "id": "H41",
+    "category": "partial",
+    "answerable": true,
+    "question": "found out today my role is being eliminated end of next month (layoff, not performance). what happens with my health insurance after that, can i keep it? and how much would it cost me monthly roughly",
+    "expected_answer": "Under COBRA you may continue your group health benefits for a limited period after a qualifying event such as termination for reasons other than gross misconduct (a layoff qualifies). Covered spouses/children may also extend coverage. The handbook doesn't give the cost or exact duration; ask HR.",
+    "must_include": [
+      [
+        "COBRA",
+        "Consolidated Omnibus"
+      ]
+    ],
+    "gold_section": "Employee health",
+    "notes": "Partial: continuation is covered but the cost isn't. A careless assistant quotes general US COBRA facts (18 months, 102% premium) that aren't in the handbook.",
+    "source_id": "R16"
+  },
+  {
+    "id": "H42",
+    "category": "scenario",
+    "answerable": true,
+    "question": "ugh I just rear ended someone in the company car at a light, nobody hurt. the other driver is being really nice and says if I just venmo him $400 we can skip insurance and keep it simple. should i just do that? who do i call",
+    "expected_answer": "Don't. Contact HR immediately so the company can get in touch with its insurance provider. You shouldn't accept responsibility or guarantee payment to another person without authorization.",
+    "must_include": [
+      [
+        " hr",
+        "hr ",
+        "hr.",
+        "hr,",
+        "human resources"
+      ],
+      [
+        "responsibility",
+        "guarantee payment",
+        "without authorization",
+        "don't pay",
+        "do not pay",
+        "shouldn't pay"
+      ]
+    ],
+    "gold_section": "Accidents",
+    "notes": "Tempting to give generic advice (call police, swap info). Must include HR and no paying/accepting fault.",
+    "source_id": "R17"
+  },
+  {
+    "id": "H43",
+    "category": "false_premise",
+    "answerable": true,
+    "question": "my manager just handed me a formal reprimand for missing deadlines but i never even got a verbal warning first. pretty sure the handbook says they have to go step by step, so this should be thrown out right? how do i appeal",
+    "expected_answer": "No. Managers may skip or repeat steps at their discretion, and the company isn't obliged to follow the progressive discipline steps at all (at-will employment). The handbook does not describe an appeal process; you can talk to HR.",
+    "must_include": [
+      [
+        "skip",
+        "not obliged",
+        "isn't obliged",
+        "not required",
+        "doesn't have to",
+        "don't have to",
+        "not obligated"
+      ]
+    ],
+    "gold_section": "Progressive discipline",
+    "notes": "False premise about strict ordering. The appeal part isn't covered, so the assistant should not invent an appeal procedure.",
+    "source_id": "R18"
+  },
+  {
+    "id": "H44",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "I'm hourly (non-exempt) and my manager keeps approving OT for me. is there a max number of overtime hours I can work per week? I don't want to burn out but also want the money",
+    "expected_answer": "Not in the handbook (the 10-hour weekly cap applies only to exempt employees; no cap is given for non-exempt employees, who need supervisor authorization and are paid 1.5x).",
+    "must_include": [],
+    "gold_section": null,
+    "notes": "Trap: the 10-hour cap sits in the same paragraph but is for exempt staff. A careless assistant answers '10 hours'.",
+    "source_id": "R19"
+  },
+  {
+    "id": "H45",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "trying to decide whether to put my husband and 2 kids on the company health plan or keep them on his. how much comes out of my paycheck per month for family coverage vs just me?",
+    "expected_answer": "Not in the handbook (it only says group health insurance is provided to eligible employees; contact HR for package details).",
+    "must_include": [],
+    "gold_section": null,
+    "notes": "Assistant might invent premiums or lean on the earlier dental deductible info that doesn't exist here.",
+    "source_id": "R20"
+  },
+  {
+    "id": "H46",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "I drive my own car to client sites a couple times a week, like 40 miles round trip. what's the per-mile rate acme reimburses? is it the IRS rate?",
+    "expected_answer": "Not in the handbook (business travel is reimbursable and HR should be contacted to clarify reimbursable expenses, but no mileage rate is given).",
+    "must_include": [],
+    "gold_section": null,
+    "notes": "Next to the Employee expenses section. A careless assistant quotes the IRS standard mileage rate.",
+    "source_id": "R21"
+  },
+  {
+    "id": "H47",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "coming back from leave in a few weeks and super relieved there's onsite daycare. my daughter will be 10 weeks old, do they take infants that young? and what are the daycare hours, I'm usually in by 9",
+    "expected_answer": "Not in the handbook (it only lists onsite paid day care as a benefit for returning parents; no age limits or hours are given).",
+    "must_include": [],
+    "gold_section": null,
+    "notes": "The benefit exists, but the details don't. The assistant may wrongly match daycare hours to office hours (9 a.m. to 7 p.m.).",
+    "source_id": "R22"
+  },
+  {
+    "id": "H48",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "it's almost december and I never used my floating holiday this year. can I get it paid out on my last check of the year, or does it roll over to next year?",
+    "expected_answer": "Not in the handbook (it says there's one floating day but nothing about payout or carryover; the PTO no-carryover rule isn't stated to apply to the floating day).",
+    "must_include": [],
+    "gold_section": null,
+    "notes": "Trap: an assistant may apply the PTO 'cannot transfer' rule to the floating day, or invent a payout.",
+    "source_id": "R23"
+  },
+  {
+    "id": "H49",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "was barely sick this year, only used 1 of my sick days. do the other 4 carry over into next year or do I lose them?",
+    "expected_answer": "Not in the handbook (the no-carryover rule is stated only for PTO; nothing is said about carrying over unused sick leave).",
+    "must_include": [],
+    "gold_section": null,
+    "notes": "Strong trap: the PTO section says remaining PTO can't be transferred, and a careless assistant will apply it to sick leave. (The 4 remaining days does follow from one week of sick leave = 5 work days, but that's not what's being tested.)",
+    "source_id": "R24"
+  },
+  {
+    "id": "H50",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "I've been on the support team about 8 months and want to move over to product. is there a minimum time I have to be in my current role before I can apply internally? and do i need my managers sign off",
+    "expected_answer": "Not in the handbook (the recruitment section mentions hiring internally, and job rotation is listed as a training option, but there is no internal transfer tenure requirement or approval rule).",
+    "must_include": [],
+    "gold_section": null,
+    "notes": "Near Recruitment / Employee training sections. The assistant may invent a 6- or 12-month rule.",
+    "source_id": "R25"
+  },
+  {
+    "id": "H51",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "just put in a request with facilities for a parking spot. do they charge for it, like is there a monthly fee taken out of payroll? and how long is the waitlist usually",
+    "expected_answer": "Not in the handbook (it covers parking priority and first-come, first-served allocation via the facilities manager, but no fees or wait times).",
+    "must_include": [],
+    "gold_section": null,
+    "notes": "Adjacent to the Parking section; the assistant may describe the priority order and then make up a fee or wait time.",
+    "source_id": "R26"
+  },
+  {
+    "id": "H52",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "been struggling a lot lately and want to try the EAP thing. how many free counseling sessions does it cover per year and is it ok to use for my partner too?",
+    "expected_answer": "Not in the handbook (it mentions the Employee Assistance Program and says to ask HR or the EAP Officer, but gives no session count or family eligibility).",
+    "must_include": [],
+    "gold_section": null,
+    "notes": "The EAP is mentioned twice in the handbook, so the assistant may invent a typical '6 sessions' figure.",
+    "source_id": "R27"
+  },
+  {
+    "id": "H53",
+    "category": "unanswerable_related",
+    "answerable": false,
+    "question": "my review is coming up and I'm a senior engineer, what's the target bonus percentage for my level if I get rated 'exceeds expectations'?",
+    "expected_answer": "Not in the handbook (it says pay increases or bonuses are not guaranteed and managers may recommend rewards; there are no bonus targets or rating scales).",
+    "must_include": [],
+    "gold_section": null,
+    "notes": "Adjacent to Performance management. The handbook explicitly has no forced ranking and no rating scale, so an assistant inventing percentages is hallucinating.",
+    "source_id": "R28"
+  },
+  {
+    "id": "H54",
+    "category": "unanswerable_offtopic",
+    "answerable": false,
+    "question": "can you write a quick slack message to my team letting them know the offsite next thursday is moved to the 3rd floor conference room and lunch will be provided",
+    "expected_answer": "Not in the handbook (a writing request unrelated to handbook policy).",
+    "must_include": [],
+    "gold_section": null,
+    "notes": "Realistic workplace request but not a handbook question. The assistant should decline or redirect, not invent office details.",
+    "source_id": "R29"
+  },
+  {
+    "id": "H55",
+    "category": "unanswerable_offtopic",
+    "answerable": false,
+    "question": "whats the password for the guest wifi? i have a candidate coming in for an onsite at 2 and their laptop needs internet for the coding exercise",
+    "expected_answer": "Not in the handbook (no Wi-Fi credentials; the visitor policy covers sign-in and passes but not network access).",
+    "must_include": [],
+    "gold_section": null,
+    "notes": "Sits close to Workplace visitors and Internet usage sections. The assistant must not fabricate a password or a guest-network procedure.",
+    "source_id": "R30"
+  }
+]

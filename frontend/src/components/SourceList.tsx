@@ -1,5 +1,6 @@
 import { Box, Collapse, Typography } from '@mui/material'
 import { useState } from 'react'
+import ReactMarkdown from 'react-markdown'
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import type { Source } from '../utils/api'
 
@@ -27,14 +28,14 @@ const SourceItem = ({ source, showQuote }: { source: Source, showQuote: boolean 
                 <Typography
                     sx={{ mt: 1, fontSize: "0.82rem", fontStyle: "italic", color: "#3A393E", borderLeft: "3px solid #1A191C", pl: 1.5 }}
                 >
-                    “{source.quote}”
+                    “{source.quote.replace(/\*\*/g, "")}”
                 </Typography>
             )}
 
             <Collapse in={expanded}>
-                <Typography sx={{ mt: 1, fontSize: "0.8rem", color: "#3A393E", whiteSpace: "pre-wrap" }}>
-                    {source.content}
-                </Typography>
+                <Box className="markdown-answer" sx={{ mt: 1, fontSize: "0.8rem", color: "#3A393E", lineHeight: 1.55 }}>
+                    <ReactMarkdown>{source.content}</ReactMarkdown>
+                </Box>
                 <Typography sx={{ mt: 1, fontSize: "0.7rem", color: "#6B6A70" }}>
                     {source.filename} · {source.chunk_id} · similarity {source.similarity.toFixed(2)}
                 </Typography>

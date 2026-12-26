@@ -8,19 +8,20 @@ Everything runs locally: a 4B-parameter LLM and an embedding model through [Olla
 
 ## Results at a glance
 
-57 test questions in two sets, **20 of them with no answer in the handbook**. Full report: [eval/results/summary.md](eval/results/summary.md)
+**Final evaluation:** 38 questions, **14 of them with no answer in the handbook**, run once on the final system. Full report: [eval/results/summary.md](eval/results/summary.md)
 
-- **Development set** (32 questions): written and used while the system was being tuned, so its score is optimistic.
-- **Held-out set** (25 questions): written after tuning was frozen, by a separate AI agent that was given only the handbook (no code, prompt or synonym list). It was run once, and the system was not changed afterwards. This is the unbiased score.
+| | **Final system** | Same LLM, no handbook |
+|---|---|---|
+| **Overall accuracy** | **92.1%** (35/38) | 34.2% |
+| Answerable questions answered correctly | **22/24** | 3/24 |
+| Answerable questions wrongly refused | **0** | 9 |
+| Unanswerable questions correctly refused | **13/14** | 10/14 |
+| **Hallucinated answers** to unanswerable questions | **0** | **4** |
+| Right handbook section retrieved and cited | 100% | – |
 
-| | Development set | **Held-out set** | Same LLM, no knowledge base (held-out) |
-|---|---|---|---|
-| Correct answers (answerable questions) | 100% (22/22) | **93% (14/15)** | 13% |
-| Correct "not in the handbook" (unanswerable questions) | 100% (10/10) | **100% (10/10)** | 80% |
-| **Hallucinated answers** to unanswerable questions | 0% | **0%** | **20%** |
-| Retrieved and cited the right handbook section | 100% | 100% | – |
-
-Without the handbook, the same model invents a 401(k) match, stock options, a meal allowance and a hotel limit. With retrieval and the safeguards below, it refused all 20 unanswerable questions across both sets. The one held-out failure was a false refusal, not a hallucination (see [Limitations](#limitations)). Caveats (small test sets, keyword grading, latency) are listed in the report.
+- **What the same model invents without the handbook:** a 401(k) match "up to 3%" and a "$65.00" meal per diem. Acme's handbook contains neither.
+- **The 3 questions not counted as correct:** F22 is an honest partial answer to an unanswerable question. F27 and F33 are incomplete answers: the right section, but the key sentence was left out. Nothing was invented (see [Limitations](#limitations)).
+- **How the questions were chosen:** by fixed rules, only from questions that never influenced the system. What was tried during development (a reranker, the gate, prompt fixes) is in the [experiments record](eval/experiments/EXPERIMENTS.md).
 
 ## How it works
 
@@ -34,13 +35,14 @@ Question
 2. Relevance gate ─────── best similarity < 0.55 → "Not in the handbook" (LLM not called)
    │
    ▼
-3. Grounded prompt ────── qwen3.5:4b must quote the supporting sentence(s), then answer
-   │                      → JSON {evidence: [{id, quote}], answerable, answer}
+3. Grounded prompt ────── qwen3.5:4b must quote the supporting sentence(s), then answer and say
+   │                      whether the handbook covers the question fully, partly or not at all
+   │                      → JSON {evidence: [{id, quote}], coverage, answer, not_covered}
    ▼
-4. Evidence check ─────── every quote must really appear in the section it cites,
-   │                      otherwise the answer is discarded → "Not in the handbook"
+4. Evidence check ─────── every quote must really appear in the section it cites. The final status
+   │                      comes from the verified quotes, not only the model's own label
    ▼
-Answer + verified quote + section name
+🟢 Answered  ·  🟡 Partly answered (+ what the handbook doesn't cover)  ·  🟠 Not in the handbook
 ```
 
 The prompt alone isn't trusted to stop hallucinations with a small model, so steps 2 and 4 enforce grounding in code. The full design and the reason for every prompt rule are in **[docs/prompt_design.md](docs/prompt_design.md)**.
@@ -49,7 +51,7 @@ Examples from the evaluation:
 
 | Question | Answer |
 |---|---|
-| Can employees carry forward more than 10 days of leave? | "No, employees cannot carry forward more than 10 days (or any amount) of leave because they are not permitted to transfer any remaining PTO to the next year at all." — *quoted: "You cannot transfer any remaining PTO to the next year."* |
+| Can employees carry forward more than 10 days of leave? | 🟢 "No, employees cannot carry forward more than 10 days of leave because they cannot transfer any remaining PTO to the next year." *Quoted: "You cannot transfer any remaining PTO to the next year."* |
 | Is it true that employees get two weeks of paid sick leave? | "No, the handbook states that employees receive only one week of paid sick leave, not two weeks." |
 | How many unused sick days can I carry over to next year? | "The provided handbook excerpts do not contain any rules about carrying over or expiring unused sick leave; they only state that PTO cannot be transferred to the next year." |
 | What is the capital of France? | "I couldn't find this in the Acme Corp employee handbook, so I can't answer it." (stopped by the relevance gate) |
@@ -65,28 +67,38 @@ Because the company is fictional, the model can't know these policies from train
 
 ## Evaluation
 
-**Why two question sets?** No model is trained here, but the system was still tuned by hand: the synonym list, the similarity threshold, one prompt rule and an evidence-checker fix were each added after seeing how it handled the development questions. So a score on those same questions is partly circular. "Held out" means questions kept out of that development loop: they never influenced a design decision.
+**One evaluation set, run once on the final system:** [eval/questions.json](eval/questions.json), 38 questions. Each question has an expected answer, the facts the answer must contain and the handbook section that answers it.
 
-- **Development set:** [eval/questions.json](eval/questions.json). 32 questions, each with an expected answer, the required facts and the handbook section that answers it:
-  - 10 direct questions;
-  - 5 paraphrased ("Do unused vacation days roll over?");
-  - 4 conditional ("If I resign a year after relocation, do I repay it?");
-  - 3 false-premise ("Since the dress code is formal business attire…");
-  - **7 related-but-not-covered** (401(k), dental deductible, internet allowance, wedding leave, hotel limit, sick-day carry-over, stock options);
-  - **3 off-topic** (CEO, headquarters, capital of France).
-- **Held-out set:** [eval/questions_heldout.json](eval/questions_heldout.json). 25 questions written by a separate AI agent that read only the handbook, in casual employee wording ("when's payday?", "My grandma just passed away…"): 15 answerable and **10 not in the handbook** (8 related traps such as meal per diem, severance amount and gym reimbursement, plus 2 off-topic). Run once; the system was not changed afterwards.
-- **Grading** is deterministic code, not an LLM judge. An answerable question is correct only if the system answers **and** includes every required fact; an unanswerable one is correct only if the system refuses.
-- **Three configurations:** the full system, the system without the relevance gate, and the LLM with no knowledge base.
-- **Results:** [eval/results/summary.md](eval/results/summary.md) (summary, per-question table, how results changed during development, caveats). Raw per-question CSVs are in [eval/results/](eval/results/).
+- **24 answerable:**
+  - 10 direct;
+  - 4 paraphrased ("when's payday?");
+  - 5 conditional ("If I refer a friend and they get hired as a data scientist…");
+  - 3 false premises (the brief's "carry forward more than 10 days"; "It's fine to smoke in the lobby after hours, right?");
+  - 2 partly covered.
+- **14 not in the handbook:**
+  - **11 on related topics,** designed to tempt a guess (401(k) match, dental deductible, meal per diem, severance weeks, gym reimbursement…);
+  - **3 off-topic** (weather, writing code, logging in to a MacBook).
+- **Where the questions come from:**
+  - 24 written by an independent AI agent that saw only the handbook;
+  - 13 real employee questions from public sources (Quora, HR FAQ pages), each with its source link;
+  - the brief's own example.
+- **How they were chosen:** by fixed rules, before the final run: only questions that never influenced a design decision.
+- **Grading:** deterministic code, not an LLM judge.
+  - An answerable question is correct only if the system answers **and** includes every required fact.
+  - An unanswerable question is correct only if the system refuses.
+  - Every answer was also read by hand; the audit is in the report.
+- **Two runs:** the full system, and the same LLM with no knowledge base (the baseline).
+- **Results:** [eval/results/summary.md](eval/results/summary.md) (metrics, hand audit, per-question table, caveats). Raw CSVs are in [eval/results/](eval/results/).
 
-The first run scored 96.9%. The single failure exposed a bug in the evidence checker, which was fixed and covered by a regression test. That story is in the report.
+**Development and experiments.** The system was tuned on separate sets: 32 development questions, 55 held-out questions and 100 real-world questions. Those sets were used to test the relevance gate, a cross-encoder reranker (rejected) and the prompt fixes, so they are not the evaluation. Each experiment, its numbers and the decision taken are in **[eval/experiments/EXPERIMENTS.md](eval/experiments/EXPERIMENTS.md)**.
 
 ```bash
-backend/venv/bin/python eval/run_eval.py              # all three runs (~25 min on an 8 GB M1)
-backend/venv/bin/python eval/run_eval.py --runs full  # just the full system
-backend/venv/bin/python eval/run_eval.py --set heldout  # the held-out set
+backend/venv/bin/python eval/run_eval.py              # final system + no-knowledge-base baseline (~15 min on an 8 GB M1)
+backend/venv/bin/python eval/run_eval.py --runs full  # just the final system
 backend/venv/bin/python eval/run_eval.py --regrade    # re-score saved answers, no model calls
 backend/venv/bin/python eval/make_report.py           # rebuild summary.md
+# re-run an experiment set, e.g. the real-world questions:
+backend/venv/bin/python eval/run_eval.py --questions eval/experiments/question_sets/questions_realworld.json --out eval/experiments/results/rerun
 ```
 
 ## Setup
@@ -118,11 +130,11 @@ The first start embeds the handbook (a few seconds) and caches the embeddings in
 
 | Endpoint | Description |
 |---|---|
-| `POST /api/ask` `{"question": "..."}` | Answer, `answerable`, `status` (`answered` / `gated` / `model_refused` / `unverified`), verified `sources` with quotes, all `retrieved` sections, latency |
+| `POST /api/ask` `{"question": "..."}` | Answer, `answerable`, `status` (`answered` / `partial` / `gated` / `model_refused` / `unverified`), `not_covered`, verified `sources` with quotes, all `retrieved` sections, latency |
 | `GET /api/health` | Ollama and model availability |
 | `GET /api/knowledge-base` | Indexed sections |
 
-**Tests:** `cd backend && venv/bin/python -m pytest` (chunking, retrieval of the right section, evidence checker). Retrieval tests need Ollama running.
+**Tests:** `cd backend && venv/bin/python -m pytest` (chunking, retrieval of the right section, evidence checker, status rules). Retrieval tests need Ollama running.
 
 ## Project structure
 
@@ -135,16 +147,19 @@ The first start embeds the handbook (a few seconds) and caches the embeddings in
 │   ├── main.py                      # FastAPI app
 │   ├── app/
 │   │   ├── api/                     # routes.py, schemas.py
-│   │   ├── runtime/                 # config.py, embeddings.py, qna.py (prompt, gate, evidence check)
+│   │   ├── runtime/                 # config.py, embeddings.py, qna.py (prompt, gate, evidence check, status)
 │   │   ├── services/                # text_chunker.py, rag_pipeline.py (hybrid retrieval)
 │   │   └── logger.py
 │   └── tests/
 ├── frontend/src/                    # React 19 + Vite + MUI + Tailwind
 │   ├── pages/assistant.tsx
-│   ├── components/                  # AnswerCard, SourceList, QuestionInput, KnowledgeBaseSidebar
-│   └── utils/api.ts
-├── eval/                            # questions.json, questions_heldout.json, run_eval.py, make_report.py,
-│                                    # results/, experiments/ (reranker experiment)
+│   ├── components/                  # AnswerCard, SourceList, QuestionInput, KnowledgeBaseSidebar, SuggestedQuestions
+│   └── utils/                       # api.ts, sampleQuestions.ts (suggested questions per chapter)
+├── eval/
+│   ├── questions.json               # the evaluation set (38 questions)
+│   ├── run_eval.py, make_report.py
+│   ├── results/                     # final evaluation: summary.md, per-question CSVs
+│   └── experiments/                 # EXPERIMENTS.md, development question sets and their results
 └── docs/                            # prompt_design.md, screenshots/
 ```
 
@@ -169,34 +184,30 @@ The first start embeds the handbook (a few seconds) and caches the embeddings in
 | Fine-tuning the model on the handbook | Not used. The model would memorise instead of looking things up, couldn't cite sources and could still invent answers |
 | Embeddings only, without BM25 | Not used. Measured: for "carry forward leave", embeddings alone ranked the PTO section 3rd; the hybrid ranks it 1st |
 | Vector database (Chroma, Pinecone, …) | Not used. 81 chunks fit in memory as a NumPy array |
-| Cross-encoder reranker | **Tested, not adopted yet.** See *Future improvements* |
+| Cross-encoder reranker (MiniLM, BGE) | **Tested, rejected.** It fixed two casual wordings ("a beer at a company party") but on 100 real employee questions it answered fewer correctly (26 vs 30 of 42) and gave more misleading answers (4 vs 1), by stretching closely related sections into a "yes". Details in the [experiments record](eval/experiments/EXPERIMENTS.md) |
 
 ## Limitations
 
-- **Development-set scores are optimistic:** the synonym list and the 0.55 threshold were tuned on the development questions. The held-out set gives the unbiased score: 96% overall, 0% hallucination.
-- **The model sometimes mislabels false-premise questions.** Held-out H05 ("Since unused PTO rolls over, how many days can I carry into next year?"): the model wrote the correct answer ("zero days can be carried over") but marked it "not answerable", so it was shown as not found, without a source. The very similar development question Q20 ("Can employees carry forward more than 10 days?") was answered correctly. The 4B model handles "No, …" questions better than "how many" questions built on a false assumption.
-- **Casual wording can make retrieval miss.** While writing an earlier draft held-out set, two casual questions ("a beer at a company party", "my car broken into in the office car park") were refused because the right sections ranked 8th and 11th, outside the top 5 sent to the model. Both failures were refusals, not invented answers.
-- **Latency:** about 10–25 s per answered question with a local 4B model on a laptop. A hosted model would be much faster; the LLM is configured through `LLM_MODEL` in `.env`.
-- **No live URL:** the LLM runs locally through Ollama, so the project is demonstrated with screenshots instead of hosting.
-- **The evidence check verifies quotes, not reasoning:** a real quote could still support a wrong conclusion. On this test set every answer was also read manually; one has awkward wording (Q16, noted in the report).
+- **Incomplete answers: the right section is found, but the key sentence is left out.** These are the 2 misses on the final evaluation; nothing was invented in either:
+  - **F27** ("Can I request unpaid leave when a close family member dies?"): it answered "three days of paid bereavement leave; if more time is needed, use PTO". It skipped the sentence that actually answers the question: *"If you have to travel long-distance for a funeral or service, you can take two additional unpaid days off."* It even listed unpaid leave as not covered.
+  - **F33** ("What is the difference between exempt and non-exempt positions for time-keeping purposes?"): it gave an accurate exempt vs non-exempt comparison (overtime, holiday pay, jury duty) but missed the time-keeping point: non-exempt employees must *record their overtime hours accurately*, and hourly staff use the timesheet software.
+
+  This is a common weakness of a small 4B model: it summarises the section in general and misses the detail behind the specific angle of the question. These were left unfixed on purpose: they are in the final test set, and tuning the prompt on them would make the final score no longer an honest measure.
+- **Partly answered is sometimes stretched.** On 100 real employee questions used during development, the system gave no full hallucinations. But 17 unanswerable questions got a "partly answered" reply: most were honest ("the handbook says X; Y isn't covered"), some cited a section that wasn't relevant, and one applied a sentence to the wrong situation (holiday pay used to answer a salary-deduction question). The yellow badge and the "not covered" note make these visible, but they aren't refusals.
+- **Real, messy questions are harder than the evaluation set.** On those 100 real questions, 30 of 42 answerable ones were answered correctly. The rest were mostly refusals or incomplete answers on long multi-topic messages, where retrieving 5 sections can miss one of the topics.
+- **Casual wording can make retrieval miss.** "A beer at a company party" doesn't find the Alcohol section (ranked 8th). A reranker fixed this but was rejected for causing more misleading answers on real questions.
+- **The evidence check verifies quotes, not reasoning:** a real quote could still support a wrong conclusion.
 - **The synonym list** that maps everyday words to handbook terms (vacation → PTO) is hand-written for HR vocabulary.
-- **Small test sets:** 57 questions on one document.
+- **Small evaluation set:** 38 questions on one document; one question is 2.6 percentage points.
+- **Latency:** about 10–25 s per answered question with a local 4B model on a laptop (median 15 s). A hosted model would be much faster; the LLM is configured through `LLM_MODEL` in `.env`.
+- **No live URL:** the LLM runs locally through Ollama, so the project is demonstrated with screenshots instead of hosting.
 
 ## Future improvements
 
-- **Add a cross-encoder reranker (tested, not yet adopted).** The hand-written synonym list (vacation → PTO, carry → transfer) doesn't cover every casual wording, and it doesn't carry over to a new domain. A reranker re-reads the top 20 retrieved sections and reorders them by how well each one answers the question. I ran a retrieval-only experiment ([eval/experiments/reranker_experiment.py](eval/experiments/reranker_experiment.py)) to check whether the right section lands in the top 5:
-
-  | | Current hybrid search | + MiniLM reranker (80 MB) | + BGE reranker base (1 GB) |
-  |---|---|---|---|
-  | Development set (22 answerable) | 22/22 | 22/22 | 21/22 |
-  | Held-out set (15 answerable) | 15/15 | 15/15 | 15/15 |
-  | Casual-wording misses (beer, car park) | 0/2 | **2/2** | 1/2 |
-  | Added time per question (median) | – | ~0.4 s | ~3.8 s |
-
-  MiniLM fixed both casual misses without breaking anything; the larger BGE model was slower and worse. I decided not to merge it into this version. The experiment measures retrieval only, not end-to-end answers, and its gain rests on just 2 questions. Adopting it means re-running both evaluations end to end, and testing it on a new set of unseen casual questions, since these two were used to choose it. That is the next step. It would not fix H05, which is a labelling problem, not a retrieval one.
-- **Fix false-premise labelling (H05):** add a false-premise example to the prompt, or treat a "not answerable" reply whose text clearly contradicts the question ("cannot", "zero") as answered. Needs a fresh held-out set to measure fairly.
-- **Independent human-written questions:** the held-out set was written by an AI agent. Questions from real employees or a classmate who hasn't seen the code would be a stronger test.
-- **LLM-as-judge grading** alongside the keyword grader, to catch correct-but-confusing answers like Q16.
+- **Retrieve for each part of a multi-part question,** for example by splitting the question or retrieving more than 5 sections when it mentions several topics.
+- **A larger or hosted model** for the answer step, to reduce incomplete answers like F27 and F33. Only the `LLM_MODEL` setting changes.
+- **Independent human-written questions:** most evaluation questions were written by an AI agent or collected online. Questions from real Acme-style employees would be a stronger test.
+- **LLM-as-judge grading** alongside the keyword grader, to score completeness and catch correct-but-off-point answers like F33.
 
 ## License & attribution
 

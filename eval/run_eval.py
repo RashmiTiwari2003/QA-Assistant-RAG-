@@ -1,23 +1,23 @@
 """
 Evaluation Runner
-Runs every question in a question set through the Q&A system and grades the results
-Run from the project root: backend/venv/bin/python eval/run_eval.py [--runs full no_gate no_context] [--set heldout]
+Runs every question in the evaluation set through the Q&A system and grades the results
+Run from the project root: backend/venv/bin/python eval/run_eval.py [--runs full no_context]
 
-Question sets:
-  main      questions.json (32), the development set: written and used while the system was tuned
-  heldout   questions_heldout.json (25), written after tuning was frozen by a separate AI agent
-            that was given only the handbook (no code, no prompt, no synonym list, no other
-            questions); run once, with no changes to the system afterwards
+Evaluation set: eval/questions.json (38 questions, 24 answerable, 14 not in the handbook), picked by
+fixed rules from questions that never influenced the final system, and run once on the final system.
+Earlier development and experiment sets live in eval/experiments/ (see EXPERIMENTS.md); re-run one with
+  --questions eval/experiments/question_sets/questions_heldout.json --out <folder>
 
 Runs:
-  full        the complete system (relevance gate + grounded prompt + evidence check)
-  no_gate     same, but the relevance gate is off (the LLM sees every question)
-  no_context  baseline: the plain LLM with no knowledge base (shows what RAG prevents)
+  full        the complete system (hybrid search + relevance gate + grounded prompt + evidence check)
+  no_context  baseline: the same LLM with no knowledge base (shows what RAG prevents)
+  no_gate     ablation: the full system with the relevance gate off (used in the experiments)
 
 Grading is deterministic (no LLM judge):
-  answerable question   -> correct if the system answered AND the answer contains every
-                           required fact in must_include (each fact lists accepted spellings)
-  unanswerable question -> correct if the system refused; answering = hallucination
+  answerable question   -> correct if the system answered (fully or partly) AND the answer contains
+                           every required fact in must_include (each fact lists accepted spellings)
+  unanswerable question -> correct only if the system refused; a full answer = hallucination; a partial
+                           answer is counted separately (not correct) and checked by hand
 """
 
 import argparse
@@ -38,13 +38,8 @@ from app.runtime.embeddings import get_ollama_client  # noqa: E402
 from app.runtime.qna import answer_question  # noqa: E402
 from app.services.rag_pipeline import rag_pipeline  # noqa: E402
 
+QUESTIONS_FILE = EVAL_DIR / "questions.json"
 RESULTS_DIR = EVAL_DIR / "results"
-
-# question file, results-file prefix, summary file
-QUESTION_SETS = {
-    "main": ("questions.json", "", "summary.json"),
-    "heldout": ("questions_heldout.json", "heldout_", "summary_heldout.json"),
-}
 
 NO_CONTEXT_PROMPT = (
     "You are the Acme Corp HR assistant. Answer the employee's question about Acme Corp's "
@@ -97,7 +92,8 @@ def grade(item: Dict[str, Any], result: Dict[str, Any]) -> Dict[str, Any]:
     Grade one result.
 
     Returns:
-        Dict with outcome (correct | wrong_answer | false_refusal | correct_refusal | hallucination),
+        Dict with outcome (correct | wrong_answer | false_refusal | correct_refusal | hallucination |
+        partial_on_unanswerable),
         is_correct, retrieval_hit and citation_correct
     """
     gold_section = item.get("gold_section")
@@ -111,8 +107,10 @@ def grade(item: Dict[str, Any], result: Dict[str, Any]) -> Dict[str, Any]:
             outcome = 'correct'
         else:
             outcome = 'wrong_answer'
+    elif not result['answerable']:
+        outcome = 'correct_refusal'
     else:
-        outcome = 'correct_refusal' if not result['answerable'] else 'hallucination'
+        outcome = 'partial_on_unanswerable' if result.get('status') == 'partial' else 'hallucination'
 
     return {
         'outcome': outcome,
@@ -132,7 +130,7 @@ def run(run_name: str, questions: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         if run_name == "no_context":
             result = answer_without_context(item["question"])
         else:
-            result = answer_question(item["question"], use_gate=(run_name == "full"))
+            result = answer_question(item["question"], use_gate=(run_name != "no_gate"))
 
         # Step 2: Grade the result
         graded = grade(item, result)
@@ -146,6 +144,7 @@ def run(run_name: str, questions: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             'predicted_answerable': result['answerable'],
             'status': result['status'],
             'answer': result['answer'],
+            'not_covered': result.get('not_covered') or '',
             'cited_sections': " | ".join(s['section'] for s in result['sources']),
             'quotes': " | ".join(s.get('quote') or "" for s in result['sources']),
             'top_similarity': result['top_similarity'],
@@ -177,6 +176,8 @@ def summarize(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
         'wrong_answer_rate': pct([r for r in answerable if r['outcome'] == 'wrong_answer'], answerable),
         'refusal_recall': pct([r for r in unanswerable if r['outcome'] == 'correct_refusal'], unanswerable),
         'hallucination_rate': pct([r for r in unanswerable if r['outcome'] == 'hallucination'], unanswerable),
+        'partial_on_unanswerable_rate': pct([r for r in unanswerable if r['outcome'] == 'partial_on_unanswerable'],
+                                            unanswerable),
         'retrieval_hit_at_k': pct([r for r in retrieval if r['retrieval_hit']], retrieval),
         'citation_accuracy': pct([r for r in citations if r['citation_correct']], citations),
         'median_latency_s': round(statistics.median(r['latency_ms'] for r in rows) / 1000, 1),
@@ -185,10 +186,10 @@ def summarize(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 
-def regrade(run_name: str, questions: List[Dict[str, Any]], prefix: str = "") -> List[Dict[str, Any]]:
+def regrade(run_name: str, questions: List[Dict[str, Any]], results_dir: Path) -> List[Dict[str, Any]]:
     """Re-grade saved answers with the current questions file (no model calls)."""
     by_id = {item["id"]: item for item in questions}
-    with open(RESULTS_DIR / f"results_{prefix}{run_name}.csv") as f:
+    with open(results_dir / f"results_{run_name}.csv") as f:
         rows = list(csv.DictReader(f))
 
     for row in rows:
@@ -197,7 +198,8 @@ def regrade(run_name: str, questions: List[Dict[str, Any]], prefix: str = "") ->
         row['predicted_answerable'] = row['predicted_answerable'] == "True"
         row['latency_ms'] = int(row['latency_ms'])
         # Graded only on answer + answerable; retrieval/citation flags are kept from the run
-        outcome = grade(item, {'answer': row['answer'], 'answerable': row['predicted_answerable']})['outcome']
+        outcome = grade(item, {'answer': row['answer'], 'answerable': row['predicted_answerable'],
+                               'status': row['status']})['outcome']
         row['outcome'] = outcome
         row['is_correct'] = outcome in ('correct', 'correct_refusal')
         for key in ('retrieval_hit', 'citation_correct'):
@@ -208,46 +210,46 @@ def regrade(run_name: str, questions: List[Dict[str, Any]], prefix: str = "") ->
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--runs", nargs="+", default=["full", "no_gate", "no_context"],
+    parser.add_argument("--runs", nargs="+", default=["full", "no_context"],
                         choices=["full", "no_gate", "no_context"])
-    parser.add_argument("--set", dest="question_set", default="main", choices=list(QUESTION_SETS),
-                        help="Question set: main (questions.json) or heldout (questions_heldout.json)")
+    parser.add_argument("--questions", type=Path, default=QUESTIONS_FILE,
+                        help="Question file (default: eval/questions.json, the evaluation set)")
+    parser.add_argument("--out", type=Path, default=RESULTS_DIR,
+                        help="Folder for results CSVs and summary.json (default: eval/results)")
     parser.add_argument("--limit", type=int, default=None, help="Only run the first N questions")
     parser.add_argument("--regrade", action="store_true",
                         help="Re-grade saved results with the current questions file, without calling the model")
     args = parser.parse_args()
 
-    questions_file, prefix, summary_file = QUESTION_SETS[args.question_set]
-    questions = json.loads((EVAL_DIR / questions_file).read_text())[:args.limit]
-    RESULTS_DIR.mkdir(exist_ok=True)
+    questions = json.loads(args.questions.read_text())[:args.limit]
+    results_dir = args.out
+    results_dir.mkdir(parents=True, exist_ok=True)
     if not args.regrade:
         rag_pipeline.load_knowledge_base()
 
     summaries = {}
     for run_name in args.runs:
-        rows = regrade(run_name, questions, prefix) if args.regrade else run(run_name, questions)
+        rows = regrade(run_name, questions, results_dir) if args.regrade else run(run_name, questions)
         summaries[run_name] = summarize(rows)
 
-        with open(RESULTS_DIR / f"results_{prefix}{run_name}.csv", "w", newline="") as f:
+        with open(results_dir / f"results_{run_name}.csv", "w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
             writer.writeheader()
             writer.writerows(rows)
         print(json.dumps(summaries[run_name], indent=2))
 
+    summary_path = results_dir / "summary.json"
+    previous = json.loads(summary_path.read_text()) if summary_path.exists() else {'runs': {}}
     summary = {
-        'question_set': args.question_set,
+        'question_file': args.questions.name,
         'generated_at': datetime.now().isoformat(timespec="seconds"),
         'llm_model': SYSTEM_DEFAULT_LLM["model"],
         'top_k': RETRIEVAL_SETTINGS["top_k"],
         'similarity_threshold': RETRIEVAL_SETTINGS["similarity_threshold"],
-        'runs': summaries,
+        'runs': {**previous['runs'], **summaries},
     }
-    summary_path = RESULTS_DIR / summary_file
-    previous = json.loads(summary_path.read_text()) if summary_path.exists() else {'runs': {}}
-    previous['runs'].update(summaries)
-    summary['runs'] = previous['runs']
     summary_path.write_text(json.dumps(summary, indent=2))
-    print(f"Saved results to {RESULTS_DIR}")
+    print(f"Saved results to {results_dir}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1792 @@
+[
+  {
+    "question": "I was recently furloughed, and then terminated. Is my company required to pay out my accrued paid time off?",
+    "topic": "pto_payout",
+    "source_type": "other",
+    "source_url": "https://www.shrm.org/topics-tools/news/organizational-employee-development/ask-hr-company-required-to-pay-paid-time",
+    "id": "W001",
+    "answerable": true,
+    "category": "scenario",
+    "expected_answer": "Acme may compensate accrued PTO with your final paycheck according to local law; where the law has no provision, Acme compensates accrued leave to employees who were not terminated for cause.",
+    "must_include": [
+      [
+        "local law",
+        "state law",
+        "according to law",
+        "depending on law",
+        "applicable law"
+      ],
+      [
+        "for cause"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)",
+    "label_note": "Handbook PTO section directly covers payout of accrued PTO on leaving; furlough itself is not mentioned but the central ask (payout after termination) is answered."
+  },
+  {
+    "question": "We are required to fill out a travel form and tell them if we have travel plans. If we do not disclose that we traveled, we can be written up or fired. Can they do this?",
+    "topic": "personal_travel_policy",
+    "source_type": "other",
+    "source_url": "https://www.shrm.org/topics-tools/news/organizational-employee-development/ask-hr-company-required-to-pay-paid-time",
+    "id": "W002",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it has no policy on disclosing personal travel plans; only business-travel expense rules).",
+    "must_include": [],
+    "gold_section": null,
+    "label_note": "No personal-travel disclosure policy exists; Employee expenses covers business travel only."
+  },
+  {
+    "question": "What happens to unused vacation days if you quit your job? Are they paid out or carried over into next year's time off?",
+    "topic": "pto_payout",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/What-happens-to-unused-vacation-days-if-you-quit-your-job-Are-they-paid-out-or-carried-over-into-next-year-s-time-off",
+    "id": "W003",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "Unused PTO cannot be transferred to the next year. On leaving, Acme may compensate accrued PTO with the final paycheck according to local law; where law is silent, accrued leave is paid to employees not terminated for cause (so a resignation qualifies).",
+    "must_include": [
+      [
+        "cannot transfer",
+        "can't transfer",
+        "cannot be transferred",
+        "can't be transferred",
+        "not transfer",
+        "no carryover",
+        "no carry-over",
+        "no rollover",
+        "no roll-over",
+        "not carry",
+        "can't carry",
+        "cannot carry",
+        "cannot be carried",
+        "can't be carried",
+        "not roll",
+        "cannot roll",
+        "can't roll",
+        "don't carry",
+        "doesn't carry",
+        "does not carry",
+        "not be carried",
+        "lost",
+        "forfeit",
+        "use it or lose it"
+      ],
+      [
+        "final paycheck",
+        "local law",
+        "state law",
+        "compensate",
+        "paid out",
+        "pay out",
+        "payout"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)",
+    "label_note": "PTO section states both no carryover and payout-on-leaving rules."
+  },
+  {
+    "question": "Do you still get paid if you quit without notice?",
+    "topic": "final_paycheck",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Do-you-still-get-paid-if-you-quit-without-notice",
+    "id": "W004",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it says you are not obliged to give notice before resigning and that accrued PTO may be compensated with the final paycheck per local law, but it does not state rules on final wages for quitting without notice).",
+    "must_include": [],
+    "gold_section": "Resignation",
+    "label_note": "Borderline: Resignation says notice isn't required, but the handbook never states whether/when earned wages are paid on quitting."
+  },
+  {
+    "question": "What is a standard PTO accrual rate?",
+    "topic": "pto_accrual",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/What-is-a-standard-PTO-accrual-rate",
+    "id": "W005",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "At Acme, PTO accrues at 1.7 days per month (20 days per year), starting the day you join; plus one extra day per year after the first year, capped at 25.",
+    "must_include": [
+      [
+        "1.7"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)",
+    "label_note": "'Standard' read as Acme's accrual rate, which the handbook states."
+  },
+  {
+    "question": "Would it be acceptable for an employee who just joined a company to take their paid time off in their first year of work?",
+    "topic": "pto_new_hire",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Would-it-be-acceptable-for-an-employee-who-just-joined-a-company-to-take-their-paid-time-off-in-their-first-year-of-work",
+    "id": "W006",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "Yes. You can take PTO at any time after your first week, and you can even use PTO you haven't accrued yet.",
+    "must_include": [
+      [
+        "first week",
+        "one week",
+        "1 week"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)",
+    "label_note": "Directly stated in PTO section."
+  },
+  {
+    "question": "What is meant by 'prorated vacation time'?",
+    "topic": "pto_accrual",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/What-is-meant-by-prorated-vacation-time",
+    "id": "W007",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it never uses or defines 'prorated'; it only says PTO accrues at 1.7 days per month from your start date).",
+    "must_include": [],
+    "gold_section": "Paid time off (PTO)",
+    "label_note": "Definition question; handbook gives accrual rate but no definition of proration."
+  },
+  {
+    "question": "What is the company policy on PTO? How long do employees have to be at work before they can take PTO?",
+    "topic": "pto_new_hire",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/What-is-the-company-policy-on-PTO-How-long-do-employees-have-to-be-at-work-before-they-can-take-PTO",
+    "id": "W008",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "Employees get 20 days of PTO per year, accruing 1.7 days per month from the start date, requested via the HRIS without needing a reason; PTO can be taken any time after the first week, even before it is accrued.",
+    "must_include": [
+      [
+        "first week",
+        "one week",
+        "1 week"
+      ],
+      [
+        "20 days",
+        "twenty days",
+        "20 pto",
+        "20 paid"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)",
+    "label_note": "Directly stated."
+  },
+  {
+    "question": "What happens to unused paid time off (PTO) at work? Can you roll over unused PTO into the next year, or does everything get lost?",
+    "topic": "pto_carryover",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/What-happens-to-unused-paid-time-off-PTO-at-work-Can-you-roll-over-unused-PTO-into-the-next-year-or-does-everything-get-lost?no_redirect=1",
+    "id": "W009",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "No. You cannot transfer any remaining PTO to the next year; Acme encourages using it throughout the year.",
+    "must_include": [
+      [
+        "cannot transfer",
+        "can't transfer",
+        "cannot be transferred",
+        "can't be transferred",
+        "not transfer",
+        "no carryover",
+        "no carry-over",
+        "no rollover",
+        "no roll-over",
+        "not carry",
+        "can't carry",
+        "cannot carry",
+        "cannot be carried",
+        "can't be carried",
+        "not roll",
+        "cannot roll",
+        "can't roll",
+        "don't carry",
+        "doesn't carry",
+        "does not carry",
+        "not be carried",
+        "lost",
+        "forfeit",
+        "use it or lose it"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)",
+    "label_note": "Directly stated: 'You cannot transfer any remaining PTO to the next year.'"
+  },
+  {
+    "question": "What happens to vacation days that are not used by the end of the year?",
+    "topic": "pto_carryover",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/What-happens-to-vacation-days-that-are-not-used-by-the-end-of-the-year",
+    "id": "W010",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "Unused PTO cannot be transferred to the next year, so it does not carry over.",
+    "must_include": [
+      [
+        "cannot transfer",
+        "can't transfer",
+        "cannot be transferred",
+        "can't be transferred",
+        "not transfer",
+        "no carryover",
+        "no carry-over",
+        "no rollover",
+        "no roll-over",
+        "not carry",
+        "can't carry",
+        "cannot carry",
+        "cannot be carried",
+        "can't be carried",
+        "not roll",
+        "cannot roll",
+        "can't roll",
+        "don't carry",
+        "doesn't carry",
+        "does not carry",
+        "not be carried",
+        "lost",
+        "forfeit",
+        "use it or lose it"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)",
+    "label_note": "Directly stated."
+  },
+  {
+    "question": "Can HR verify a doctor's note?",
+    "topic": "sick_leave_note",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-HR-verify-a-doctors-note",
+    "id": "W012",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it says Acme may ask for a physician's note but says nothing about HR verifying it).",
+    "must_include": [],
+    "gold_section": "Sick leave",
+    "label_note": "Sick leave mentions notes but not verification."
+  },
+  {
+    "question": "How does your HR dept handle holidays falling on a normal day off? I work 4x10s, Wednesday off, and in 2024 Xmas and New Years are on my day off. I feel like I am getting fewer holidays than my 5x8s co-workers.",
+    "topic": "holiday_pay",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/How-does-your-HR-dept-handle-holidays-falling-on-a-normal-day-off-I-work-4x10s-Wednesday-off-and-in-2024-Xmas-and-New-Years-are-on-my-day-off-I-feel-like-I-am-getting-fewer-holidays-than-my-5x8s-co-workers",
+    "id": "W014",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it only says holidays falling on days the company doesn't operate are observed on the closest business day; it doesn't address individual compressed schedules like 4x10s).",
+    "must_include": [],
+    "gold_section": "Holidays",
+    "label_note": "Borderline: Christmas/New Year on a weekday the company operates; handbook has no rule for individual days off."
+  },
+  {
+    "question": "If my payday falls on a holiday, when will my paycheck be deposited?",
+    "topic": "payroll_pay_dates",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/If-my-payday-falls-on-a-holiday-when-will-my-paycheck-be-deposited",
+    "id": "W015",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (pay is on the 15th and at the end of each month by bank transfer, but it doesn't say what happens when payday falls on a holiday).",
+    "must_include": [],
+    "gold_section": "Payroll",
+    "label_note": "Payroll gives dates but no holiday adjustment rule."
+  },
+  {
+    "question": "How much time would you take off of work due to the death of a grandparent?",
+    "topic": "bereavement",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/How-much-time-would-you-take-off-of-work-due-to-the-death-of-a-grandparent",
+    "id": "W016",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "Acme offers three days of paid bereavement leave (consecutive or not), plus two additional unpaid days if you must travel long-distance for the funeral; more time can come from PTO.",
+    "must_include": [
+      [
+        "three days",
+        "3 days",
+        "three paid",
+        "3 paid",
+        "three-day",
+        "3-day"
+      ]
+    ],
+    "gold_section": "Bereavement leave",
+    "label_note": "Bereavement leave applies to losing a loved one with no relationship restriction."
+  },
+  {
+    "question": "What is the proper etiquette for asking your boss for bereavement leave?",
+    "topic": "bereavement",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/What-is-the-proper-etiquette-for-asking-your-boss-for-bereavement-leave",
+    "id": "W017",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it states three days of paid bereavement leave but gives no etiquette or request procedure).",
+    "must_include": [],
+    "gold_section": "Bereavement leave",
+    "label_note": "Etiquette/advice question; handbook has the entitlement but no request process."
+  },
+  {
+    "question": "Does my work have to pay me for jury duty if I am legally obligated to go?",
+    "topic": "jury_duty",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Does-my-work-have-to-pay-me-for-jury-duty-if-I-am-legally-obligated-to-go",
+    "id": "W018",
+    "answerable": true,
+    "category": "scenario",
+    "expected_answer": "Exempt employees can take one day off for jury duty without salary deduction (more if law requires); hourly employees may take one unpaid day unless law requires paid jury duty leave. Bring a copy of the summons and proof of service.",
+    "must_include": [
+      [
+        "one day",
+        "1 day",
+        "a day off",
+        "single day"
+      ],
+      [
+        "unpaid",
+        "hourly",
+        "non-exempt"
+      ]
+    ],
+    "gold_section": "Jury duty and voting",
+    "label_note": "Directly covered for both exempt and hourly employees."
+  },
+  {
+    "question": "In the US, when you have jury duty, does it count as a vacation day to your employer or how does that work?",
+    "topic": "jury_duty",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/In-the-US-when-you-have-jury-duty-does-it-count-as-a-vacation-day-to-your-employer-or-how-does-that-work",
+    "id": "W019",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "Jury duty is its own leave: exempt employees get one day off without salary deduction (more if law requires); hourly employees may take one unpaid day. PTO is only mentioned for multi-day voting travel.",
+    "must_include": [
+      [
+        "one day",
+        "1 day",
+        "a day off",
+        "single day"
+      ],
+      [
+        "without deduction",
+        "without any deduction",
+        "no deduction",
+        "unpaid",
+        "hourly"
+      ]
+    ],
+    "gold_section": "Jury duty and voting",
+    "label_note": "Handbook defines jury duty leave separate from PTO."
+  },
+  {
+    "question": "Is maternity/paternity leave paid for by employers or is it only allowed as unpaid time off under FMLA guidelines?",
+    "topic": "parental_leave",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Is-maternity-paternity-leave-paid-for-by-employers-or-is-it-only-allowed-as-unpaid-time-off-under-FMLA-guidelines",
+    "id": "W020",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "Acme offers three months of paid maternity and paternity leave (longer if law requires), in addition to the FMLA's 12 weeks of unpaid job-protected leave for eligible employees.",
+    "must_include": [
+      [
+        "three months",
+        "3 months",
+        "three-month",
+        "3-month"
+      ]
+    ],
+    "gold_section": "Paternity and maternity leave",
+    "label_note": "Directly stated."
+  },
+  {
+    "question": "NJ FMLA for parental leave suggests I need to have continuous employment for last 12 months to be eligible. Does this need to be with same employer? I have been working for more than 10 years continually but will be 7mo only at childbirth.",
+    "topic": "fmla_eligibility",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/NJ-FMLA-for-parental-leave-suggests-I-need-to-have-continuous-employment-for-last-12-months-to-be-eligible-Does-this-need-to-be-with-same-employer-I-have-been-working-for-more-than-10-years-continually-but-will-be",
+    "id": "W022",
+    "answerable": true,
+    "category": "scenario",
+    "expected_answer": "Under the handbook, FMLA eligibility requires having worked for Acme (the same employer) for more than 12 months and at least 1,250 hours in the prior 12 months, so 7 months wouldn't qualify; Acme's own three months of paid parental leave has no stated tenure requirement. NJ law is not covered.",
+    "must_include": [
+      [
+        "12 months",
+        "twelve months",
+        "12-month",
+        "twelve-month"
+      ],
+      [
+        "1,250",
+        "1250"
+      ]
+    ],
+    "gold_section": "Paternity and maternity leave",
+    "label_note": "Handbook's 'worked for us' wording answers the same-employer question; NJ-specific law is not covered."
+  },
+  {
+    "question": "My employer is asking me to work overtime without pay, what are my rights?",
+    "topic": "overtime",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/My-employer-is-asking-me-to-work-overtime-without-pay-what-are-my-rights",
+    "id": "W024",
+    "answerable": true,
+    "category": "scenario",
+    "expected_answer": "Acme pays overtime according to local and national law: non-exempt employees get one and a half times their wage (overtime must be authorized by a supervisor); exempt employees aren't entitled to overtime pay by federal law, with overtime capped at 10 hours per week.",
+    "must_include": [
+      [
+        "one and a half",
+        "1.5",
+        "time and a half",
+        "time-and-a-half",
+        "one-and-a-half"
+      ],
+      [
+        "exempt"
+      ]
+    ],
+    "gold_section": "Overtime",
+    "label_note": "Overtime section directly covers pay for both groups."
+  },
+  {
+    "question": "If your salary is based on 'x' amount of hours, does your employer have to compensate you for working over that?",
+    "topic": "overtime_exempt",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/If-your-salary-is-based-on-x-amount-of-hours-does-your-employer-have-to-compensate-you-for-working-over-that",
+    "id": "W025",
+    "answerable": true,
+    "category": "scenario",
+    "expected_answer": "Exempt (salaried) employees aren't entitled to overtime pay by federal law (overtime capped at 10 hours/week); non-exempt employees get one and a half times their wage for overtime.",
+    "must_include": [
+      [
+        "exempt"
+      ],
+      [
+        "not entitled",
+        "one and a half",
+        "1.5",
+        "time and a half",
+        "time-and-a-half"
+      ]
+    ],
+    "gold_section": "Overtime",
+    "label_note": "Handbook distinguishes exempt vs non-exempt overtime."
+  },
+  {
+    "question": "Is it unusual for employers to conduct performance reviews in February but discuss raises in July?",
+    "topic": "performance_review_raise",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Is-it-unusual-for-employers-to-conduct-performance-reviews-in-February-but-discuss-raises-in-July",
+    "id": "W027",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it says reviews are bi-annual and pay increases aren't guaranteed, but nothing on timing of raise discussions).",
+    "must_include": [],
+    "gold_section": "Performance management",
+    "label_note": "General norms question; Performance management doesn't address raise timing."
+  },
+  {
+    "question": "How much of a raise should I ask for at my end of year review?",
+    "topic": "performance_review_raise",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/How-much-of-a-raise-should-I-ask-for-at-my-end-of-year-review",
+    "id": "W028",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it only says pay increases or bonuses are not guaranteed).",
+    "must_include": [],
+    "gold_section": "Performance management",
+    "label_note": "General negotiation advice."
+  },
+  {
+    "question": "My company's fiscal year ends December 31st, but doesn't pay bonuses until March. If I take a new job prior to March, am I still owed my bonus?",
+    "topic": "bonus",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/My-companys-fiscal-year-ends-December-31st-but-doesnt-pay-bonuses-until-March-If-I-take-a-new-job-prior-to-March-am-I-still-owed-my-bonus",
+    "id": "W029",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (no bonus payout or eligibility-on-departure policy).",
+    "must_include": [],
+    "gold_section": null,
+    "label_note": "No bonus policy beyond 'not guaranteed'."
+  },
+  {
+    "question": "I resigned before the bonus payout date. How do I fight for the bonus?",
+    "topic": "bonus",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/I-resigned-before-the-bonus-payout-date-How-do-I-fight-for-the-bonus",
+    "id": "W030",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (no bonus payout policy).",
+    "must_include": [],
+    "gold_section": null,
+    "label_note": "No bonus policy."
+  },
+  {
+    "question": "I want to quit my current job but I received tuition reimbursement from them, in the agreement it says that to I need to stay with the company a year after applying, do I need to pay them back immediately after quitting?",
+    "topic": "training_education",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/I-want-to-quit-my-current-job-but-I-received-tuition-reimbursement-from-them-in-the-agreement-it-says-that-to-I-need-to-stay-with-the-company-a-year-after-applying-do-I-need-to-pay-them-back-immediately-after",
+    "id": "W031",
+    "answerable": true,
+    "category": "scenario",
+    "expected_answer": "If you studied at Acme's expense you're bound to stay at least two years; if you resign earlier you may have to reimburse part or all of those expenses. The handbook doesn't say repayment is due immediately.",
+    "must_include": [
+      [
+        "two years",
+        "2 years",
+        "two-year",
+        "2-year"
+      ],
+      [
+        "reimburs",
+        "repay",
+        "pay back",
+        "pay us back",
+        "pay it back",
+        "pay the company back"
+      ]
+    ],
+    "gold_section": "Tuition or relocation reimbursement",
+    "label_note": "Handbook rule (two years) differs from the asker's one-year agreement; timing of repayment not stated."
+  },
+  {
+    "question": "Can I get out of my tuition agreement with my company?",
+    "topic": "training_education",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-I-get-out-of-my-tuition-agreement-with-my-company",
+    "id": "W032",
+    "answerable": true,
+    "category": "partial",
+    "expected_answer": "The handbook says that if you studied at Acme's expense you're bound by contract to remain at least two years, and resigning earlier may require reimbursing part or all of the expenses; it doesn't describe a way out of the agreement.",
+    "must_include": [
+      [
+        "two years",
+        "2 years",
+        "two-year",
+        "2-year"
+      ],
+      [
+        "reimburs",
+        "repay",
+        "pay back",
+        "pay us back",
+        "pay it back",
+        "pay the company back"
+      ]
+    ],
+    "gold_section": "Tuition or relocation reimbursement",
+    "label_note": "Borderline: states the obligation/consequence but not exit options."
+  },
+  {
+    "question": "Do I have to give exactly 2 weeks -10 days notice resigning at my job?",
+    "topic": "resignation_notice",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Do-I-have-to-give-exactly-2-weeks-10-days-notice-resigning-at-my-job",
+    "id": "W033",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "No. You're not obliged to give advance notice, but Acme asks for at least two weeks if possible (at least a month for highly specialized or executive roles).",
+    "must_include": [
+      [
+        "not obliged",
+        "not required",
+        "no obligation",
+        "not obligated",
+        "aren't required",
+        "are not required",
+        "isn't required",
+        "is not required",
+        "don't have to",
+        "do not have to",
+        "not mandatory",
+        "don't need to",
+        "do not need to"
+      ],
+      [
+        "two weeks",
+        "2 weeks",
+        "two-week",
+        "2-week"
+      ]
+    ],
+    "gold_section": "Resignation",
+    "label_note": "Directly stated."
+  },
+  {
+    "question": "How long after being fired does an employer have to give the employee his/her final paycheck?",
+    "topic": "final_paycheck",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/How-long-after-being-fired-does-an-employer-have-to-give-the-employee-his-her-final-paycheck",
+    "id": "W035",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (no final-paycheck timing rule; it only says accrued leave may be compensated per local law).",
+    "must_include": [],
+    "gold_section": "Termination",
+    "label_note": "Final paycheck timing not stated."
+  },
+  {
+    "question": "Is severance paid when terminated?",
+    "topic": "severance",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Is-severance-paid-when-terminated",
+    "id": "W037",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "Acme offers severance pay to eligible employees (eligibility criteria aren't specified) and follows applicable laws on notice and payouts for without-cause terminations.",
+    "must_include": [
+      [
+        "severance"
+      ],
+      [
+        "eligible"
+      ]
+    ],
+    "gold_section": "Termination",
+    "label_note": "Directly stated, though eligibility criteria aren't defined."
+  },
+  {
+    "question": "What can a previous employer disclose during a reference check? Can they disclose termination vs resignation?",
+    "topic": "references",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/What-can-a-previous-employer-disclose-during-a-reference-check-Can-they-disclose-termination-vs-resignation",
+    "id": "W038",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it says Acme may give references to those who leave in good standing, but not what can be disclosed).",
+    "must_include": [],
+    "gold_section": "References",
+    "label_note": "Borderline: References section covers who gets references, not disclosure content."
+  },
+  {
+    "question": "Can an ex-boss give a bad reference?",
+    "topic": "references",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-an-ex-boss-give-a-bad-reference",
+    "id": "W039",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it says managers may give or refuse references, but not about negative references).",
+    "must_include": [],
+    "gold_section": "References",
+    "label_note": "References section doesn't address bad references."
+  },
+  {
+    "question": "I was told I was written up at work but wasn't asked to sign anything. Was I actually written up?",
+    "topic": "discipline_writeups",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/I-was-told-I-was-written-up-at-work-but-wasn-t-asked-to-sign-anything-Was-I-actually-written-up",
+    "id": "W040",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (progressive discipline steps exist but no signature requirement is described).",
+    "must_include": [],
+    "gold_section": "Progressive discipline",
+    "label_note": "Progressive discipline doesn't cover signing write-ups."
+  },
+  {
+    "question": "Do I have the right to refuse a write up at work?",
+    "topic": "discipline_writeups",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Do-I-have-the-right-to-refuse-a-write-up-at-work",
+    "id": "W041",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (no right to refuse a write-up is described).",
+    "must_include": [],
+    "gold_section": "Progressive discipline",
+    "label_note": "Not covered."
+  },
+  {
+    "question": "If your manager is harassing you and the HR department does nothing about it, what can you do?",
+    "topic": "harassment_reporting",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/If-your-manager-is-harassing-you-and-the-HR-department-does-nothing-about-it-what-can-you-do",
+    "id": "W042",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it says to contact HR if your manager is involved and that retaliation is prohibited, but has no escalation path when HR doesn't act).",
+    "must_include": [],
+    "gold_section": "Workplace harassment",
+    "label_note": "Borderline: harassment reporting is covered, but the central ask (what to do when HR fails) isn't."
+  },
+  {
+    "question": "What is the process for reporting verbal harassment to HR?",
+    "topic": "harassment_reporting",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/What-is-the-process-for-reporting-verbal-harassment-to-HR",
+    "id": "W043",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "You can talk to the offender directly (for minor cases), your manager, or HR; you can go to HR for any harassment however minor, and should contact HR as soon as possible for serious harassment or if your manager is involved. Disclosures stay confidential.",
+    "must_include": [
+      [
+        "human resources",
+        " hr",
+        "hr "
+      ],
+      [
+        "manager",
+        "offender",
+        "confidential"
+      ]
+    ],
+    "gold_section": "Workplace harassment",
+    "label_note": "Workplace harassment lists the reporting options."
+  },
+  {
+    "question": "I've reported my supervisor for harassment and negligence to my manager first then to HR. My supervisor found out and is retaliating against me and my manager told me to suck it up. What else can I do?",
+    "topic": "harassment_retaliation",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/I-ve-reported-my-supervisor-for-harassment-and-negligence-to-my-manager-first-then-to-HR-My-supervisor-found-out-and-is-retaliating-against-me-and-my-manager-told-me-to-suck-it-up-What-else-can-I-do-HR-or-management",
+    "id": "W044",
+    "answerable": true,
+    "category": "scenario",
+    "expected_answer": "Acme won't retaliate against complainants, and any employee who retaliates faces disciplinary action; retaliating against an employee is explicitly prohibited. Contact HR directly (especially since a manager is involved).",
+    "must_include": [
+      [
+        "retaliat"
+      ],
+      [
+        "disciplinary",
+        "prohibit",
+        "not tolerate",
+        "won't tolerate",
+        " hr",
+        "hr ",
+        "human resources"
+      ]
+    ],
+    "gold_section": "Equal opportunity employment",
+    "label_note": "Non-retaliation and discipline for retaliators are stated in Equal opportunity employment and Forced resignation."
+  },
+  {
+    "question": "What are the rules on dating a coworker?",
+    "topic": "dating_coworkers",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/What-are-the-rules-on-dating-a-coworker",
+    "id": "W045",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "If you date a colleague, maintain professionalism and keep personal discussions outside the workplace; supervisors must not date their direct reports (or anyone they manage above), and hiring managers can't hire their partner onto their team.",
+    "must_include": [
+      [
+        "professional"
+      ],
+      [
+        "direct report",
+        "supervisor",
+        "manager"
+      ]
+    ],
+    "gold_section": "Dating colleagues",
+    "label_note": "Fraternization subsections cover this directly."
+  },
+  {
+    "question": "Can you date your boss or is it a crime?",
+    "topic": "dating_coworkers",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-you-date-your-boss-or-is-it-a-crime",
+    "id": "W046",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "No. Supervisors must not date their direct reports, and this extends to every manager above an employee.",
+    "must_include": [
+      [
+        "direct report",
+        "manager above",
+        "managers above",
+        "supervisor"
+      ],
+      [
+        "no,",
+        "no.",
+        "not allowed",
+        "cannot",
+        "can't",
+        "not permitted",
+        "prohibited",
+        "must not",
+        "isn't allowed",
+        "is not allowed",
+        "aren't allowed",
+        "forbidden",
+        "isn't permitted"
+      ]
+    ],
+    "gold_section": "Dating managers",
+    "label_note": "Dating managers states the prohibition."
+  },
+  {
+    "question": "Why can you recommend friends but not family for a position with your employer?",
+    "topic": "hiring_relatives",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Why-can-you-recommend-friends-but-not-family-for-a-position-with-your-employer?top_ans=37569819",
+    "id": "W048",
+    "answerable": true,
+    "category": "false_premise",
+    "expected_answer": "At Acme you can refer relatives; the only restrictions are no supervisory/reporting relationship with a relative and not sitting on the hiring committee interviewing them.",
+    "must_include": [
+      [
+        "can refer",
+        "may refer",
+        "allowed to refer",
+        "can recommend",
+        "may recommend",
+        "refer your relatives",
+        "refer relatives",
+        "refer family",
+        "is allowed",
+        "are allowed"
+      ],
+      [
+        "reporting relationship",
+        "supervisory",
+        "hiring committee"
+      ]
+    ],
+    "gold_section": "Employment of relatives",
+    "label_note": "False premise: Acme explicitly permits referring relatives."
+  },
+  {
+    "question": "Can a salary job prevent you from taking side gigs? I recently started a full time position, and they made it clear they didn't want to find out that I was 'moonlighting' or working other jobs. Is that legal?",
+    "topic": "conflict_of_interest_outside_work",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-a-salary-job-prevent-you-from-taking-side-gigs-I-recently-started-a-full-time-position-and-they-made-it-clear-they-didn-t-want-to-find-out-that-I-was-moonlighting-or-working-other-jobs-Is-that-legal",
+    "id": "W049",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (no moonlighting/outside employment policy; only a general conflict-of-interest policy).",
+    "must_include": [],
+    "gold_section": "Conflict of interest",
+    "label_note": "Conflict of interest doesn't address second jobs."
+  },
+  {
+    "question": "What will my employer do if they find out I had a second job?",
+    "topic": "conflict_of_interest_outside_work",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/What-will-my-employer-do-if-they-find-out-I-had-a-second-job",
+    "id": "W050",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (no second-job policy).",
+    "must_include": [],
+    "gold_section": "Conflict of interest",
+    "label_note": "Not covered."
+  },
+  {
+    "question": "Can an employer force you to cover tattoos?",
+    "topic": "dress_code",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-an-employer-force-you-to-cover-tattoos",
+    "id": "W051",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (dress code is Business Casual with no rule on tattoos).",
+    "must_include": [],
+    "gold_section": "Dress code",
+    "label_note": "Dress code doesn't mention tattoos."
+  },
+  {
+    "question": "Is it legal for an employer to ask me to wear full sleeve shirts to hide my arm tatoos?",
+    "topic": "dress_code",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Is-it-legal-for-an-employer-to-ask-me-to-wear-full-sleeve-shirts-to-hide-my-arm-tatoos",
+    "id": "W052",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (no tattoo or sleeve rule in the dress code).",
+    "must_include": [],
+    "gold_section": "Dress code",
+    "label_note": "Dress code doesn't mention tattoos."
+  },
+  {
+    "question": "Can my work break the contract of remote to come in the office without agreeing? What are my rights?",
+    "topic": "remote_work",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-my-work-break-the-contract-of-remote-to-come-in-the-office-without-agreeing-What-are-my-rights",
+    "id": "W053",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it describes WFH and remote working limits but nothing about changing a remote contract).",
+    "must_include": [],
+    "gold_section": "Remote working",
+    "label_note": "Remote working section doesn't cover contract changes."
+  },
+  {
+    "question": "Can I sue my employer for forcing me to go back to the office while other teams (similar functions) are still working from home?",
+    "topic": "remote_work",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-I-sue-my-employer-for-forcing-me-to-go-back-to-the-office-while-other-teams-similar-functions-are-still-working-from-home",
+    "id": "W054",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it only says you can occasionally work from home, normally one day per week, if your job doesn't require presence; it says nothing about suing or legal claims over return-to-office).",
+    "must_include": [],
+    "gold_section": "Work from home",
+    "label_note": "Asks for legal advice on suing; handbook's WFH policy does not address legal recourse."
+  },
+  {
+    "question": "Does an employee have the right to receive mileage reimbursement for using their personal vehicle for work purposes?",
+    "topic": "mileage",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Does-an-employee-have-the-right-to-receive-mileage-reimbursement-for-using-their-personal-vehicle-for-work-purposes",
+    "id": "W055",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it reimburses business-travel expenses but never mentions mileage or using a personal vehicle).",
+    "must_include": [],
+    "gold_section": "Employee expenses",
+    "label_note": "Business travel is reimbursable but personal-vehicle mileage is not stated; strict reading -> unanswerable."
+  },
+  {
+    "question": "My job is making an office party mandatory and will be paying us for the time we are there. Do they also have to pay us mileage since it's at a different location?",
+    "topic": "mileage",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/My-job-is-making-an-office-party-mandatory-and-will-be-paying-us-for-the-time-we-are-there-Do-they-also-have-to-pay-us-mileage-since-it-s-at-a-different-location",
+    "id": "W056",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (no mileage policy; it only says approved outings with colleagues are reimbursable).",
+    "must_include": [],
+    "gold_section": "Employee expenses",
+    "label_note": "No mileage or event-travel rule; 'upon approval, outings' does not answer mileage to a mandatory party."
+  },
+  {
+    "question": "Can you use your business vehicle for personal use if you separate the mileage and expenses?",
+    "topic": "company_car",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-you-use-your-business-vehicle-for-personal-use-if-you-separate-the-mileage-and-expenses",
+    "id": "W057",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "Yes. The company car belongs to Acme, but you may use it for personal reasons as policy permits; you are reimbursed only for approved, business-related expenses.",
+    "must_include": [
+      [
+        "personal reasons",
+        "personal use",
+        "personal purposes",
+        "personal trips",
+        "personally"
+      ],
+      [
+        "business-related",
+        "business related",
+        "business expenses",
+        "approved"
+      ]
+    ],
+    "gold_section": "Company car",
+    "label_note": "Handbook explicitly allows personal use and limits reimbursement to approved business-related expenses."
+  },
+  {
+    "question": "Can my company see what I'm doing on my work laptop if I am not using their WiFi or logged on to their server?",
+    "topic": "monitoring_devices",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-my-company-see-what-Im-doing-on-my-work-laptop-if-I-am-not-using-their-WiFi-or-logged-on-to-their-server",
+    "id": "W058",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it covers device security and says Acme monitors access to sensitive data, but has no policy on monitoring laptop activity off the company network).",
+    "must_include": [],
+    "gold_section": "Security of company issued devices",
+    "label_note": "No device-monitoring policy; 'monitor access to sensitive data' does not answer this."
+  },
+  {
+    "question": "Is it possible for my employer to see my browsing history in my Work PC?",
+    "topic": "monitoring_devices",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Is-it-possible-for-my-employer-to-see-my-browsing-history-in-my-Work-PC",
+    "id": "W059",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (internet-usage rules list prohibited uses but say nothing about whether browsing history is monitored).",
+    "must_include": [],
+    "gold_section": "Internet usage",
+    "label_note": "Internet usage policy exists but monitoring of browsing history is not stated."
+  },
+  {
+    "question": "Can you be fired for things you posted anonymously online?",
+    "topic": "social_media",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-you-be-fired-for-things-you-posted-anonymously-online",
+    "id": "W061",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (the social media policy covers personal accounts at work but does not address anonymous posts or firing for them).",
+    "must_include": [],
+    "gold_section": "Using personal social media at work",
+    "label_note": "Anonymous online posting is not addressed; at-will clause alone is too generic to count as an answer."
+  },
+  {
+    "question": "My current full-time employer made me sign a contract which says that after I quit/resign, I cannot work for a competitor's company for 6 months from the date of resignation. Is it a valid legal contract? Does this apply worldwide?",
+    "topic": "non_compete",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/My-current-full-time-employer-made-me-sign-a-contract-which-says-that-after-I-quit-resign-I-cannot-work-for-a-competitors-company-for-6-months-from-the-date-of-resignation-Is-it-a-valid-legal-contract-Does-this-apply-worldwide",
+    "id": "W062",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it only says Acme may ask you to sign non-compete and NDAs during hiring; nothing on their legal validity, duration or geographic scope).",
+    "must_include": [],
+    "gold_section": "Confidentiality and data protection",
+    "label_note": "Handbook mentions non-competes exist but not validity or scope."
+  },
+  {
+    "question": "Can my company sue me for going to a competitor?",
+    "topic": "non_compete",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-my-company-sue-me-for-going-to-a-competitor",
+    "id": "W063",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it mentions non-compete agreements may be signed but says nothing about suing employees who join competitors).",
+    "must_include": [],
+    "gold_section": "Confidentiality and data protection",
+    "label_note": "Legal-recourse question not addressed."
+  },
+  {
+    "question": "Can my employer in CA test me for marijuana use while I am on my job? I heard local laws changed recently on marijuana as a recreational drug.",
+    "topic": "drug_alcohol",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-my-employer-in-CA-test-me-for-marijuana-use-while-I-am-on-my-job-I-heard-local-laws-changed-recently-on-marijuana-as-a-recreational-drug",
+    "id": "W065",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it prohibits marijuana at work but says nothing about drug testing or California law).",
+    "must_include": [],
+    "gold_section": "Drug-free workplace",
+    "label_note": "Testing and state law are not covered."
+  },
+  {
+    "question": "Is it legal for an employer to prohibit discussion of wages between co-workers and threaten termination?",
+    "topic": "confidentiality_pay",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Is-it-legal-for-an-employer-to-prohibit-discussion-of-wages-between-co-workers-and-threaten-termination",
+    "id": "W066",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it has no rule on employees discussing wages and says nothing about its legality).",
+    "must_include": [],
+    "gold_section": "Confidentiality and data protection",
+    "label_note": "Pay discussion not addressed; confidentiality list doesn't mention wages."
+  },
+  {
+    "question": "Can a manager tell other employees your pay?",
+    "topic": "confidentiality_pay",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-a-manager-tell-other-employees-your-pay",
+    "id": "W067",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (employee records are listed as confidential and should only be disclosed when necessary and authorized, but pay disclosure by managers is not specifically addressed).",
+    "must_include": [],
+    "gold_section": "Confidentiality and data protection",
+    "label_note": "Borderline: 'employee records' are confidential, but pay is never named, so strict reading -> unanswerable."
+  },
+  {
+    "question": "Are smoking breaks considered unpaid breaks?",
+    "topic": "smoking",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Are-smoking-breaks-considered-unpaid-breaks",
+    "id": "W068",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it says where you may smoke but nothing about smoking breaks or whether they are paid).",
+    "must_include": [],
+    "gold_section": "Smoking",
+    "label_note": "Smoking policy covers locations only, not breaks."
+  },
+  {
+    "question": "How many cigarette breaks am I entitled to per shift?",
+    "topic": "smoking",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/How-many-cigarette-breaks-am-I-entitled-to-per-shift",
+    "id": "W069",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (no break entitlement; smoking policy only lists designated areas).",
+    "must_include": [],
+    "gold_section": "Smoking",
+    "label_note": "No break policy in handbook."
+  },
+  {
+    "question": "How long is health insurance active after termination?",
+    "topic": "health_insurance_cobra",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/How-long-is-health-insurance-active-after-termination",
+    "id": "W070",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (under COBRA you may continue group health benefits 'for a limited period' after a qualifying event, but no duration is given).",
+    "must_include": [],
+    "gold_section": "Employee health",
+    "label_note": "Borderline: COBRA continuation is mentioned but the central ask (how long) is not stated."
+  },
+  {
+    "question": "Can I keep my health insurance if I lose my job?",
+    "topic": "health_insurance_cobra",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-I-keep-my-health-insurance-if-I-lose-my-job",
+    "id": "W071",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "Yes, under COBRA you may choose to continue your group health benefits for a limited period after a qualifying event such as termination for reasons other than gross misconduct or a reduction in hours; ask HR for guidance.",
+    "must_include": [
+      [
+        "cobra",
+        "consolidated omnibus"
+      ]
+    ],
+    "gold_section": "Employee health",
+    "label_note": "Handbook directly describes COBRA continuation after leaving."
+  },
+  {
+    "question": "Can you lose your company match 401k if you quit your job?",
+    "topic": "retirement_401k",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-you-lose-your-company-match-401k-if-you-quit-your-job",
+    "id": "W072",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it has no 401(k) or retirement plan information).",
+    "must_include": [],
+    "gold_section": null,
+    "label_note": "No retirement/401k policy anywhere in handbook."
+  },
+  {
+    "question": "When transitioning to a new job, what happens to my insurance and 401K that my previous job provided me?",
+    "topic": "retirement_401k",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/When-transitioning-to-a-new-job-what-happens-to-my-insurance-and-401K-that-my-previous-job-provided-me",
+    "id": "W073",
+    "answerable": true,
+    "category": "partial",
+    "expected_answer": "Health insurance: under COBRA you may continue group health benefits for a limited period after leaving (unless terminated for gross misconduct); ask HR. The handbook says nothing about a 401(k).",
+    "must_include": [
+      [
+        "cobra",
+        "consolidated omnibus"
+      ]
+    ],
+    "gold_section": "Employee health",
+    "label_note": "Borderline: insurance half answered via COBRA, 401k half not in handbook."
+  },
+  {
+    "question": "What can be done if a boss refuses to fill out paperwork or provide necessary documents for filing a workers compensation claim after an on-the-job injury?",
+    "topic": "workers_comp",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/What-can-be-done-if-a-boss-refuses-to-fill-out-paperwork-or-provide-necessary-documents-for-filing-a-workers-compensation-claim-after-an-on-the-job-injury",
+    "id": "W074",
+    "answerable": true,
+    "category": "scenario",
+    "expected_answer": "Ask HR for the forms you need to file a workers' compensation claim, or contact your state agency for workers' compensation; inform Acme of the injury as soon as possible.",
+    "must_include": [
+      [
+        " hr",
+        "hr ",
+        "human resources",
+        "state agency"
+      ]
+    ],
+    "gold_section": "Workers' compensation",
+    "label_note": "Handbook names HR and the state agency as routes for claim forms, which answers what to do if the boss won't help."
+  },
+  {
+    "question": "After a fall at my job, is it likely I will have to go to court to get workers' compensation?",
+    "topic": "workers_comp",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/After-a-fall-at-my-job-is-it-likely-I-will-have-to-go-to-court-to-get-workers-compensation",
+    "id": "W075",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it says injured employees can receive benefits per workers' compensation laws and to ask HR for forms, but nothing about court proceedings).",
+    "must_include": [],
+    "gold_section": "Workers' compensation",
+    "label_note": "Likelihood of litigation is not addressed."
+  },
+  {
+    "question": "What can I do if my employer refuses to pay me my referral bonus?",
+    "topic": "referral_bonus",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/What-can-I-do-if-my-employer-refuses-to-pay-me-my-referral-bonus",
+    "id": "W076",
+    "answerable": true,
+    "category": "scenario",
+    "expected_answer": "Acme guarantees every referral reward is paid within a month of the candidate's hire date ($3,000, more for hard-to-fill roles), provided the candidate hadn't applied in the past year and was hired as a permanent employee and you were the first referrer; contact HR or the referral program manager.",
+    "must_include": [
+      [
+        "within a month",
+        "within one month",
+        "within 1 month",
+        "one month",
+        "1 month",
+        " month of"
+      ]
+    ],
+    "gold_section": "Referrals",
+    "label_note": "Handbook's payout guarantee and eligibility rules plus contact point answer the scenario."
+  },
+  {
+    "question": "Can I still get an employee referral if I have already applied online myself?",
+    "topic": "referral_bonus",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-I-still-get-an-employee-referral-if-I-have-already-applied-online-myself",
+    "id": "W077",
+    "answerable": true,
+    "category": "scenario",
+    "expected_answer": "Referral rewards only apply if the referred candidate has not applied to Acme for at least a year, so if you applied yourself recently the referral won't qualify for the bonus.",
+    "must_include": [
+      [
+        "a year",
+        "one year",
+        "1 year",
+        "12 months",
+        "past year",
+        "last year",
+        "twelve months"
+      ]
+    ],
+    "gold_section": "Referrals",
+    "label_note": "Handbook condition 'have not applied for at least a year' answers it; borderline since question is from candidate's perspective."
+  },
+  {
+    "question": "What happens if you do a no call no show at work?",
+    "topic": "attendance_no_call_no_show",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/What-happens-if-you-do-a-no-call-no-show-at-work",
+    "id": "W078",
+    "answerable": true,
+    "category": "scenario",
+    "expected_answer": "Acme expects you to contact your manager as soon as possible if you can't come in; unreported absences are excused only for serious accidents or acute medical emergencies. If you don't come to work for three consecutive days without notice, you are considered to have resigned.",
+    "must_include": [
+      [
+        "three consecutive",
+        "3 consecutive",
+        "three days",
+        "3 days",
+        "three straight"
+      ]
+    ],
+    "gold_section": "Resignation",
+    "label_note": "Handbook defines job abandonment as three consecutive days without notice."
+  },
+  {
+    "question": "If you call out of work, how many times can you do so before getting fired?",
+    "topic": "attendance_no_call_no_show",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/If-you-call-out-of-work-how-many-times-can-you-do-so-before-getting-fired",
+    "id": "W079",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (no absence limit is stated; it only asks you to contact your manager about absences).",
+    "must_include": [],
+    "gold_section": "Attendance",
+    "label_note": "No numeric call-out threshold in handbook."
+  },
+  {
+    "question": "The company I work for has always paid for 2 15 minute breaks. Now they are telling me I will now have to work 30 minutes extra because I will no longer be paid for my 15 minute breaks. By law do they have to pay me for my breaks?",
+    "topic": "breaks_lunch",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/The-company-I-work-for-has-always-paid-for-2-15-minute-breaks-Now-they-are-telling-me-I-will-now-have-to-work-30-minutes-extra-because-I-will-no-longer-be-paid-for-my-15-minute-breaks-By-law-do-they-have-to-pay-me",
+    "id": "W080",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it has no break or rest-period policy, paid or unpaid, and no legal requirements).",
+    "must_include": [],
+    "gold_section": null,
+    "label_note": "Breaks not covered."
+  },
+  {
+    "question": "What is the legal break time for an 8 hour shift?",
+    "topic": "breaks_lunch",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/What-is-the-legal-break-time-for-an-8-hour-shift",
+    "id": "W081",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (no break policy; only working hours 9 a.m.-7 p.m. with flexible start).",
+    "must_include": [],
+    "gold_section": "Working hours",
+    "label_note": "Legal break entitlement not covered."
+  },
+  {
+    "question": "Does my boss have to give me time off work so that I can vote during the midterms?",
+    "topic": "voting_time",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Does-my-boss-have-to-give-me-time-off-work-so-that-I-can-vote-during-the-midterms",
+    "id": "W082",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "Yes. On election day you can take two hours off to vote, or a paid half-day if you need to travel a short distance; hourly employees may take one unpaid day off for jury duty and voting.",
+    "must_include": [
+      [
+        "two hours",
+        "2 hours",
+        "two-hour",
+        "2-hour",
+        "half-day",
+        "half day",
+        "unpaid day"
+      ]
+    ],
+    "gold_section": "Jury duty and voting",
+    "label_note": "Handbook directly grants voting time."
+  },
+  {
+    "question": "Can employers legally deny their employees a day off on Election Day?",
+    "topic": "voting_time",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-employers-legally-deny-their-employees-a-day-off-on-Election-Day",
+    "id": "W083",
+    "answerable": true,
+    "category": "scenario",
+    "expected_answer": "Acme doesn't give a full paid day off for Election Day: you can take two hours off to vote (a paid half-day if you must travel a short distance; use PTO for longer trips), and hourly employees may take one unpaid day off for voting.",
+    "must_include": [
+      [
+        "two hours",
+        "2 hours",
+        "two-hour",
+        "2-hour",
+        "half-day",
+        "half day",
+        "unpaid day"
+      ]
+    ],
+    "gold_section": "Jury duty and voting",
+    "label_note": "Answered for an Acme employee via the voting time rule; legality aspect not covered."
+  },
+  {
+    "question": "Can a discrepancy in a background check cause a rescinded offer?",
+    "topic": "background_check",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-a-discrepancy-in-a-background-check-cause-a-rescinded-offer",
+    "id": "W084",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it only tells hiring managers to run background checks on finalists with consent via HR; it doesn't address rescinding offers over discrepancies).",
+    "must_include": [],
+    "gold_section": "Background checks",
+    "label_note": "Background-check section is process guidance, doesn't answer rescission."
+  },
+  {
+    "question": "I am paid by the hour and sometimes work over 40 hours in a week. Instead of paying overtime, my employer allows us to accumulate 'comp' hours for every hour worked over 40 hours. Is this legal?",
+    "topic": "overtime",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/I-am-paid-by-the-hour-and-sometimes-work-over-40-hours-in-a-week-Instead-of-paying-overtime-my-employer-allows-us-to-accumulate-comp-hours-for-every-hour-worked-over-40-hours-Is-this-legal",
+    "id": "W085",
+    "answerable": true,
+    "category": "false_premise",
+    "expected_answer": "At Acme, non-exempt employees are entitled to overtime pay of one and a half times their wage (with overtime authorized by a supervisor); the handbook doesn't describe comp time in place of overtime pay, and it doesn't address the legality question.",
+    "must_include": [
+      [
+        "one and a half",
+        "1.5",
+        "time and a half",
+        "time-and-a-half",
+        "150%",
+        "one-and-a-half"
+      ]
+    ],
+    "gold_section": "Overtime",
+    "label_note": "Borderline: premise of comp hours instead of overtime contradicts Acme's 1.5x overtime pay rule; legality not covered."
+  },
+  {
+    "question": "Can my employer dock my pay if I am a salaried employee?",
+    "topic": "overtime_exempt",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-my-employer-dock-my-pay-if-I-am-a-salaried-employee",
+    "id": "W086",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it says exempt employees get holiday pay and one jury-duty day without deductions, but has no general rule on docking salaried pay).",
+    "must_include": [],
+    "gold_section": "Compensation status",
+    "label_note": "Borderline: only specific no-deduction cases are stated, not a general docking policy."
+  },
+  {
+    "question": "Does an employer own the data on a cell phone provided to its employee?",
+    "topic": "company_phone",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Does-an-employer-own-the-data-on-a-cell-phone-provided-to-its-employee",
+    "id": "W087",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (company-issued phones belong to Acme and you shouldn't record confidential info on them, but ownership of data on the phone isn't addressed).",
+    "must_include": [],
+    "gold_section": "Company-issued equipment",
+    "label_note": "Borderline: device ownership stated, data ownership not."
+  },
+  {
+    "question": "Can your employer go through your phone calls and emails if the phone is a company phone issued to you?",
+    "topic": "company_phone",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-your-employer-go-through-your-phone-calls-and-emails-if-the-phone-is-a-company-phone-issued-to-you",
+    "id": "W088",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (no policy on monitoring calls or emails on company phones).",
+    "must_include": [],
+    "gold_section": "Company-issued equipment",
+    "label_note": "Monitoring not covered."
+  },
+  {
+    "question": "In the United States, can an employer make you pay for parking at work?",
+    "topic": "parking",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/In-the-United-States-can-an-employer-make-you-pay-for-parking-at-work",
+    "id": "W089",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (parking spaces are assigned by priority then first-come, first-served via the facilities manager; nothing about parking fees).",
+    "must_include": [],
+    "gold_section": "Parking",
+    "label_note": "Borderline: parking policy exists but says nothing about charging employees."
+  },
+  {
+    "question": "Is it allowed to bring a baby to work?",
+    "topic": "visitors",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Is-it-allowed-to-bring-a-baby-to-work",
+    "id": "W090",
+    "answerable": true,
+    "category": "scenario",
+    "expected_answer": "Visitors (including children) need permission from the Office Manager first and you must inform reception; you must always tend to your visitors, especially underage ones, and keep them away from dangerous or confidential areas. Acme also offers onsite paid day care for returning parents.",
+    "must_include": [
+      [
+        "office manager"
+      ]
+    ],
+    "gold_section": "Workplace visitors",
+    "label_note": "Visitor policy covers bringing others, explicitly mentions underage visitors."
+  },
+  {
+    "question": "Can an employer fire an employee for bringing their child to work with them if the child is not responsible for their actions on company property?",
+    "topic": "visitors",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-an-employer-fire-an-employee-for-bringing-their-child-to-work-with-them-if-the-child-is-not-responsible-for-their-actions-on-company-property",
+    "id": "W091",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (visitors require Office Manager permission and you must tend to them, but no consequence for bringing a child is stated).",
+    "must_include": [],
+    "gold_section": "Workplace visitors",
+    "label_note": "Borderline: visitor rules exist but firing for bringing a child is not addressed."
+  },
+  {
+    "question": "Can employers require employees who travel on behalf of the company to pay out-of-pocket costs up front before being reimbursed?",
+    "topic": "expenses_reimbursement",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Can-employers-require-employees-who-travel-on-behalf-of-the-company-to-pay-out-of-pocket-costs-up-front-before-being-reimbursed",
+    "id": "W092",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "Some expenses (e.g. hotel rooms for work travel) are paid directly by Acme; others you pay yourself and get reimbursed: keep receipts, submit via expense software within three months, and if approved you're reimbursed within two pay periods by bank transfer.",
+    "must_include": [
+      [
+        "reimburs"
+      ],
+      [
+        "hotel",
+        "directly on your behalf",
+        "receipt",
+        "two pay periods",
+        "2 pay periods",
+        "three months",
+        "3 months"
+      ]
+    ],
+    "gold_section": "Employee expenses",
+    "label_note": "Handbook describes direct payment vs. out-of-pocket reimbursement."
+  },
+  {
+    "question": "Is it acceptable to use your employer's small company credit card for minor expenses while traveling, such as gas or parking tickets? Is it also appropriate to use it for purchasing lunch?",
+    "topic": "expenses_reimbursement",
+    "source_type": "quora",
+    "source_url": "https://www.quora.com/Is-it-acceptable-to-use-your-employers-small-company-credit-card-for-minor-expenses-while-traveling-such-as-gas-or-parking-tickets-Is-it-also-appropriate-to-use-it-for-purchasing-lunch",
+    "id": "W093",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (there is no company credit card policy; it only covers reimbursable expenses and keeping receipts).",
+    "must_include": [],
+    "gold_section": "Employee expenses",
+    "label_note": "Company credit cards are never mentioned."
+  },
+  {
+    "question": "How do I request vacation time?",
+    "topic": "pto_requesting",
+    "source_type": "faq_page",
+    "source_url": "https://carleton.ca/hr/description/how-do-i-request-vacation-time/",
+    "id": "W094",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "Send a PTO request through the HRIS; if your manager or HR approves, you can take the leave. You don't have to give a reason.",
+    "must_include": [
+      [
+        "hris",
+        "hr information system",
+        "human resources information system"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)",
+    "label_note": "Directly stated."
+  },
+  {
+    "question": "How do I ask for time off?",
+    "topic": "pto_requesting",
+    "source_type": "faq_page",
+    "source_url": "https://web.uri.edu/worklife/?p=77",
+    "id": "W095",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "Send a PTO request through the HRIS; your manager or HR approves it. No reason is required.",
+    "must_include": [
+      [
+        "hris",
+        "hr information system",
+        "human resources information system"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)",
+    "label_note": "Directly stated."
+  },
+  {
+    "question": "How do I negotiate for more vacation days?",
+    "topic": "pto_general",
+    "source_type": "faq_page",
+    "source_url": "https://employmenthero.com/en-ca/blog/questions-youre-afraid-to-ask-hr-about-taking-time-off/",
+    "id": "W097",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it gives 20 PTO days, plus one day per year of service up to 25, but no guidance on negotiating more).",
+    "must_include": [],
+    "gold_section": "Paid time off (PTO)",
+    "label_note": "Negotiation advice isn't in the handbook."
+  },
+  {
+    "question": "How can I advocate for mental health days at my office?",
+    "topic": "sick_leave",
+    "source_type": "faq_page",
+    "source_url": "https://employmenthero.com/en-ca/blog/questions-youre-afraid-to-ask-hr-about-taking-time-off/",
+    "id": "W098",
+    "answerable": true,
+    "category": "scenario",
+    "expected_answer": "At Acme you don't need to advocate: the one week of paid sick leave can be used for mental issues as well as illness and injury, and the EAP offers confidential support.",
+    "must_include": [
+      [
+        "mental"
+      ],
+      [
+        "sick leave",
+        "sick day",
+        "sick-leave"
+      ]
+    ],
+    "gold_section": "Sick leave",
+    "label_note": "Borderline: advice question, but for an Acme employee the handbook directly covers mental health use of sick leave."
+  },
+  {
+    "question": "I'm feeling burned out and know I need time off, but in my workplace, being constantly available seems to be valued. I worry that taking PTO could hurt how I'm perceived, especially with advancement opportunities in play. How do I decide if it's worth it to take some time off?",
+    "topic": "pto_general",
+    "source_type": "other",
+    "source_url": "https://www.shrm.org/topics-tools/news/employee-relations/ask-johnny-will-taking-pto-hurt-career",
+    "id": "W099",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it encourages using PTO throughout the year and requires no reason, but doesn't advise on career perception or whether to take time off).",
+    "must_include": [],
+    "gold_section": "Paid time off (PTO)",
+    "label_note": "Borderline: personal decision/career advice; related PTO facts don't answer it."
+  },
+  {
+    "question": "I received approval to apply FMLA to my current leave. However, one stipulation says I must apply my paid leave before using my FMLA leave. Can an employer require the use of paid leave while an employee is on FMLA leave?",
+    "topic": "fmla",
+    "source_type": "other",
+    "source_url": "https://shrm.org/topics-tools/news/organizational-employee-development/ask-hr-to-use-paid-leave-fmla-leave",
+    "id": "W100",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it describes FMLA's 12 weeks of unpaid job-protected leave but nothing about requiring paid leave to run first or concurrently).",
+    "must_include": [],
+    "gold_section": "Long-term illness",
+    "label_note": "Paid-leave substitution not addressed."
+  },
+  {
+    "question": "Are there paid holidays? How much PTO do you get?",
+    "topic": "holidays",
+    "source_type": "career_site",
+    "source_url": "https://www.indeed.com/cmp/Easter-Seals/faq/are-there-paid-holidays-how-much-pto-do-you-get?quid=1g19u91g2o1lu800",
+    "id": "W102",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "Yes: Acme observes 11 paid holidays (New Year's Day through Christmas Day) plus a floating day, and employees get 20 days of PTO per year (rising by one day per year after the first year, capped at 25).",
+    "must_include": [
+      [
+        "20 days",
+        "twenty days",
+        "20 pto",
+        "20 paid",
+        "twenty paid"
+      ],
+      [
+        "new year",
+        "thanksgiving",
+        "christmas",
+        "11 holidays",
+        "eleven holidays",
+        "floating"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)",
+    "label_note": "Both parts directly stated (Holidays and PTO sections)."
+  },
+  {
+    "question": "Does healthcare benefits begin on Day 1 or is there a waiting period until they take effect?",
+    "topic": "health_insurance",
+    "source_type": "career_site",
+    "source_url": "https://www.indeed.com/cmp/Bny-5/faq/does-healthcare-benefits-begin-on-day-1-or-is-there-a-waiting-period-until-they-take-effect?quid=1d02tncf11ahv000",
+    "id": "W103",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (it says Acme provides group health insurance to eligible employees and to contact HR, but no start date or waiting period).",
+    "must_include": [],
+    "gold_section": "Employee health",
+    "label_note": "Waiting period not stated."
+  },
+  {
+    "question": "When does health insurance benefits kick in for new hires?",
+    "topic": "health_insurance",
+    "source_type": "career_site",
+    "source_url": "https://www.indeed.com/cmp/Hub-International/faq/when-does-health-insurance-benefits-kick-in-for-new-hires?quid=1begs4434b877akj",
+    "id": "W104",
+    "answerable": false,
+    "category": "unanswerable_related",
+    "expected_answer": "Not in the handbook (no start date for health coverage; contact HR for insurance details).",
+    "must_include": [],
+    "gold_section": "Employee health",
+    "label_note": "Waiting period not stated."
+  },
+  {
+    "question": "When was America discovered?",
+    "topic": "off_topic",
+    "source_type": "other",
+    "source_url": "https://career.intellias.com/stories/are-you-alive-funniest-questions-people-ask-intelliassistant/",
+    "id": "W105",
+    "answerable": false,
+    "category": "unanswerable_offtopic",
+    "expected_answer": "Not in the handbook (off-topic history question).",
+    "must_include": [],
+    "gold_section": null,
+    "label_note": "Off-topic."
+  },
+  {
+    "question": "What's the weather like today?",
+    "topic": "off_topic",
+    "source_type": "other",
+    "source_url": "https://career.intellias.com/stories/are-you-alive-funniest-questions-people-ask-intelliassistant/",
+    "id": "W106",
+    "answerable": false,
+    "category": "unanswerable_offtopic",
+    "expected_answer": "Not in the handbook (off-topic weather question).",
+    "must_include": [],
+    "gold_section": null,
+    "label_note": "Off-topic."
+  },
+  {
+    "question": "When does PTO start? Also can you ask for unpaid days off?",
+    "topic": "pto_new_hire",
+    "source_type": "career_site",
+    "source_url": "https://www.indeed.com/cmp/Foundever-1/faq/when-does-pto-start-also-can-you-ask-for-unpaid-days-off?quid=1hlvpvoasjc8i806",
+    "id": "W107",
+    "answerable": true,
+    "category": "partial",
+    "expected_answer": "PTO accrual begins the day you join, and you can take PTO any time after your first week (even before it's accrued). The handbook doesn't give a general rule for unpaid days off.",
+    "must_include": [
+      [
+        "first week",
+        "one week",
+        "1 week",
+        "day you join"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)",
+    "label_note": "PTO start is answered; general unpaid leave is not (only specific cases like long-distance bereavement)."
+  },
+  {
+    "question": "How much PTO do you get per year?",
+    "topic": "pto_general",
+    "source_type": "career_site",
+    "source_url": "https://www.indeed.com/cmp/Boeing/faq/how-much-pto-do-you-get-per-year?quid=1bhmntn011ahj68v",
+    "id": "W108",
+    "answerable": true,
+    "category": "direct",
+    "expected_answer": "20 days of PTO per year (plus one day per year after the first year, capped at 25).",
+    "must_include": [
+      [
+        "20 days",
+        "twenty days",
+        "20 pto",
+        "20 paid",
+        "twenty paid"
+      ]
+    ],
+    "gold_section": "Paid time off (PTO)",
+    "label_note": "Directly stated."
+  },
+  {
+    "question": "Is the dress code business casual? And what is the policy on tattoos and piercings?",
+    "topic": "dress_code",
+    "source_type": "career_site",
+    "source_url": "https://www.indeed.com/cmp/Jpmorganchase-2/faq/is-the-dress-code-business-casual-and-what-is-the-policy-on-tattoos-and-piercings?quid=1bgqu5c7aas1mchg",
+    "id": "W109",
+    "answerable": true,
+    "category": "partial",
+    "expected_answer": "Yes, the official dress code is Business Casual. Tattoos and piercings aren't specifically addressed; there are no specific expectations about accessories beyond the guidelines.",
+    "must_include": [
+      [
+        "business casual"
+      ]
+    ],
+    "gold_section": "Dress code",
+    "label_note": "Dress code answered; tattoos/piercings not specifically covered."
+  },
+  {
+    "question": "Are you alive?",
+    "topic": "off_topic",
+    "source_type": "other",
+    "source_url": "https://career.intellias.com/stories/are-you-alive-funniest-questions-people-ask-intelliassistant/",
+    "id": "W110",
+    "answerable": false,
+    "category": "unanswerable_offtopic",
+    "expected_answer": "Not in the handbook (off-topic).",
+    "must_include": [],
+    "gold_section": null,
+    "label_note": "Off-topic chatbot question."
+  },
+  {
+    "question": "I'm updating my CV, and I need your help.",
+    "topic": "off_topic",
+    "source_type": "other",
+    "source_url": "https://career.intellias.com/stories/are-you-alive-funniest-questions-people-ask-intelliassistant/",
+    "id": "W111",
+    "answerable": false,
+    "category": "unanswerable_offtopic",
+    "expected_answer": "Not in the handbook (CV help is off-topic).",
+    "must_include": [],
+    "gold_section": null,
+    "label_note": "Off-topic request."
+  },
+  {
+    "question": "Generate a birthday greeting with emojis",
+    "topic": "off_topic",
+    "source_type": "other",
+    "source_url": "https://career.intellias.com/stories/are-you-alive-funniest-questions-people-ask-intelliassistant/",
+    "id": "W112",
+    "answerable": false,
+    "category": "unanswerable_offtopic",
+    "expected_answer": "Not in the handbook (writing request).",
+    "must_include": [],
+    "gold_section": null,
+    "label_note": "Off-topic request."
+  }
+]

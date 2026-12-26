@@ -2,7 +2,7 @@
 
 import pytest
 from app.runtime.config import KNOWLEDGE_BASE
-from app.runtime.qna import quote_is_supported
+from app.runtime.qna import quote_is_supported, resolve_status
 from app.services.rag_pipeline import rag_pipeline
 from app.services.text_chunker import text_chunker
 
@@ -44,6 +44,26 @@ def test_scattered_common_words_are_not_a_quote():
             "with our company, with a cap at 25 days overall. You do not have to specify a reason.")
     assert not quote_is_supported("You can take a sabbatical of 25 days after your first year.", text)
 
+
+
+def test_resolve_status():
+    # Model's own label backed by verified quotes
+    assert resolve_status("full", True, "20 days.", "") == "answered"
+    assert resolve_status("partial", True, "Two hours off.", "Whether it is legal.") == "partial"
+    # Labelled "full" but says part isn't covered -> partial
+    assert resolve_status("full", True, "Business casual.", "Tattoos and piercings.") == "partial"
+    # Refused while quoting verified facts -> the model did answer
+    assert resolve_status("none", True, "Ask HR for the forms.", "") == "partial"
+    # Refused, quoted a related sentence, and the answer text is a refusal -> refusal
+    assert resolve_status("none", True, "The handbook excerpts do not mention stock options or equity.", "") == "model_refused"
+    assert resolve_status("none", True, "The handbook does not specify when raises happen.", "") == "model_refused"
+    # A partial answer that mentions a gap later on is still an answer
+    assert resolve_status("none", True, "Onsite day care is offered, but it does not state X.", "") == "partial"
+    # Refused with nothing verified -> refusal
+    assert resolve_status("none", False, "Not covered.", "") == "model_refused"
+    # Claims an answer but no quote survives verification -> not found
+    assert resolve_status("full", False, "You get 30 days.", "") == "unverified"
+    assert resolve_status("partial", False, "Something.", "The rest.") == "unverified"
 
 @pytest.fixture(scope="module")
 def pipeline():

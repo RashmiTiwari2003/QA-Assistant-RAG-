@@ -3,9 +3,10 @@ QnA Runtime Service
 Answers questions using ONLY the knowledge base: retrieve -> relevance gate -> grounded LLM -> evidence check
 Three layers stop hallucinated answers:
   1. Relevance gate: if no chunk is similar enough, answer "not found" without calling the LLM
-  2. Grounded prompt: the LLM must quote evidence from the excerpts, or say it can't answer
-  3. Evidence check: every quote must really appear in the excerpt it cites; an answer with
-     no verified evidence is replaced by "not found"
+  2. Grounded prompt: the LLM must quote evidence and say whether the excerpts answer the question
+     fully, partially or not at all
+  3. Evidence check: every quote must really appear in the excerpt it cites. The final status comes
+     from the verified evidence, not only from the model's own label
 """
 
 from typing import List, Dict, Any, Optional, Tuple
@@ -32,30 +33,52 @@ SYSTEM_PROMPT = (
     "the answer (for example US law or general facts).\n"
     "2. First collect evidence: copy the exact sentence(s) from the context that answer the "
     "question, word for word, with the id of the excerpt they come from.\n"
-    "3. If the excerpts do not contain the answer, set \"answerable\" to false, leave "
-    "\"evidence\" empty, and in \"answer\" briefly say what is not covered. Never guess or fill gaps.\n"
-    "4. If the context answers only part of the question, answer that part and clearly say "
-    "which part is not covered.\n"
-    "5. If the question assumes something the context contradicts, correct it (e.g. \"No, ...\").\n"
-    "6. Keep \"answer\" short (1-4 sentences). Keep numbers and units exactly as written in the "
+    "3. Set \"coverage\":\n"
+    "   - \"full\": the context answers the whole question.\n"
+    "   - \"partial\": the context directly answers part of the question. Put that part in \"answer\" "
+    "and describe the missing part in \"not_covered\". Questions about the law, legality or other "
+    "employers are usually partial: answer with what the handbook says, and say the legal question "
+    "is not covered.\n"
+    "   - \"none\": the context answers no part of the question. Leave \"evidence\" empty and in "
+    "\"answer\" briefly say what is not covered. A section on a related topic that doesn't answer "
+    "what was asked is \"none\". Never guess or fill gaps.\n"
+    "4. If the question assumes something the context contradicts, correct it (e.g. \"No, ...\"); "
+    "a corrected question is answered, not \"none\". If the context lets you correct the question's "
+    "assumption, that is \"full\" coverage: don't list the corrected assumption in \"not_covered\".\n"
+    "5. Keep \"answer\" short (1-4 sentences). Keep numbers and units exactly as written in the "
     "context (e.g. write \"one week\", do not convert it to days).\n\n"
     "Return JSON with this shape:\n"
     "{\"evidence\": [{\"id\": \"C1\", \"quote\": \"exact sentence from C1\"}], "
-    "\"answerable\": true, \"answer\": \"...\"}\n\n"
+    "\"coverage\": \"full\", \"answer\": \"...\", \"not_covered\": \"\"}\n\n"
     "Example 1\n"
     "<context>\n"
     "<excerpt id=\"C1\" section=\"Benefits > Gym\">Employees receive a $50 monthly gym allowance.</excerpt>\n"
     "</context>\n"
     "Question: How much is the gym allowance?\n"
     "{\"evidence\": [{\"id\": \"C1\", \"quote\": \"Employees receive a $50 monthly gym allowance.\"}], "
-    "\"answerable\": true, \"answer\": \"Employees get a $50 monthly gym allowance.\"}\n\n"
+    "\"coverage\": \"full\", \"answer\": \"Employees get a $50 monthly gym allowance.\", \"not_covered\": \"\"}\n\n"
     "Example 2\n"
     "<context>\n"
     "<excerpt id=\"C1\" section=\"Benefits > Gym\">Employees receive a $50 monthly gym allowance.</excerpt>\n"
     "</context>\n"
     "Question: Does the company pay for yoga classes?\n"
-    "{\"evidence\": [], \"answerable\": false, \"answer\": \"The handbook excerpts don't mention "
-    "yoga classes; they only cover a $50 monthly gym allowance.\"}"
+    "{\"evidence\": [], \"coverage\": \"none\", \"answer\": \"The handbook excerpts don't mention "
+    "yoga classes; they only cover a $50 monthly gym allowance.\", \"not_covered\": \"yoga classes\"}\n\n"
+    "Example 3\n"
+    "<context>\n"
+    "<excerpt id=\"C1\" section=\"Benefits > Gym\">Employees receive a $50 monthly gym allowance.</excerpt>\n"
+    "</context>\n"
+    "Question: How much is the gym allowance, and is it legal for the company to stop paying it?\n"
+    "{\"evidence\": [{\"id\": \"C1\", \"quote\": \"Employees receive a $50 monthly gym allowance.\"}], "
+    "\"coverage\": \"partial\", \"answer\": \"Employees get a $50 monthly gym allowance.\", "
+    "\"not_covered\": \"Whether it is legal for the company to stop paying it.\"}\n\n"
+    "Example 4\n"
+    "<context>\n"
+    "<excerpt id=\"C1\" section=\"Benefits > Gym\">Employees receive a $50 monthly gym allowance.</excerpt>\n"
+    "</context>\n"
+    "Question: Can I get more than $80 a month for the gym?\n"
+    "{\"evidence\": [{\"id\": \"C1\", \"quote\": \"Employees receive a $50 monthly gym allowance.\"}], "
+    "\"coverage\": \"full\", \"answer\": \"No, the gym allowance is $50 a month.\", \"not_covered\": \"\"}"
 )
 
 OUTPUT_SCHEMA = {
@@ -69,10 +92,11 @@ OUTPUT_SCHEMA = {
                 "required": ["id", "quote"],
             },
         },
-        "answerable": {"type": "boolean"},
+        "coverage": {"type": "string", "enum": ["full", "partial", "none"]},
         "answer": {"type": "string"},
+        "not_covered": {"type": "string"},
     },
-    "required": ["evidence", "answerable", "answer"],
+    "required": ["evidence", "coverage", "answer", "not_covered"],
 }
 
 WORD_PATTERN = re.compile(r"[a-z0-9$%]+")
@@ -99,7 +123,7 @@ def build_context_from_chunks(chunks: List[Dict[str, Any]]) -> Tuple[str, Dict[s
 
 def generate_qna_response(question: str, context: str) -> Dict[str, Any]:
     """
-    Ask the LLM for a grounded answer in JSON (evidence, answerable, answer).
+    Ask the LLM for a grounded answer in JSON (evidence, coverage, answer, not_covered).
 
     Args:
         question: User question
@@ -127,7 +151,7 @@ def generate_qna_response(question: str, context: str) -> Dict[str, Any]:
         return json.loads(response["message"]["content"])
     except json.JSONDecodeError as e:
         logger.warning(f"Model returned invalid JSON: {e}")
-        return {"evidence": [], "answerable": False, "answer": ""}
+        return {"evidence": [], "coverage": "none", "answer": "", "not_covered": ""}
 
 
 def quote_is_supported(quote: str, text: str, min_overlap: float = 0.8) -> bool:
@@ -172,6 +196,41 @@ def verify_evidence(evidence: List[Dict[str, Any]], id_map: Dict[str, Dict[str, 
     return list(sources.values())
 
 
+# A refusal sentence like "The handbook excerpts do not mention stock options."
+REFUSAL_PATTERN = re.compile(
+    r"^\s*(the\s+)?(handbook|excerpts?|context|provided\s+\w+)(\s+excerpts?)?\s+"
+    r"(do|does)\s+not\s+(explicitly\s+)?(mention|state|specify|say|cover|contain|include|address|provide)\b",
+    re.IGNORECASE,
+)
+
+
+def is_refusal_text(answer: str) -> bool:
+    """True when the answer only says the handbook doesn't cover the question."""
+    return not answer or bool(REFUSAL_PATTERN.match(answer))
+
+
+def resolve_status(coverage: str, has_sources: bool, answer: str, not_covered: str) -> str:
+    """
+    Decide the final status from the model's coverage label AND the verified evidence.
+    A small model's label alone is unreliable: it sometimes refuses while quoting the right facts,
+    or labels an answer "full" while saying part of it isn't covered.
+
+    Returns:
+        answered | partial | model_refused | unverified
+    """
+    if coverage == "none":
+        # Verified quotes plus a real answer means the model did answer, despite its label.
+        # If the answer text is itself a refusal, the label and the text agree: it's not found
+        if has_sources and not is_refusal_text(answer):
+            return "partial"
+        return "model_refused"
+    if not has_sources:
+        return "unverified"
+    if coverage == "full" and not not_covered:
+        return "answered"
+    return "partial"
+
+
 def answer_question(
     question: str,
     top_k: Optional[int] = None,
@@ -188,8 +247,8 @@ def answer_question(
         use_gate: Disable to always call the LLM (used in evaluation ablations)
 
     Returns:
-        Dict with answer, answerable, status (answered | gated | model_refused | unverified),
-        cited sources, retrieved chunks and latency
+        Dict with answer, not_covered, answerable, status (answered | partial | gated | model_refused |
+        unverified), cited sources, retrieved chunks and latency
     """
     start_time = time.perf_counter()
     threshold = similarity_threshold if similarity_threshold is not None else RETRIEVAL_SETTINGS["similarity_threshold"]
@@ -202,6 +261,7 @@ def answer_question(
         'success': True,
         'question': question,
         'answer': NOT_FOUND_MESSAGE,
+        'not_covered': None,
         'answerable': False,
         'status': '',
         'sources': [],
@@ -224,15 +284,18 @@ def answer_question(
     context, id_map = build_context_from_chunks(chunks)
     response = generate_qna_response(question, context)
     model_answer = (response.get("answer") or "").strip()
-
-    if not response.get("answerable"):
-        return finish(status='model_refused', answer=model_answer or NOT_FOUND_MESSAGE,
-                      model_answer=model_answer)
+    not_covered = (response.get("not_covered") or "").strip()
 
     # Step 4: Verify evidence quotes against the cited excerpts
     sources = verify_evidence(response.get("evidence"), id_map)
-    if not sources:
-        return finish(status='unverified', model_answer=model_answer)
 
-    return finish(status='answered', answer=model_answer, answerable=True,
+    # Step 5: Final status from the coverage label and the verified evidence
+    status = resolve_status(response.get("coverage", "none"), bool(sources), model_answer, not_covered)
+
+    if status == 'model_refused':
+        return finish(status=status, answer=model_answer or NOT_FOUND_MESSAGE, model_answer=model_answer)
+    if status == 'unverified':
+        return finish(status=status, model_answer=model_answer)
+
+    return finish(status=status, answer=model_answer, not_covered=not_covered or None, answerable=True,
                   sources=sources, model_answer=model_answer)

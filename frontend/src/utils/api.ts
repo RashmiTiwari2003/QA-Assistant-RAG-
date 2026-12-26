@@ -15,8 +15,9 @@ export type AskResponse = {
     success: boolean
     question: string
     answer: string
+    not_covered: string | null
     answerable: boolean
-    status: "answered" | "gated" | "model_refused" | "unverified"
+    status: "answered" | "partial" | "gated" | "model_refused" | "unverified"
     sources: Source[]
     retrieved: Source[]
     top_similarity: number

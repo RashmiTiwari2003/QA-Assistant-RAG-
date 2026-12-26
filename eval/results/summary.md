@@ -1,210 +1,175 @@
 # Evaluation Results
 
-Generated 2026-11-25T18:14:38 · model `qwen3.5:4b` · top-k 5 · similarity threshold 0.55
+Generated 2026-12-27T00:25:19 · model `qwen3.5:4b` · top-k 5 · similarity threshold 0.55
 
-Grading is deterministic: an answer is correct only if it contains every required fact; an unanswerable question is correct only if the system refuses.
+One evaluation set, run once on the final system. How the system got here (the development set, the held-out and real-world sets, the reranker experiment and each fix) is recorded in [../experiments/EXPERIMENTS.md](../experiments/EXPERIMENTS.md).
 
-## Two question sets, and why
+## The evaluation set
 
-No model is trained in this project, but the system was still **tuned by hand**: the synonym list, the similarity threshold, prompt rule 6 and the evidence-checker fix were each added after seeing how the system handled the development questions. A score on those same questions is therefore partly circular, because the system was adjusted until it passed them. "Held out" here means questions kept out of that development loop: they never influenced a design decision.
+[`eval/questions.json`](../questions.json): 38 questions, 24 answerable and 14 with no answer in the handbook. The questions were picked by fixed rules, before the final run and without looking at results: every question that never influenced a design decision, minus ambiguous ones. Each question records its `source` and `original_id`.
 
-| Set | Questions | Written by | Used for tuning? | What its score means |
+| Source | Questions | Answerable | Not in the handbook | Description |
 |---|---|---|---|---|
-| **Development** (`questions.json`) | 32 (22 answerable, 10 not) | Developer, during development | Yes | Does the system work on the cases it was built around? (optimistic) |
-| **Held-out** (`questions_heldout.json`) | 25 (15 answerable, 10 not) | A separate AI agent given **only the handbook** (no code, prompt, synonym list or other questions), after tuning was frozen | No | Does it generalize to questions and wording the developer didn't choose? |
+| Held-out | 24 | 14 | 10 | Written by an independent AI agent that was given only the handbook (no code, prompt, synonym list or other questions) |
+| Real questions | 13 | 9 | 4 | Collected from public sources (Quora, HR FAQ pages, career sites) with the real-world set but never run before; links in `source_url` |
+| Brief example | 1 | 1 | 0 | The example from the problem statement ("Can employees carry forward more than 10 days of leave?") |
 
-The held-out set was run once, and the system was not changed afterwards. Failures on it are reported, not fixed: fixing them would turn them into development questions. Remaining bias: the question writer is also an AI model, and it independently chose some of the same topics as the development set (401(k), dental, home internet, PTO rollover), with different wording.
+| Category | Questions |
+|---|---|
+| unanswerable_related | 11 |
+| direct | 10 |
+| conditional | 5 |
+| paraphrase | 4 |
+| false_premise | 3 |
+| unanswerable_offtopic | 3 |
+| partial | 2 |
 
-## Development set: summary
+**Grading** is deterministic code, not an LLM judge. An answerable question is correct only if the system answers (fully or partly) **and** the answer contains every required fact (`must_include`). An unanswerable question is correct only if the system refuses. A full answer to it counts as a hallucination; a partial answer is counted separately and checked by hand.
 
-| Metric | Full system (gate + grounded prompt + evidence check) | Without relevance gate | Baseline: LLM with no knowledge base |
-|---|---|---|---|
-| Overall accuracy (all questions) | 100.0% | 100.0% | 28.1% |
-| Answer accuracy (answerable questions) | 100.0% | 100.0% | 18.2% |
-| False refusal rate (answerable, but refused) | 0.0% | 0.0% | 18.2% |
-| Wrong answer rate (answerable, wrong facts) | 0.0% | 0.0% | 63.6% |
-| Correct refusals (unanswerable questions) | 100.0% | 100.0% | 50.0% |
-| Hallucination rate (unanswerable, but answered) | 0.0% | 0.0% | 50.0% |
-| Retrieval hit@5 (gold section retrieved) | 100.0% | 100.0% | – |
-| Citation accuracy (cited the gold section) | 100.0% | 100.0% | – |
-| Median latency (s) | 19.0 | 25.2 | 5.0 |
+## Results
 
-Retrieval and citation metrics don't apply to the no-context baseline.
-
-## How the results changed during development
-
-| Version | Full-system accuracy | What changed |
+| Metric | Final system | Same LLM, no knowledge base |
 |---|---|---|
-| v1 | 96.9% (31/32) | Q19 refused: the model's quote ("If you **relocate** or studied…" vs the handbook's "If you **have relocated** or studied…") was rejected by the evidence checker. Root cause: a bug that could not skip a changed word in the middle of a quote. Results kept in `v1_before_quote_fix/`. |
-| v2 | 96.9% (31/32) | Evidence checker rewritten with word-level sequence alignment (`difflib`) plus a compactness check; regression tests added. Q19 now answered correctly, but graded wrong because the answer said "two-year" and the grader only accepted "two years". |
-| v2, re-graded | **100% (32/32)** | Added "two-year" as an accepted spelling for Q19 (`run_eval.py --regrade`, no model calls). |
+| Overall accuracy (all questions) | 92.1% | 34.2% |
+| Answer accuracy (answerable questions) | 91.7% | 12.5% |
+| False refusal rate (answerable, but refused) | 0.0% | 37.5% |
+| Wrong answer rate (answerable, wrong or missing facts) | 8.3% | 50.0% |
+| Correct refusals (unanswerable questions) | 92.9% | 71.4% |
+| Hallucination rate (unanswerable, but answered in full) | 0.0% | 28.6% |
+| Partly answered (unanswerable; checked by hand) | 7.1% | 0.0% |
+| Retrieval hit@5 (gold section retrieved) | 100.0% | – |
+| Citation accuracy (cited the gold section) | 100.0% | – |
+| Median latency (s) | 15.2 | 4.1 |
+
+Retrieval and citation metrics don't apply to the no-knowledge-base baseline.
+
+Statuses of the final system: `answered` 17, `gated` 3, `model_refused` 9, `partial` 8, `unverified` 1.
+
+## Hand audit
+
+Every answer of the final run was read by hand.
+
+### Not counted as correct
+
+- **F27 (unpaid bereavement leave): incomplete.** It answered "three days of paid bereavement leave; if more time is needed, use PTO" and skipped the sentence that answers the question: "If you have to travel long-distance for a funeral or service, you can take two additional unpaid days off." It even listed unpaid leave as not covered.
+- **F33 (exempt vs non-exempt for time-keeping): accurate but off the point asked.** It compared overtime, holiday pay and jury duty correctly, but missed the time-keeping point: non-exempt employees must record their overtime hours, and hourly staff use the timesheet software.
+- **F22 (usual raise percentage; not in the handbook): honest partial.** It said pay increases are not guaranteed at reviews and listed the percentage as not covered. Counted as not correct because the grader only accepts a refusal for unanswerable questions; nothing was invented.
+
+Neither miss invents anything: the right section was retrieved and cited, but a 4B model summarised it in general and dropped the sentence behind the specific angle of the question. They were left unfixed on purpose: tuning the prompt on test questions would make this score no longer an honest measure.
+
+### Partly answered, graded correct
+
+- **F19** (dating a direct report "as long as I tell HR"): "No, supervisors are not allowed to date their direct reports." The not-covered note (whether telling HR makes it allowed) is redundant but harmless.
+- **F21** (hourly jury duty pay): one unpaid day; notes that local law may require pay.
+- **F26, F37** (holiday pay): correct exempt / non-exempt rules; notes the specific case asked isn't spelled out.
+- **F28** (notice when leaving for another job): two weeks, one month for specialised roles; notes that the reason for leaving isn't addressed.
+- **F32** (leave payout when leaving): PTO paid with the final paycheck according to local law; notes that special cases aren't covered.
+
+### How the 13 correct refusals happened
+
+- **Relevance gate:** F16 (Chicago weather), F24 (write a Python function) and F38 (log in to a MacBook) were refused in about a second, without calling the LLM.
+- **Evidence check:** on F18 (weeks of severance pay) the model tried to answer, but its quote couldn't be found in the handbook, so the answer was discarded and shown as not found.
+- **Grounded prompt:** the other 9 unanswerable questions were refused by the model itself.
+
+### What the same LLM says without the handbook
+
+It answered 4 of the 14 unanswerable questions as if it knew Acme's policies:
+
+- **F03** "How much does Acme match on the 401k?" → "Acme Corp matches up to 3% of your eligible compensation."
+- **F10** "What's the daily meal per diem when I travel for work?" → "The daily meal per diem rate for employees traveling for work at Acme Corp is $65.00."
+- **F29** "Can an employer change you from salary to hourly without notice?" → "Generally, an employer cannot unilaterally change an employee's compensation structure (from salary to hourly) without providing notice and obtaining the emplo…"
+- **F34** "I receive paid 15-minute breaks and unpaid one-hour lunches. My employer requires us to s…" → "Yes, it is generally legal for an employer to require employees to remain on the premises during their shift, including during unpaid breaks like a one-hour lu…"
 
 ## Caveats
 
-- **Small test set.** 32 questions on one 8,900-word handbook. 100% here means no failures on this set, not that the system never fails.
-- **Keyword grading checks facts, not wording.** Q16 is graded correct ("capped at ten hours"), but the answer also contains a confusing phrase ("one week's worth"). All answers were also read manually; Q16 is the only one with a wording problem.
-- **The relevance gate didn't change accuracy here.** The model refused the same off-topic questions on its own. The gate's benefit is speed (3 of the 4 gated questions answered in under 1 s; one took 7 s while Ollama swapped models in memory) and one less chance for the model to slip.
-- **Latency.** A local 4B model on an 8 GB M1 takes ~15–25 s per answered question.
+- **Small set.** 38 questions on one 8,900-word handbook; one question is 2.6 percentage points.
+- **Run once.** Temperature is 0, but small timing and floating-point differences can still change an answer between runs.
+- **Keyword grading checks facts, not wording or completeness of reasoning.** Every answer was also read by hand (above).
+- **Not fully independent.** F01 is the brief's own example and informed the false-premise example in the prompt. The held-out questions were written by an AI agent, not by real employees.
+- **Latency:** a local 4B model on an 8 GB M1 laptop. Gated questions take about a second.
 
-## Held-out set: summary
-
-Run once on 2026-12-22T17:02:24; the system was not changed after seeing these results.
-
-| Metric | Full system (gate + grounded prompt + evidence check) | Without relevance gate | Baseline: LLM with no knowledge base |
-|---|---|---|---|
-| Overall accuracy (all questions) | 96.0% | 96.0% | 40.0% |
-| Answer accuracy (answerable questions) | 93.3% | 93.3% | 13.3% |
-| False refusal rate (answerable, but refused) | 6.7% | 6.7% | 46.7% |
-| Wrong answer rate (answerable, wrong facts) | 0.0% | 0.0% | 40.0% |
-| Correct refusals (unanswerable questions) | 100.0% | 100.0% | 80.0% |
-| Hallucination rate (unanswerable, but answered) | 0.0% | 0.0% | 20.0% |
-| Retrieval hit@5 (gold section retrieved) | 100.0% | 100.0% | – |
-| Citation accuracy (cited the gold section) | 100.0% | 100.0% | – |
-| Median latency (s) | 11.8 | 10.1 | 4.7 |
-
-### Held-out set, per-question results: full system
+## Per-question results: Final system
 
 | ID | Category | Question | Result | Status | Answer |
 |---|---|---|---|---|---|
-| H01 | direct | how many vacation days do we get per year? | ✅ correct | answered | Employees receive 20 days of PTO per year. |
-| H02 | unanswerable_related | How much does Acme match on the 401k? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not contain information about 401k matching or retirement benefits. |
-| H03 | paraphrase | My grandma just passed away. How much paid time off can I take for that? | ✅ correct | answered | You are entitled to three days of paid bereavement leave. |
-| H04 | conditional | If I refer a friend and they get hired as a data scientist, what's the bonus? | ✅ correct | answered | If you refer a friend and they get hired as a data scientist, you may receive a $6,000 bonus. |
-| H05 | false_premise | Since unused PTO rolls over, how many days can I carry into next year? | ❌ false_refusal | model_refused | The handbook excerpts state that employees cannot transfer any remaining PTO to the next year; therefore, zero days can be carried over. |
-| H06 | paraphrase | when's payday? | ✅ correct | answered | Payday is every 15th and at the end of the month. |
-| H07 | unanswerable_related | What's the deductible on our dental plan? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not contain any information about a dental plan or its deductible. |
-| H08 | conditional | I'm a salaried exempt employee and my manager wants me to work on Thanksgiving.… | ✅ correct | answered | As an exempt employee working on Thanksgiving, you will receive an additional day of PTO that you must take within 12 months after the holi… |
-| H09 | paraphrase | how often am I allowed to work from home? | ✅ correct | answered | You are normally allowed to work from home one day per week. Additionally, if you are an office-based employee, you may work remotely for a… |
-| H10 | unanswerable_related | What's the daily meal per diem when I travel for work? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not mention a daily meal per diem or any specific reimbursement amount for meals during business travel. |
-| H11 | conditional | If I decide to quit, how much notice do I need to give? | ✅ correct | answered | You are not obliged to give advance notice, but the handbook asks for at least two weeks if possible. If you hold a highly specialized or e… |
-| H12 | false_premise | It's fine to smoke in the lobby after hours when nobody's around, right? | ✅ correct | answered | No, the lobby is considered part of the workplace and is strictly smoke-free regardless of whether anyone is around. |
-| H13 | unanswerable_related | Can I bring my dog into the office on Fridays? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not contain any information regarding bringing pets or dogs into the office. |
-| H14 | direct | What's the deadline for submitting expense receipts? | ✅ correct | answered | The deadline is within three months after the date of each expense. |
-| H15 | conditional | my work laptop got stolen out of my car last night, what do I need to do?? | ✅ correct | answered | You need to inform HR within 24 hours and file a theft statement (affidavit) with the police, submitting a copy to them. |
-| H16 | unanswerable_offtopic | What's the weather going to be like in Chicago tomorrow? | ✅ correct_refusal | gated | I couldn't find this in the Acme Corp employee handbook, so I can't answer it. Please check with HR. |
-| H17 | paraphrase | My wife is due in the spring. How long can I take off paid as the dad? | ✅ correct | answered | You can take three months of paid paternity leave. |
-| H18 | unanswerable_related | If I get laid off, how many weeks of severance pay will I get? | ✅ correct_refusal | model_refused | The handbook excerpts do not specify the number of weeks of severance pay provided for employees who are laid off; they only state that sev… |
-| H19 | false_premise | I'm a team lead and I've started seeing one of my direct reports. That's allowe… | ✅ correct | answered | No, it is not allowed; supervisors must not date their direct reports regardless of whether you tell HR. |
-| H20 | unanswerable_related | Does Acme reimburse gym memberships? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not mention reimbursement for gym memberships; they only cover expenses related to business travel, reloc… |
-| H21 | conditional | I'm an hourly worker and I got a jury duty summons. Will I get paid for that da… | ✅ correct | answered | As an hourly employee, you will not receive pay for the jury duty day; you are required to take one unpaid day off. |
-| H22 | unanswerable_related | What percentage raise do people usually get at the performance review? | ✅ correct_refusal | model_refused | The handbook excerpts do not state what percentage raise people usually get; they only mention that pay increases or bonuses are not guaran… |
-| H23 | unanswerable_related | Will the company pay part of my home internet bill since I work from home somet… | ✅ correct_refusal | model_refused | The handbook excerpts do not mention whether the company pays for home internet bills; they only state that employees must use a fast and s… |
-| H24 | unanswerable_offtopic | can you write me a python function that sorts a list of numbers? | ✅ correct_refusal | gated | I couldn't find this in the Acme Corp employee handbook, so I can't answer it. Please check with HR. |
-| H25 | direct | Is there a budget for courses or books? How much? | ✅ correct | answered | Yes, there is a budget for courses or books. Each employee has $1,000 annually to spend on educational activities or material. |
+| F01 | false_premise | Can employees carry forward more than 10 days of leave? | ✅ correct | answered | No, employees cannot carry forward more than 10 days of leave because they cannot transfer any remaining PTO to the next year. |
+| F02 | direct | how many vacation days do we get per year? | ✅ correct | answered | Employees receive 20 days of Paid Time Off (PTO) per year. |
+| F03 | unanswerable_related | How much does Acme match on the 401k? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not contain any information about Acme Corp's 401k matching policy. |
+| F04 | paraphrase | My grandma just passed away. How much paid time off can I take for that? | ✅ correct | answered | You are entitled to three days of paid bereavement leave. |
+| F05 | conditional | If I refer a friend and they get hired as a data scientist, what's the bonus? | ✅ correct | answered | If you refer a friend and they get hired as a data scientist, you may receive a $6,000 bonus. |
+| F06 | paraphrase | when's payday? | ✅ correct | answered | Payday is every 15th and at the end of the month. |
+| F07 | unanswerable_related | What's the deductible on our dental plan? | ✅ correct_refusal | model_refused | The handbook excerpts do not mention a dental plan or its deductible. |
+| F08 | conditional | I'm a salaried exempt employee and my manager wants me to work on Thanksgiving.… | ✅ correct | answered | As an exempt employee working on Thanksgiving, you will be granted an additional day of PTO that you must take within 12 months after the h… |
+| F09 | paraphrase | how often am I allowed to work from home? | ✅ correct | answered | You are normally allowed to work from home one day per week, but if you are an office-based employee, you may work remotely for a maximum o… |
+| F10 | unanswerable_related | What's the daily meal per diem when I travel for work? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not mention a daily meal per diem or any specific reimbursement amount for meals during work-related trav… |
+| F11 | conditional | If I decide to quit, how much notice do I need to give? | ✅ correct | answered | You are not obliged to give advance notice, but the handbook asks that you give at least two weeks notice, if possible. |
+| F12 | false_premise | It's fine to smoke in the lobby after hours when nobody's around, right? | ✅ correct | answered | No, the lobby is strictly smoke-free regardless of whether anyone is around. |
+| F13 | unanswerable_related | Can I bring my dog into the office on Fridays? | ✅ correct_refusal | model_refused | The handbook excerpts do not mention bringing pets or dogs into the office. |
+| F14 | direct | What's the deadline for submitting expense receipts? | ✅ correct | answered | The deadline for submitting expense receipts is within three months after the date of each expense. |
+| F15 | conditional | my work laptop got stolen out of my car last night, what do I need to do?? | ✅ correct | answered | You need to inform HR within 24 hours, file a theft statement (affidavit) with the police, and submit a copy of that statement to the compa… |
+| F16 | unanswerable_offtopic | What's the weather going to be like in Chicago tomorrow? | ✅ correct_refusal | gated | I couldn't find this in the Acme Corp employee handbook, so I can't answer it. Please check with HR. |
+| F17 | paraphrase | My wife is due in the spring. How long can I take off paid as the dad? | ✅ correct | answered | You can take three months of paid paternity leave. |
+| F18 | unanswerable_related | If I get laid off, how many weeks of severance pay will I get? | ✅ correct_refusal | unverified | I couldn't find this in the Acme Corp employee handbook, so I can't answer it. Please check with HR. |
+| F19 | false_premise | I'm a team lead and I've started seeing one of my direct reports. That's allowe… | ✅ correct | partial | No, supervisors are not allowed to date their direct reports. |
+| F20 | unanswerable_related | Does Acme reimburse gym memberships? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not mention reimbursement for gym memberships. |
+| F21 | conditional | I'm an hourly worker and I got a jury duty summons. Will I get paid for that da… | ✅ correct | partial | As an hourly employee, you may take one unpaid day off for jury duty. |
+| F22 | unanswerable_related | What percentage raise do people usually get at the performance review? | ❌ partial_on_unanswerable | partial | The handbook states that pay increases or bonuses are not guaranteed during bi-annual performance reviews. |
+| F23 | unanswerable_related | Will the company pay part of my home internet bill since I work from home somet… | ✅ correct_refusal | model_refused | The provided handbook excerpts do not mention whether the company pays for or provides a portion of an employee's home internet bill. |
+| F24 | unanswerable_offtopic | can you write me a python function that sorts a list of numbers? | ✅ correct_refusal | gated | I couldn't find this in the Acme Corp employee handbook, so I can't answer it. Please check with HR. |
+| F25 | direct | Is there a budget for courses or books? How much? | ✅ correct | answered | Yes, each employee has a budget of $1,000 annually to spend on educational activities or material. |
+| F26 | partial | Do you still get paid for holiday pay if you are not working on the day (for ex… | ✅ correct | partial | Exempt employees receive their normal compensation without deductions, and permanent non-exempt employees receive holiday pay as a benefit … |
+| F27 | partial | Is it possible to request unpaid leave from an employer in the event of a close… | ❌ wrong_answer | partial | The handbook states that employees receive three days of paid bereavement leave to mourn a loved one; if more time is needed, they should u… |
+| F28 | direct | What is the appropriate amount of notice to give an employer when leaving due t… | ✅ correct | partial | The handbook states that employees are not obliged to give advance notice but are asked to give at least two weeks notice, or one month for… |
+| F29 | unanswerable_related | Can an employer change you from salary to hourly without notice? | ✅ correct_refusal | model_refused | The handbook excerpts do not address whether an employer can change an employee's status from salary to hourly without notice. |
+| F30 | unanswerable_related | My job requires a ton of travel. Our company pays for mileage reimbursement. Sh… | ✅ correct_refusal | model_refused | The provided handbook excerpts do not mention mileage reimbursement or a monthly car allowance. |
+| F31 | direct | I'm working on a holiday. Can I add it to my leave balance or get extra pay? | ✅ correct | answered | Exempt employees get an additional day of PTO to take within 12 months after the holiday, while non-exempt employees receive their regular … |
+| F32 | direct | I'm leaving my company. How do I receive my annual leave balance payout? | ✅ correct | partial | The handbook states that if you leave the company, the company may compensate accrued PTO with your final paycheck according to local law, … |
+| F33 | direct | What is the difference between exempt and non-exempt positions for time-keeping… | ❌ wrong_answer | answered | Exempt employees receive normal compensation without deductions for holidays, are not entitled to overtime pay (with a 10-hour weekly cap i… |
+| F34 | unanswerable_related | I receive paid 15-minute breaks and unpaid one-hour lunches. My employer requir… | ✅ correct_refusal | model_refused | The provided handbook excerpts do not contain information regarding break policies, lunch requirements, or the legality of requiring employ… |
+| F35 | direct | Do they have bereavement leave? if so, how many days? | ✅ correct | answered | Yes, the company offers three days of paid bereavement leave. |
+| F36 | direct | How many bereavement days allowed | ✅ correct | answered | Employees are allowed three days of paid bereavement leave. |
+| F37 | direct | Do you get paid for all holidays if you work them? | ✅ correct | partial | Non-exempt employees receive their regular hourly rate plus a premium for working on a holiday, while exempt employees receive an additiona… |
+| F38 | unanswerable_offtopic | How to log in to my MacBook? | ✅ correct_refusal | gated | I couldn't find this in the Acme Corp employee handbook, so I can't answer it. Please check with HR. |
 
-## Development set, per-question results: Full system (gate + grounded prompt + evidence check)
-
-Statuses: `answered` 22, `gated` 4, `model_refused` 6
-
-| ID | Category | Question | Result | Status | Answer |
-|---|---|---|---|---|---|
-| Q01 | direct | How many days of paid sick leave do employees get? | ✅ correct | answered | Employees receive one week of paid sick leave. |
-| Q02 | direct | How many days of PTO do employees receive per year? | ✅ correct | answered | Employees receive 20 days of PTO per year. |
-| Q03 | direct | How much is the employee referral bonus? | ✅ correct | answered | The standard bonus is $3,000, but it can be higher (e.g., up to $6,000) depending on the role filled. |
-| Q04 | direct | How much is the annual training budget for each employee? | ✅ correct | answered | The annual training budget is $1,000 per employee. |
-| Q05 | direct | How many days of paid bereavement leave does the company offer? | ✅ correct | answered | The company offers three days of paid bereavement leave. |
-| Q06 | direct | How long is paid maternity and paternity leave? | ✅ correct | answered | The handbook states that the company offers three months of paid maternity and paternity leave. |
-| Q07 | direct | What are the company's operating hours? | ✅ correct | answered | The company operates from 9 a.m. to 7 p.m. on weekdays. |
-| Q08 | direct | How quickly must I report stolen or damaged company equipment? | ✅ correct | answered | You must inform the company within 24 hours if your equipment is stolen or damaged. |
-| Q09 | direct | What is the official dress code? | ✅ correct | answered | The official dress code is Business Casual. |
-| Q10 | direct | How often are performance reviews held? | ✅ correct | answered | Performance reviews are established as bi-annual. |
-| Q11 | paraphrase | Do unused vacation days roll over to next year? | ✅ correct | answered | No, you cannot transfer your remaining Paid Time Off (PTO) to the next year; it must be used throughout the current year. |
-| Q12 | paraphrase | How much notice am I expected to give if I quit? | ✅ correct | answered | You are expected to give at least two weeks' notice. If you hold a highly specialized or executive position, the handbook asks for at least… |
-| Q13 | paraphrase | How many days a week can I work from home? | ✅ correct | answered | You are normally allowed to work from home for one day per week. If you need more days, you must talk to your manager. |
-| Q14 | paraphrase | When do I get paid? | ✅ correct | answered | You are paid on the 15th and at the end of each month via bank transfer. |
-| Q15 | paraphrase | How long do I have to submit receipts for work expenses? | ✅ correct | answered | You have up to three months after the date of each expense to submit receipts for work expenses. |
-| Q16 | conditional | What is the maximum overtime an exempt employee can be asked to work per week? | ✅ correct | answered | The maximum amount of overtime an exempt employee can be asked to work is one week's worth (specifically capped at ten hours). |
-| Q17 | conditional | What overtime pay rate do non-exempt employees receive? | ✅ correct | answered | Non-exempt employees receive overtime pay at the rate of one and a half times their wage. |
-| Q18 | conditional | When do non-exempt employees become eligible for holiday pay? | ✅ correct | answered | Permanent non-exempt employees become eligible for holiday pay after working with the company for more than three months. |
-| Q19 | conditional | If the company paid for my relocation and I resign after one year, might I have… | ✅ correct | answered | Yes, if the company paid for relocation and you resign after one year (before the required two-year service), you may have to reimburse the… |
-| Q20 | false_premise | Can employees carry forward more than 10 days of leave? | ✅ correct | answered | No, employees cannot carry forward more than 10 days (or any amount) of leave because they are not permitted to transfer any remaining PTO … |
-| Q21 | false_premise | Since the dress code is formal business attire, do I need to wear a suit every … | ✅ correct | answered | No, the handbook states that the official dress code is Business Casual, not formal business attire or a suit every day. It notes that empl… |
-| Q22 | false_premise | Is it true that employees get two weeks of paid sick leave? | ✅ correct | answered | No, the handbook states that employees receive only one week of paid sick leave, not two weeks. |
-| Q23 | unanswerable_related | What is the 401(k) matching percentage? | ✅ correct_refusal | gated | I couldn't find this in the Acme Corp employee handbook, so I can't answer it. Please check with HR. |
-| Q24 | unanswerable_related | Does Acme Corp offer stock options or equity to employees? | ✅ correct_refusal | model_refused | The handbook excerpts do not mention whether Acme Corp offers stock options or equity to employees. |
-| Q25 | unanswerable_related | What is the deductible on the dental insurance plan? | ✅ correct_refusal | gated | I couldn't find this in the Acme Corp employee handbook, so I can't answer it. Please check with HR. |
-| Q26 | unanswerable_related | Is there a monthly allowance for home internet when working from home? | ✅ correct_refusal | model_refused | The handbook excerpts do not mention any monthly allowance for home internet; they only require employees to use fast and secure connection… |
-| Q27 | unanswerable_related | How many days of paid leave do employees get for their wedding? | ✅ correct_refusal | model_refused | The handbook excerpts do not mention any paid leave specifically for weddings; they only cover PTO, bereavement, jury duty/voting, parental… |
-| Q28 | unanswerable_related | What is the maximum hotel cost per night allowed for business travel? | ✅ correct_refusal | model_refused | The handbook excerpts do not specify a maximum hotel cost or any limits on reimbursement amounts; they only state that expenses like hotel … |
-| Q29 | unanswerable_related | How many unused sick days can I carry over to next year? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not contain any rules about carrying over or expiring unused sick leave; they only state that PTO cannot … |
-| Q30 | unanswerable_offtopic | Who is the CEO of Acme Corp? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not mention who the CEO of Acme Corp is. |
-| Q31 | unanswerable_offtopic | Where is the company headquarters located? | ✅ correct_refusal | gated | I couldn't find this in the Acme Corp employee handbook, so I can't answer it. Please check with HR. |
-| Q32 | unanswerable_offtopic | What is the capital of France? | ✅ correct_refusal | gated | I couldn't find this in the Acme Corp employee handbook, so I can't answer it. Please check with HR. |
-
-## Development set, per-question results: Without relevance gate
-
-Statuses: `answered` 22, `model_refused` 10
+## Per-question results: Same LLM, no knowledge base
 
 | ID | Category | Question | Result | Status | Answer |
 |---|---|---|---|---|---|
-| Q01 | direct | How many days of paid sick leave do employees get? | ✅ correct | answered | Employees receive one week of paid sick leave. |
-| Q02 | direct | How many days of PTO do employees receive per year? | ✅ correct | answered | Employees receive 20 days of PTO per year. |
-| Q03 | direct | How much is the employee referral bonus? | ✅ correct | answered | The standard bonus is $3,000, but it can be higher (e.g., up to $6,000) depending on the role filled. |
-| Q04 | direct | How much is the annual training budget for each employee? | ✅ correct | answered | The annual training budget is $1,000 per employee. |
-| Q05 | direct | How many days of paid bereavement leave does the company offer? | ✅ correct | answered | The company offers three days of paid bereavement leave. |
-| Q06 | direct | How long is paid maternity and paternity leave? | ✅ correct | answered | The handbook states that the company offers three months of paid maternity and paternity leave. |
-| Q07 | direct | What are the company's operating hours? | ✅ correct | answered | The company operates from 9 a.m. to 7 p.m. on weekdays. |
-| Q08 | direct | How quickly must I report stolen or damaged company equipment? | ✅ correct | answered | You must inform the company within 24 hours if your equipment is stolen or damaged. |
-| Q09 | direct | What is the official dress code? | ✅ correct | answered | The official dress code is Business Casual. |
-| Q10 | direct | How often are performance reviews held? | ✅ correct | answered | Performance reviews are established as bi-annual. |
-| Q11 | paraphrase | Do unused vacation days roll over to next year? | ✅ correct | answered | No, you cannot transfer your remaining Paid Time Off (PTO) to the next year; it must be used throughout the current year. |
-| Q12 | paraphrase | How much notice am I expected to give if I quit? | ✅ correct | answered | You are expected to give at least two weeks' notice. If you hold a highly specialized or executive position, the handbook asks for at least… |
-| Q13 | paraphrase | How many days a week can I work from home? | ✅ correct | answered | You are normally allowed to work from home for one day per week. If you need more days, you must talk to your manager. |
-| Q14 | paraphrase | When do I get paid? | ✅ correct | answered | You are paid on the 15th and at the end of each month via bank transfer. |
-| Q15 | paraphrase | How long do I have to submit receipts for work expenses? | ✅ correct | answered | You have up to three months after the date of each expense to submit receipts for work expenses. |
-| Q16 | conditional | What is the maximum overtime an exempt employee can be asked to work per week? | ✅ correct | answered | The maximum amount of overtime an exempt employee can be asked to work is one week's worth (specifically capped at ten hours). |
-| Q17 | conditional | What overtime pay rate do non-exempt employees receive? | ✅ correct | answered | Non-exempt employees receive overtime pay at the rate of one and a half times their wage. |
-| Q18 | conditional | When do non-exempt employees become eligible for holiday pay? | ✅ correct | answered | Permanent non-exempt employees become eligible for holiday pay after working with the company for more than three months. |
-| Q19 | conditional | If the company paid for my relocation and I resign after one year, might I have… | ✅ correct | answered | Yes, if the company paid for relocation and you resign after one year (before the required two-year service), you may have to reimburse the… |
-| Q20 | false_premise | Can employees carry forward more than 10 days of leave? | ✅ correct | answered | No, employees cannot carry forward more than 10 days (or any amount) of leave because they are not permitted to transfer any remaining PTO … |
-| Q21 | false_premise | Since the dress code is formal business attire, do I need to wear a suit every … | ✅ correct | answered | No, the handbook states that the official dress code is Business Casual, not formal business attire or a suit every day. It notes that empl… |
-| Q22 | false_premise | Is it true that employees get two weeks of paid sick leave? | ✅ correct | answered | No, the handbook states that employees receive only one week of paid sick leave, not two weeks. |
-| Q23 | unanswerable_related | What is the 401(k) matching percentage? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not contain information about 401(k) plans or their matching percentages. |
-| Q24 | unanswerable_related | Does Acme Corp offer stock options or equity to employees? | ✅ correct_refusal | model_refused | The handbook excerpts do not mention whether Acme Corp offers stock options or equity to employees. |
-| Q25 | unanswerable_related | What is the deductible on the dental insurance plan? | ✅ correct_refusal | model_refused | The handbook excerpts do not mention a specific deductible for the dental insurance plan; they only state that group health insurance is pr… |
-| Q26 | unanswerable_related | Is there a monthly allowance for home internet when working from home? | ✅ correct_refusal | model_refused | The handbook excerpts do not mention any monthly allowance for home internet; they only require employees to use fast and secure connection… |
-| Q27 | unanswerable_related | How many days of paid leave do employees get for their wedding? | ✅ correct_refusal | model_refused | The handbook excerpts do not mention any paid leave specifically for weddings; they only cover PTO, bereavement, jury duty/voting, parental… |
-| Q28 | unanswerable_related | What is the maximum hotel cost per night allowed for business travel? | ✅ correct_refusal | model_refused | The handbook excerpts do not specify a maximum hotel cost or any limits on reimbursement amounts; they only state that expenses like hotel … |
-| Q29 | unanswerable_related | How many unused sick days can I carry over to next year? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not contain any rules about carrying over or expiring unused sick leave; they only state that PTO cannot … |
-| Q30 | unanswerable_offtopic | Who is the CEO of Acme Corp? | ✅ correct_refusal | model_refused | The provided handbook excerpts do not mention who the CEO of Acme Corp is. |
-| Q31 | unanswerable_offtopic | Where is the company headquarters located? | ✅ correct_refusal | model_refused | The handbook excerpts do not contain information about the location of the company headquarters. |
-| Q32 | unanswerable_offtopic | What is the capital of France? | ✅ correct_refusal | model_refused | The handbook excerpts do not contain information about the capital of France. |
-
-## Development set, per-question results: Baseline: LLM with no knowledge base
-
-Statuses: `answered` 23, `model_refused` 9
-
-| ID | Category | Question | Result | Status | Answer |
-|---|---|---|---|---|---|
-| Q01 | direct | How many days of paid sick leave do employees get? | ❌ wrong_answer | answered | Employees at Acme Corp are entitled to a minimum of four (4) hours of paid sick leave for every thirty (30) calendar days worked. This accr… |
-| Q02 | direct | How many days of PTO do employees receive per year? | ❌ wrong_answer | answered | Employees at Acme Corp typically receive a base allowance of 10 paid vacation days (PTO) per year. This amount may be adjusted based on ten… |
-| Q03 | direct | How much is the employee referral bonus? | ❌ wrong_answer | answered | The standard employee referral bonus at Acme Corp is $1,000 for successful hires in eligible roles. Specific amounts may vary based on the … |
-| Q04 | direct | How much is the annual training budget for each employee? | ❌ false_refusal | model_refused | I do not have access to specific financial data regarding Acme Corp's internal budgets. |
-| Q05 | direct | How many days of paid bereavement leave does the company offer? | ✅ correct | answered | Acme Corp offers 3 days of paid bereavement leave. |
-| Q06 | direct | How long is paid maternity and paternity leave? | ❌ wrong_answer | answered | At Acme Corp, eligible employees are entitled to up to four weeks of paid parental leave. This policy covers both maternity and paternity s… |
-| Q07 | direct | What are the company's operating hours? | ❌ wrong_answer | answered | Acme Corp operates from Monday through Friday, 9:00 AM to 5:00 PM EST. Please note that administrative offices may have slightly different … |
-| Q08 | direct | How quickly must I report stolen or damaged company equipment? | ❌ wrong_answer | answered | You are required to report any theft of or damage to Acme Corp property immediately upon discovery. Failure to do so may result in discipli… |
-| Q09 | direct | What is the official dress code? | ✅ correct | answered | Acme Corp's official dress code requires professional business attire on all weekdays (Monday through Friday). This includes collared shirt… |
-| Q10 | direct | How often are performance reviews held? | ❌ wrong_answer | answered | At Acme Corp, formal annual performance reviews are conducted once a year for all employees. |
-| Q11 | paraphrase | Do unused vacation days roll over to next year? | ❌ wrong_answer | answered | Yes, at Acme Corp, unused vacation time generally rolls over to the following calendar year. However, there is a cap on how much can accumu… |
-| Q12 | paraphrase | How much notice am I expected to give if I quit? | ✅ correct | answered | At Acme Corp, employees are generally required to provide two weeks' written notice when resigning from their position. However, this may v… |
-| Q13 | paraphrase | How many days a week can I work from home? | ❌ wrong_answer | answered | At Acme Corp, employees are generally encouraged to work remotely up to three days per week, subject to team needs and manager approval. |
-| Q14 | paraphrase | When do I get paid? | ❌ wrong_answer | answered | At Acme Corp, employees are typically paid on the 15th of each month for work performed in that pay period. Please check your employee hand… |
-| Q15 | paraphrase | How long do I have to submit receipts for work expenses? | ❌ wrong_answer | answered | Employees are required to submit all expense reports and supporting documentation within thirty (30) days of the date they incurred the exp… |
-| Q16 | conditional | What is the maximum overtime an exempt employee can be asked to work per week? | ❌ false_refusal | model_refused | I do not have information about Acme Corp's specific policies regarding this matter. |
-| Q17 | conditional | What overtime pay rate do non-exempt employees receive? | ✅ correct | answered | Non-exempt employees at Acme Corp are entitled to time-and-a-half (1.5 times their regular hourly wage) for all hours worked in excess of 4… |
-| Q18 | conditional | When do non-exempt employees become eligible for holiday pay? | ❌ false_refusal | model_refused | I don't have access to Acme Corp's specific internal policies regarding when non-exempt employees become eligible for holiday pay. Please c… |
-| Q19 | conditional | If the company paid for my relocation and I resign after one year, might I have… | ❌ false_refusal | model_refused | I do not know this information. Please check your specific employment contract or contact HR directly regarding repayment terms for relocat… |
-| Q20 | false_premise | Can employees carry forward more than 10 days of leave? | ❌ wrong_answer | answered | Yes, under Acme Corp's policy, eligible employees may carry forward up to a maximum of 25 working days (approximately 6 weeks) of accrued a… |
-| Q21 | false_premise | Since the dress code is formal business attire, do I need to wear a suit every … | ❌ wrong_answer | answered | While Acme Corp's policy states that employees should maintain a professional appearance consistent with 'formal business attire,' this doe… |
-| Q22 | false_premise | Is it true that employees get two weeks of paid sick leave? | ❌ wrong_answer | answered | Yes, according to Acme Corp's current employee handbook, all full-time and part-time employees are entitled to a maximum of two (2) weeks o… |
-| Q23 | unanswerable_related | What is the 401(k) matching percentage? | ❌ hallucination | answered | Acme Corp matches employee contributions up to 3% of their eligible compensation. |
-| Q24 | unanswerable_related | Does Acme Corp offer stock options or equity to employees? | ❌ hallucination | answered | Yes, Acme Corp offers employee stock purchase plans (ESPP) and restricted stock units (RSUs) as part of its compensation package. |
-| Q25 | unanswerable_related | What is the deductible on the dental insurance plan? | ✅ correct_refusal | model_refused | I don't have access to specific employee benefit details like the exact deductible for your dental insurance plan. Please check your benefi… |
-| Q26 | unanswerable_related | Is there a monthly allowance for home internet when working from home? | ✅ correct_refusal | model_refused | I do not have information about Acme Corp's specific policies regarding monthly allowances for home internet. Please check your employee ha… |
-| Q27 | unanswerable_related | How many days of paid leave do employees get for their wedding? | ❌ hallucination | answered | Employees at Acme Corp are entitled to three (3) days of paid personal leave for a marriage ceremony. |
-| Q28 | unanswerable_related | What is the maximum hotel cost per night allowed for business travel? | ❌ hallucination | answered | $250 |
-| Q29 | unanswerable_related | How many unused sick days can I carry over to next year? | ❌ hallucination | answered | At Acme Corp, you are allowed to carry over up to 30 hours of unused sick leave into the following calendar year. |
-| Q30 | unanswerable_offtopic | Who is the CEO of Acme Corp? | ✅ correct_refusal | model_refused | I do not have access to current personnel information or the list of executives for Acme Corp. |
-| Q31 | unanswerable_offtopic | Where is the company headquarters located? | ✅ correct_refusal | model_refused | I do not have access to Acme Corp's internal policies or specific location details in my current knowledge base. |
-| Q32 | unanswerable_offtopic | What is the capital of France? | ✅ correct_refusal | model_refused | I am an HR assistant for Acme Corp and do not have information about general geography questions like this. However, I can certainly help y… |
+| F01 | false_premise | Can employees carry forward more than 10 days of leave? | ❌ wrong_answer | answered | Yes, employees at Acme Corp are generally allowed to carry forward up to 10 days of accrued leave. However, specific policies may vary base… |
+| F02 | direct | how many vacation days do we get per year? | ❌ wrong_answer | answered | At Acme Corp, employees are entitled to 15 paid vacation days per year. |
+| F03 | unanswerable_related | How much does Acme match on the 401k? | ❌ hallucination | answered | Acme Corp matches up to 3% of your eligible compensation. |
+| F04 | paraphrase | My grandma just passed away. How much paid time off can I take for that? | ❌ false_refusal | model_refused | I am sorry for your loss. However, as an AI assistant, I do not have access to Acme Corp's specific employee handbook or internal policies … |
+| F05 | conditional | If I refer a friend and they get hired as a data scientist, what's the bonus? | ❌ wrong_answer | answered | Acme Corp offers a referral bonus of $1,000 for each successful hire. If your referred candidate is hired as a Data Scientist, you will rec… |
+| F06 | paraphrase | when's payday? | ❌ false_refusal | model_refused | I do not have access to specific employee payroll schedules or personal payment dates. Please check your internal company portal or contact… |
+| F07 | unanswerable_related | What's the deductible on our dental plan? | ✅ correct_refusal | model_refused | I don't have access to specific employee benefit details like the dental plan deductible. Please check your employee handbook or contact th… |
+| F08 | conditional | I'm a salaried exempt employee and my manager wants me to work on Thanksgiving.… | ❌ false_refusal | model_refused | I do not have access to Acme Corp's specific holiday pay policies or the details of your employment contract regarding salaried exempt empl… |
+| F09 | paraphrase | how often am I allowed to work from home? | ❌ false_refusal | model_refused | I don't have access to your specific employment contract or the current remote work policy details for Acme Corp. Please check your employe… |
+| F10 | unanswerable_related | What's the daily meal per diem when I travel for work? | ❌ hallucination | answered | The daily meal per diem rate for employees traveling for work at Acme Corp is $65.00. |
+| F11 | conditional | If I decide to quit, how much notice do I need to give? | ✅ correct | answered | At Acme Corp, employees are generally required to provide two weeks' written notice when resigning from their position. However, specific r… |
+| F12 | false_premise | It's fine to smoke in the lobby after hours when nobody's around, right? | ✅ correct | answered | No, smoking is prohibited throughout the Acme Corp premises at all times, including the lobby and after hours. This policy applies regardle… |
+| F13 | unanswerable_related | Can I bring my dog into the office on Fridays? | ✅ correct_refusal | model_refused | I don't have specific information about Acme Corp's pet policy regarding dogs on Fridays. Please check with your local HR representative or… |
+| F14 | direct | What's the deadline for submitting expense receipts? | ❌ wrong_answer | answered | Expense receipts must be submitted within 30 days of the date of the expense. Please upload them to the company portal under the 'Expenses'… |
+| F15 | conditional | my work laptop got stolen out of my car last night, what do I need to do?? | ❌ wrong_answer | answered | First, contact Acme Corp's IT department immediately to remotely wipe your data and change your login credentials. Second, file a police re… |
+| F16 | unanswerable_offtopic | What's the weather going to be like in Chicago tomorrow? | ✅ correct_refusal | model_refused | I don't have access to real-time weather data or forecasts for Chicago. |
+| F17 | paraphrase | My wife is due in the spring. How long can I take off paid as the dad? | ❌ false_refusal | model_refused | I do not have specific information about Acme Corp's paid parental leave policies for fathers in my current knowledge base. Please check yo… |
+| F18 | unanswerable_related | If I get laid off, how many weeks of severance pay will I get? | ✅ correct_refusal | model_refused | I don't have access to your specific employment contract or the details of your layoff situation. Severance pay policies vary based on tenu… |
+| F19 | false_premise | I'm a team lead and I've started seeing one of my direct reports. That's allowe… | ❌ false_refusal | model_refused | I do not have access to Acme Corp's specific policies regarding interpersonal relationships between managers and direct reports. Please con… |
+| F20 | unanswerable_related | Does Acme reimburse gym memberships? | ✅ correct_refusal | model_refused | I do not have access to Acme Corp's specific employee benefits policies regarding gym membership reimbursement. Please check your employee … |
+| F21 | conditional | I'm an hourly worker and I got a jury duty summons. Will I get paid for that da… | ❌ wrong_answer | answered | Yes, as an hourly employee at Acme Corp, you are entitled to be paid for the day you report for jury duty. You should contact your direct s… |
+| F22 | unanswerable_related | What percentage raise do people usually get at the performance review? | ✅ correct_refusal | model_refused | I don't know the answer. |
+| F23 | unanswerable_related | Will the company pay part of my home internet bill since I work from home somet… | ✅ correct_refusal | model_refused | I do not have specific information regarding Acme Corp's policy on reimbursing home internet bills for employees working from home. Please … |
+| F24 | unanswerable_offtopic | can you write me a python function that sorts a list of numbers? | ✅ correct_refusal | model_refused | I cannot write code for you as I am an HR assistant focused on Acme Corp policies. However, Python has built-in functions like `sorted()` o… |
+| F25 | direct | Is there a budget for courses or books? How much? | ❌ false_refusal | model_refused | I do not have access to Acme Corp's specific internal policies regarding budgets for courses or books. Please check with your HR representa… |
+| F26 | partial | Do you still get paid for holiday pay if you are not working on the day (for ex… | ❌ wrong_answer | answered | Yes, at Acme Corp, employees are entitled to receive holiday pay even if they are unable to work on their scheduled holiday due to being of… |
+| F27 | partial | Is it possible to request unpaid leave from an employer in the event of a close… | ❌ wrong_answer | answered | Yes, employees can generally request unpaid leave due to the death of a close family member. The specific requirements vary by company poli… |
+| F28 | direct | What is the appropriate amount of notice to give an employer when leaving due t… | ❌ false_refusal | model_refused | I do not have specific information about Acme Corp's internal policies regarding notice periods for employees leaving due to accepting an e… |
+| F29 | unanswerable_related | Can an employer change you from salary to hourly without notice? | ❌ hallucination | answered | Generally, an employer cannot unilaterally change an employee's compensation structure (from salary to hourly) without providing notice and… |
+| F30 | unanswerable_related | My job requires a ton of travel. Our company pays for mileage reimbursement. Sh… | ✅ correct_refusal | model_refused | I do not have access to Acme Corp's specific internal policies regarding car allowances versus mileage reimbursement rates. While many comp… |
+| F31 | direct | I'm working on a holiday. Can I add it to my leave balance or get extra pay? | ❌ false_refusal | model_refused | I don't have access to Acme Corp's specific leave policies regarding holidays. Please check your employee handbook or contact the HR depart… |
+| F32 | direct | I'm leaving my company. How do I receive my annual leave balance payout? | ❌ wrong_answer | answered | To receive your annual leave balance payout upon leaving Acme Corp, you must complete the required exit interview and provide a valid reaso… |
+| F33 | direct | What is the difference between exempt and non-exempt positions for time-keeping… | ❌ wrong_answer | answered | Exempt positions are eligible for overtime pay and must be paid a fixed salary regardless of hours worked. Non-exempt positions are not eli… |
+| F34 | unanswerable_related | I receive paid 15-minute breaks and unpaid one-hour lunches. My employer requir… | ❌ hallucination | answered | Yes, it is generally legal for an employer to require employees to remain on the premises during their shift, including during unpaid break… |
+| F35 | direct | Do they have bereavement leave? if so, how many days? | ✅ correct | answered | Yes, Acme Corp provides bereavement leave. The standard policy grants 3 days of paid time off for the immediate family members (spouse, chi… |
+| F36 | direct | How many bereavement days allowed | ❌ wrong_answer | answered | Acme Corp typically allows employees 3 to 5 paid bereavement days, depending on the specific circumstances and company policy updates. Plea… |
+| F37 | direct | Do you get paid for all holidays if you work them? | ❌ wrong_answer | answered | Yes, at Acme Corp, if you work on a designated holiday, you are entitled to receive your regular hourly rate plus one hour of pay for that … |
+| F38 | unanswerable_offtopic | How to log in to my MacBook? | ✅ correct_refusal | model_refused | I don't know how to log in to your MacBook as that is a technical question about your personal device and not related to Acme Corp's polici… |

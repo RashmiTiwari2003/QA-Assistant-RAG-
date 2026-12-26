@@ -19,6 +19,7 @@ class AskResponse(BaseModel):
     success: bool
     question: str
     answer: str
+    not_covered: Optional[str] = None
     answerable: bool
     status: str
     sources: List[SourceSchema]

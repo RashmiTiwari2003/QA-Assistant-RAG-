@@ -1,0 +1,46 @@
+{
+  "question_set": "realworld",
+  "generated_at": "2026-12-27T00:55:38",
+  "llm_model": "qwen3.5:4b",
+  "top_k": 5,
+  "similarity_threshold": 0.55,
+  "runs": {
+    "full": {
+      "questions": 100,
+      "overall_accuracy": 71.0,
+      "answer_accuracy": 71.4,
+      "false_refusal_rate": 9.5,
+      "wrong_answer_rate": 19.0,
+      "refusal_recall": 70.7,
+      "hallucination_rate": 0.0,
+      "partial_on_unanswerable_rate": 29.3,
+      "retrieval_hit_at_k": 92.9,
+      "citation_accuracy": 94.7,
+      "median_latency_s": 18.3,
+      "status_counts": {
+        "answered": 15,
+        "gated": 4,
+        "model_refused": 40,
+        "partial": 40,
+        "unverified": 1
+      }
+    },
+    "no_rerank": {
+      "questions": 100,
+      "overall_accuracy": 81.0,
+      "answer_accuracy": 71.4,
+      "false_refusal_rate": 21.4,
+      "wrong_answer_rate": 7.1,
+      "refusal_recall": 87.9,
+      "hallucination_rate": 12.1,
+      "retrieval_hit_at_k": 92.9,
+      "citation_accuracy": 97.0,
+      "median_latency_s": 14.6,
+      "status_counts": {
+        "answered": 40,
+        "gated": 4,
+        "model_refused": 56
+      }
+    }
+  }
+}
