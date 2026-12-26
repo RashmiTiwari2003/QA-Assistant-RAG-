@@ -55,7 +55,7 @@ Every answer of the final run was read by hand.
 - **F33 (exempt vs non-exempt for time-keeping): accurate but off the point asked.** It compared overtime, holiday pay and jury duty correctly, but missed the time-keeping point: non-exempt employees must record their overtime hours, and hourly staff use the timesheet software.
 - **F22 (usual raise percentage; not in the handbook): honest partial.** It said pay increases are not guaranteed at reviews and listed the percentage as not covered. Counted as not correct because the grader only accepts a refusal for unanswerable questions; nothing was invented.
 
-Neither miss invents anything: the right section was retrieved and cited, but a 4B model summarised it in general and dropped the sentence behind the specific angle of the question. They were left unfixed on purpose: tuning the prompt on test questions would make this score no longer an honest measure.
+Neither miss invents anything: the right section was retrieved and cited, but a 4B model summarised it in general and dropped the sentence behind the specific angle of the question. They were left unfixed on purpose: tuning the prompt on test questions would make this score no longer an honest measure. A larger model (`qwen3:8b`) answered F27 correctly in a separate test, quoting the unpaid-days sentence, so the cause is model size; it was not adopted because it took 18 minutes per answer on an 8 GB laptop (see the experiments record).
 
 ### Partly answered, graded correct
 

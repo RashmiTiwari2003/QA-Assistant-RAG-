@@ -90,7 +90,73 @@ Each entry is marked **Adopted** or **Rejected**. Question sets are in [question
 
 Only Q24, W027 and W084 changed. The final evaluation was rerun after this fix; it didn't change any of its results.
 
-## 7. Choosing the final evaluation set
+## 7. Casual wording: more sections, and everyday words per section: Rejected for now
+
+**Problem:** casual wording misses the right section. "Can I have a beer at a company party?" ranks Alcohol 9th; "Someone broke into my car in the office car park" ranks Parking 14th. Keyword search can't match "beer" to "alcohol", and only 5 sections are sent to the model. These questions fail safe ("not in the handbook"), but real employees write like this.
+
+**Try 1: send 10 sections instead of 5.** Rejected.
+- **Retrieval gain:** across all 99 answerable development questions, only 1 more question had the right section in the top 10 than in the top 5.
+- **Beer:** fixed.
+- **Car park:** still missed (the right section is 14th).
+- **Cost:** 5 of 18 unanswerable questions went from a clean refusal to "partly answered" by stretching nearby text (W039, W061, W087, F18, F30). More context gave the model more to stretch, which is the same failure as the reranker.
+
+**Try 2: everyday words per section, in the keyword index only.** Rejected for now.
+- **What it is:** a hand-written list (not kept in the repo) of everyday words for 65 sections: Alcohol gets "beer, wine, drinks"; Parking gets "car park, car broken into, stolen".
+  - Each word was checked against the handbook, and words for topics the handbook doesn't cover were removed.
+  - No LLM is involved. Embeddings, the gate and the text the model reads are unchanged.
+
+| Right section in the top 5 | Before | With aliases |
+|---|---|---|
+| "beer at a company party" | 9th | **1st** |
+| "car broken into in the office car park" | 14th | **2nd** |
+| Development (22) | 22 | 22 |
+| Held-out (33) | 31 | 32 (H30, H38 fixed; H17 lost) |
+| Real-world (42) | 39 | 40 (W090 fixed) |
+| **Final evaluation (24)** | **24** | **23** (F17 lost) |
+
+- **Net:** 5 questions fixed, 1 broken.
+- **The one it broke:** F17 ("My wife is due in the spring. How long can I take off paid as the dad?"). Paternity fell to 6th, because adding words to other sections shifted the keyword weights, and "dad" wasn't in the paternity aliases.
+- **Why not just add "dad":** adding it would mean fixing a final-set question after seeing it fail.
+- **Decision:** reverted, so the final system and its evaluation stay clean.
+- **Next step:** this is the most promising fix for casual questions. It should be completed (a fuller everyday-word list, reviewed by someone other than the developer) and measured on a **fresh set of casual questions**, since casual wording is what real users write.
+
+**Try 3: a larger embedding model (`mxbai-embed-large` instead of `nomic-embed-text`).** Rejected (retrieval-only test, no LLM).
+
+| | nomic (current) | mxbai-embed-large |
+|---|---|---|
+| "beer at a company party": merged rank / embeddings alone | 9th / **1st** | 6th / **1st** |
+| "car park break-in": merged rank / embeddings alone | 14th / 6th | 13th / 4th |
+| Right section in the top 5 (dev, held-out, real-world, final) | 22, 31, 39, 24 | 22, 31, 39, 24 |
+
+- **Result:** no gain on any set, and the model is 2.5× larger.
+- **What the test revealed:** the current model already ranks Alcohol **1st** for the beer question. The merged ranking pushes it down to 9th, because keyword search votes for sections that merely share "company" or "car", and Alcohol gets no keyword vote at all.
+- **So the miss comes from how the two searches are merged, not from the embedding model.**
+- **Possible next experiment:** give embeddings more weight in the merge, or ignore weak keyword matches. It needs a fresh casual-question set to test fairly.
+
+## 8. Larger answer model (`qwen3:8b` instead of `qwen3.5:4b`): Better answer, not adopted (hardware)
+
+**Question:** is F27, the final-set miss on unpaid bereavement leave, a prompt problem or a model-size limit?
+
+**Prompt fixes tried first (rejected):**
+- A rule to check every "not covered" item against the excerpts fixed the redundant "partly answered" badge on two false-premise questions (sick leave, dress code).
+- But it made F27 worse: the 4B model then cited FMLA leave "to care for a family member with a serious health condition", which is the wrong policy for a death.
+- Adding "answer from the section about the question's topic" didn't help.
+
+**Larger model:** the same pipeline and the current prompt, with only the answer model swapped, on F27:
+
+| | `qwen3.5:4b` (current) | `qwen3:8b` |
+|---|---|---|
+| Answer | "Three days of **paid** bereavement leave; if more time is needed, use PTO." | "Yes… You can take **two additional unpaid days off** if you have to travel long-distance for a funeral or service." |
+| Quote | the paid-leave sentence | "If you have to travel long-distance for a funeral or service, you can take two additional unpaid days off." (word for word) |
+| Not covered | "Whether unpaid leave can be requested…" (**wrong**: it is covered) | "How much notice is typically required" (**correct**) |
+| Time | about 18 s | **1,093 s** |
+
+- **What it shows:** the 8B model gives the ideal answer. The right sentence was already in the context, and the larger model connected it to the question. **F27 is a model-size limit, not a retrieval or prompt problem.** That's significant evidence that a larger answer model is the real fix for incomplete answers like F27 (and probably F33).
+- **Why not adopted:** on an 8 GB laptop the 8B model (6.7 GB in memory) doesn't fit next to the system and swaps to disk. It runs at about 0.2 tokens/s, so 18 minutes per answer.
+- **What adopting it would take:** a machine with 16 GB or more, or a hosted model. Only the `LLM_MODEL` setting changes, and the full evaluation should then be run again.
+- **Caveat:** this was a single question, not a full evaluation.
+
+## 9. Choosing the final evaluation set
 
 The rules were fixed before the final run, without looking at any results on these questions:
 - **Kept:** every question that never influenced a design decision.

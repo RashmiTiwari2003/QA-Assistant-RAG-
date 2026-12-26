@@ -4,6 +4,8 @@ A question-answering system that answers **only** from a supplied knowledge base
 
 Everything runs locally: a 4B-parameter LLM and an embedding model through [Ollama](https://ollama.com), a FastAPI backend and a React frontend.
 
+**▶ [Watch the demo video (1 min 39 s)](https://geogotechsolutionspvtltd-my.sharepoint.com/:f:/g/personal/rashmi_tiwari_geogo_in/IgBp7sky87r3SKa9nwsNK1JZAakVHa55bmiHDyxIw-l6RkQ?e=yZ4A5F)**
+
 ![Answered question with quoted source, and a question the handbook can't answer](docs/screenshots/03_not_in_knowledge_base.png)
 
 ## Results at a glance
@@ -163,7 +165,15 @@ The first start embeds the handbook (a few seconds) and caches the embeddings in
 └── docs/                            # prompt_design.md, screenshots/
 ```
 
-## Screenshots
+## Demo video & screenshots
+
+**[Demo video (1 min 39 s)](https://geogotechsolutionspvtltd-my.sharepoint.com/:f:/g/personal/rashmi_tiwari_geogo_in/IgBp7sky87r3SKa9nwsNK1JZAakVHa55bmiHDyxIw-l6RkQ?e=yZ4A5F)**: an unedited, real-time recording of the app running locally. It shows:
+
+1. Picking a handbook chapter to get suggested questions, then a question the handbook answers, with its quoted source.
+2. The example from the brief ("Can employees carry forward more than 10 days of leave?").
+3. A partly covered question ("Is there a budget for courses or books, and will the company pay for my full MBA?"): it answers the $1,000 training budget from the handbook and flags the MBA as not covered.
+4. A related topic the handbook doesn't cover (sick-day carry-over): the model declines to answer instead of guessing.
+5. An off-topic question: refused by the relevance gate before the LLM is called.
 
 | Home | Answer with quoted source |
 |---|---|
@@ -181,6 +191,7 @@ The first start embeds the handbook (a few seconds) and caches the embeddings in
 |---|---|
 | Whole handbook in the prompt | Not used. Best with a large hosted model; too slow and unreliable with a 4B local model |
 | Agent that decides when to search again | Not used. More LLM calls make it slower and less predictable, and the test questions don't need multi-step reasoning |
+| A larger local answer model (8B) | **Tested, better, not adopted.** It answered F27 correctly where the 4B model didn't, but on an 8 GB laptop it took 18 minutes per answer. The model is one setting (`LLM_MODEL`), so it can be swapped on better hardware |
 | Fine-tuning the model on the handbook | Not used. The model would memorise instead of looking things up, couldn't cite sources and could still invent answers |
 | Embeddings only, without BM25 | Not used. Measured: for "carry forward leave", embeddings alone ranked the PTO section 3rd; the hybrid ranks it 1st |
 | Vector database (Chroma, Pinecone, …) | Not used. 81 chunks fit in memory as a NumPy array |
@@ -192,20 +203,21 @@ The first start embeds the handbook (a few seconds) and caches the embeddings in
   - **F27** ("Can I request unpaid leave when a close family member dies?"): it answered "three days of paid bereavement leave; if more time is needed, use PTO". It skipped the sentence that actually answers the question: *"If you have to travel long-distance for a funeral or service, you can take two additional unpaid days off."* It even listed unpaid leave as not covered.
   - **F33** ("What is the difference between exempt and non-exempt positions for time-keeping purposes?"): it gave an accurate exempt vs non-exempt comparison (overtime, holiday pay, jury duty) but missed the time-keeping point: non-exempt employees must *record their overtime hours accurately*, and hourly staff use the timesheet software.
 
-  This is a common weakness of a small 4B model: it summarises the section in general and misses the detail behind the specific angle of the question. These were left unfixed on purpose: they are in the final test set, and tuning the prompt on them would make the final score no longer an honest measure.
+  This is a common weakness of a small 4B model: it summarises the section in general and misses the detail behind the specific angle of the question. These were left unfixed on purpose: they are in the final test set, and tuning the prompt on them would make the final score no longer an honest measure. A test with a larger model (`qwen3:8b`) answered F27 correctly, confirming the cause is model size; it wasn't adopted because it is far too slow on an 8 GB laptop (see Future improvements).
 - **Partly answered is sometimes stretched.** On 100 real employee questions used during development, the system gave no full hallucinations. But 17 unanswerable questions got a "partly answered" reply: most were honest ("the handbook says X; Y isn't covered"), some cited a section that wasn't relevant, and one applied a sentence to the wrong situation (holiday pay used to answer a salary-deduction question). The yellow badge and the "not covered" note make these visible, but they aren't refusals.
 - **Real, messy questions are harder than the evaluation set.** On those 100 real questions, 30 of 42 answerable ones were answered correctly. The rest were mostly refusals or incomplete answers on long multi-topic messages, where retrieving 5 sections can miss one of the topics.
-- **Casual wording can make retrieval miss.** "A beer at a company party" doesn't find the Alcohol section (ranked 8th). A reranker fixed this but was rejected for causing more misleading answers on real questions.
+- **Casual wording can make retrieval miss, and real users write casually.** "Can I have a beer at a company party?" ranks the Alcohol section 9th; "someone broke into my car in the office car park" ranks Parking 14th, so the model never sees them and replies "not in the handbook". It fails safe (no invented answer), but it is a missed answer. Four fixes were tested and not adopted: a reranker (more misleading answers), sending 10 sections instead of 5 (more stretched "partly answered" replies), everyday words per section (fixed both, but broke one final-set question) and a larger embedding model (no gain). The last test showed the embedding search alone already ranks Alcohol 1st: the miss comes from how keyword and embedding results are merged. Details in the [experiments record](eval/experiments/EXPERIMENTS.md).
 - **The evidence check verifies quotes, not reasoning:** a real quote could still support a wrong conclusion.
 - **The synonym list** that maps everyday words to handbook terms (vacation → PTO) is hand-written for HR vocabulary.
 - **Small evaluation set:** 38 questions on one document; one question is 2.6 percentage points.
 - **Latency:** about 10–25 s per answered question with a local 4B model on a laptop (median 15 s). A hosted model would be much faster; the LLM is configured through `LLM_MODEL` in `.env`.
-- **No live URL:** the LLM runs locally through Ollama, so the project is demonstrated with screenshots instead of hosting.
+- **No live URL:** the LLM runs locally through Ollama, so the project is demonstrated with a [demo video](https://geogotechsolutionspvtltd-my.sharepoint.com/:f:/g/personal/rashmi_tiwari_geogo_in/IgBp7sky87r3SKa9nwsNK1JZAakVHa55bmiHDyxIw-l6RkQ?e=yZ4A5F) and screenshots instead of hosting.
 
 ## Future improvements
 
+- **Everyday words per section, for casual questions (top priority).** A hand-written list of everyday words added to the keyword index only ("beer, wine, drinks" for Alcohol; "car park, car broken into" for Parking) moved both example questions into the top 2, with no extra model call. It also fixed 3 more development questions but pushed one final-set question out of the top 5, so it was reverted. Next step: a fuller list, reviewed by someone else, measured on a fresh set of casual questions.
 - **Retrieve for each part of a multi-part question,** for example by splitting the question or retrieving more than 5 sections when it mentions several topics.
-- **A larger or hosted model** for the answer step, to reduce incomplete answers like F27 and F33. Only the `LLM_MODEL` setting changes.
+- **A larger or hosted answer model: tested, and the strongest fix for incomplete answers.** On F27, `qwen3:8b` gave the ideal answer: "You can take two additional unpaid days off if you have to travel long-distance for a funeral", quoting that exact sentence and flagging only the notice period as not covered, where the 4B model missed it. It wasn't adopted only because of hardware: on an 8 GB laptop it swaps to disk and took 18 minutes for one answer. On a 16 GB machine or with a hosted model it's a one-line change (`LLM_MODEL` in `.env`), followed by a full re-run of the evaluation. Details in the [experiments record](eval/experiments/EXPERIMENTS.md).
 - **Independent human-written questions:** most evaluation questions were written by an AI agent or collected online. Questions from real Acme-style employees would be a stronger test.
 - **LLM-as-judge grading** alongside the keyword grader, to score completeness and catch correct-but-off-point answers like F33.
 
